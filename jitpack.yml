@@ -1,0 +1,6 @@
+# JitPack build config: https://docs.jitpack.io/building/
+# Pin a modern JDK; project targets Java 8 bytecode.
+jdk:
+  - openjdk17
+install:
+  - ./gradlew clean build publishToMavenLocal -x test -DdisableSign=true --no-daemon
