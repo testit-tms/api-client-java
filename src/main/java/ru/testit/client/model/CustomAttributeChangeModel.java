@@ -34,14 +34,22 @@ import ru.testit.client.invoker.JSON;
  * CustomAttributeChangeModel
  */
 @JsonPropertyOrder({
+  CustomAttributeChangeModel.JSON_PROPERTY_OLD_VALUE,
+  CustomAttributeChangeModel.JSON_PROPERTY_NEW_VALUE,
   CustomAttributeChangeModel.JSON_PROPERTY_TYPE,
   CustomAttributeChangeModel.JSON_PROPERTY_OLD_ATTRIBUTE_NAME,
-  CustomAttributeChangeModel.JSON_PROPERTY_NEW_ATTRIBUTE_NAME,
-  CustomAttributeChangeModel.JSON_PROPERTY_OLD_VALUE,
-  CustomAttributeChangeModel.JSON_PROPERTY_NEW_VALUE
+  CustomAttributeChangeModel.JSON_PROPERTY_NEW_ATTRIBUTE_NAME
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class CustomAttributeChangeModel {
+  public static final String JSON_PROPERTY_OLD_VALUE = "oldValue";
+  @jakarta.annotation.Nullable
+  private Object oldValue = null;
+
+  public static final String JSON_PROPERTY_NEW_VALUE = "newValue";
+  @jakarta.annotation.Nullable
+  private Object newValue = null;
+
   public static final String JSON_PROPERTY_TYPE = "type";
   private JsonNullable<String> type = JsonNullable.<String>undefined();
 
@@ -51,14 +59,58 @@ public class CustomAttributeChangeModel {
   public static final String JSON_PROPERTY_NEW_ATTRIBUTE_NAME = "newAttributeName";
   private JsonNullable<String> newAttributeName = JsonNullable.<String>undefined();
 
-  public static final String JSON_PROPERTY_OLD_VALUE = "oldValue";
-  private JsonNullable<Object> oldValue = JsonNullable.<Object>of(null);
-
-  public static final String JSON_PROPERTY_NEW_VALUE = "newValue";
-  private JsonNullable<Object> newValue = JsonNullable.<Object>of(null);
-
   public CustomAttributeChangeModel() { 
   }
+
+  public CustomAttributeChangeModel oldValue(@jakarta.annotation.Nullable Object oldValue) {
+    this.oldValue = oldValue;
+    return this;
+  }
+
+  /**
+   * Get oldValue
+   * @return oldValue
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_OLD_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getOldValue() {
+    return oldValue;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_OLD_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setOldValue(@jakarta.annotation.Nullable Object oldValue) {
+    this.oldValue = oldValue;
+  }
+
+
+  public CustomAttributeChangeModel newValue(@jakarta.annotation.Nullable Object newValue) {
+    this.newValue = newValue;
+    return this;
+  }
+
+  /**
+   * Get newValue
+   * @return newValue
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_NEW_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getNewValue() {
+    return newValue;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_NEW_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setNewValue(@jakarta.annotation.Nullable Object newValue) {
+    this.newValue = newValue;
+  }
+
 
   public CustomAttributeChangeModel type(@jakarta.annotation.Nullable String type) {
     this.type = JsonNullable.<String>of(type);
@@ -159,72 +211,6 @@ public class CustomAttributeChangeModel {
   }
 
 
-  public CustomAttributeChangeModel oldValue(@jakarta.annotation.Nullable Object oldValue) {
-    this.oldValue = JsonNullable.<Object>of(oldValue);
-    return this;
-  }
-
-  /**
-   * Get oldValue
-   * @return oldValue
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getOldValue() {
-        return oldValue.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_OLD_VALUE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getOldValue_JsonNullable() {
-    return oldValue;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_OLD_VALUE)
-  public void setOldValue_JsonNullable(JsonNullable<Object> oldValue) {
-    this.oldValue = oldValue;
-  }
-
-  public void setOldValue(@jakarta.annotation.Nullable Object oldValue) {
-    this.oldValue = JsonNullable.<Object>of(oldValue);
-  }
-
-
-  public CustomAttributeChangeModel newValue(@jakarta.annotation.Nullable Object newValue) {
-    this.newValue = JsonNullable.<Object>of(newValue);
-    return this;
-  }
-
-  /**
-   * Get newValue
-   * @return newValue
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getNewValue() {
-        return newValue.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_NEW_VALUE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getNewValue_JsonNullable() {
-    return newValue;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_NEW_VALUE)
-  public void setNewValue_JsonNullable(JsonNullable<Object> newValue) {
-    this.newValue = newValue;
-  }
-
-  public void setNewValue(@jakarta.annotation.Nullable Object newValue) {
-    this.newValue = JsonNullable.<Object>of(newValue);
-  }
-
-
   /**
    * Return true if this CustomAttributeChangeModel object is equal to o.
    */
@@ -237,11 +223,11 @@ public class CustomAttributeChangeModel {
       return false;
     }
     CustomAttributeChangeModel customAttributeChangeModel = (CustomAttributeChangeModel) o;
-    return equalsNullable(this.type, customAttributeChangeModel.type) &&
+    return Objects.equals(this.oldValue, customAttributeChangeModel.oldValue) &&
+        Objects.equals(this.newValue, customAttributeChangeModel.newValue) &&
+        equalsNullable(this.type, customAttributeChangeModel.type) &&
         equalsNullable(this.oldAttributeName, customAttributeChangeModel.oldAttributeName) &&
-        equalsNullable(this.newAttributeName, customAttributeChangeModel.newAttributeName) &&
-        equalsNullable(this.oldValue, customAttributeChangeModel.oldValue) &&
-        equalsNullable(this.newValue, customAttributeChangeModel.newValue);
+        equalsNullable(this.newAttributeName, customAttributeChangeModel.newAttributeName);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -250,7 +236,7 @@ public class CustomAttributeChangeModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(type), hashCodeNullable(oldAttributeName), hashCodeNullable(newAttributeName), hashCodeNullable(oldValue), hashCodeNullable(newValue));
+    return Objects.hash(oldValue, newValue, hashCodeNullable(type), hashCodeNullable(oldAttributeName), hashCodeNullable(newAttributeName));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -264,11 +250,11 @@ public class CustomAttributeChangeModel {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CustomAttributeChangeModel {\n");
+    sb.append("    oldValue: ").append(toIndentedString(oldValue)).append("\n");
+    sb.append("    newValue: ").append(toIndentedString(newValue)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    oldAttributeName: ").append(toIndentedString(oldAttributeName)).append("\n");
     sb.append("    newAttributeName: ").append(toIndentedString(newAttributeName)).append("\n");
-    sb.append("    oldValue: ").append(toIndentedString(oldValue)).append("\n");
-    sb.append("    newValue: ").append(toIndentedString(newValue)).append("\n");
     sb.append("}");
     return sb.toString();
   }

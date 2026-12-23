@@ -17,6 +17,8 @@
 |**globalId** | **Long** | Global ID of the project |  |
 |**type** | **ProjectType** | Type of the project |  |
 |**workflowId** | **UUID** | ID of the workflow used in project |  |
+|**testStrategy** | **TestStrategy** | Test strategy of the project |  |
+|**testCaseCoverageMode** | **TestCaseCoverageMode** | Coverage mode of test cases of the project |  |
 |**attributesScheme** | [**List&lt;CustomAttributeApiResult&gt;**](CustomAttributeApiResult.md) | Collection of the project attributes |  [optional] |
 |**testPlansAttributesScheme** | [**List&lt;CustomAttributeApiResult&gt;**](CustomAttributeApiResult.md) | Collection of the project test plans attributes |  [optional] |
 |**description** | **String** | Description of the project |  [optional] |

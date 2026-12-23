@@ -17,6 +17,8 @@
 |**globalId** | **Long** | Global ID of the project |  |
 |**type** | **ProjectType** | Type of the project |  |
 |**workflowId** | **UUID** | ID of the workflow used in project |  |
+|**testStrategy** | **TestStrategy** | Test strategy of the project |  |
+|**testCaseCoverageMode** | **TestCaseCoverageMode** | Coverage mode of test cases of the project |  |
 |**description** | **String** | Description of the project |  [optional] |
 |**testCasesCount** | **Long** | Number of test cases in the project |  [optional] |
 |**sharedStepsCount** | **Long** | Number of shared steps in the project |  [optional] |

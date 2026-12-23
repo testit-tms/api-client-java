@@ -27,9 +27,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
+import ru.testit.client.model.AutoTestCase;
 import ru.testit.client.model.AutoTestStep;
 import ru.testit.client.model.ConfigurationShort;
 import ru.testit.client.model.Label;
+import ru.testit.client.model.LayerApiResult;
 import ru.testit.client.model.LinkApiResult;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -69,7 +71,9 @@ import ru.testit.client.invoker.JSON;
   AutoTest.JSON_PROPERTY_LAST_TEST_RESULT_ID,
   AutoTest.JSON_PROPERTY_LAST_TEST_RESULT_CONFIGURATION,
   AutoTest.JSON_PROPERTY_LAST_TEST_RESULT_OUTCOME,
-  AutoTest.JSON_PROPERTY_STABILITY_PERCENTAGE
+  AutoTest.JSON_PROPERTY_STABILITY_PERCENTAGE,
+  AutoTest.JSON_PROPERTY_AUTO_TEST_CASE,
+  AutoTest.JSON_PROPERTY_LAYER
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class AutoTest {
@@ -165,6 +169,12 @@ public class AutoTest {
 
   public static final String JSON_PROPERTY_STABILITY_PERCENTAGE = "stabilityPercentage";
   private JsonNullable<Integer> stabilityPercentage = JsonNullable.<Integer>undefined();
+
+  public static final String JSON_PROPERTY_AUTO_TEST_CASE = "autoTestCase";
+  private JsonNullable<AutoTestCase> autoTestCase = JsonNullable.<AutoTestCase>undefined();
+
+  public static final String JSON_PROPERTY_LAYER = "layer";
+  private JsonNullable<LayerApiResult> layer = JsonNullable.<LayerApiResult>undefined();
 
   public AutoTest() { 
   }
@@ -1081,6 +1091,72 @@ public class AutoTest {
   }
 
 
+  public AutoTest autoTestCase(@jakarta.annotation.Nullable AutoTestCase autoTestCase) {
+    this.autoTestCase = JsonNullable.<AutoTestCase>of(autoTestCase);
+    return this;
+  }
+
+  /**
+   * Auto test case linked with the autotest
+   * @return autoTestCase
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public AutoTestCase getAutoTestCase() {
+        return autoTestCase.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_AUTO_TEST_CASE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<AutoTestCase> getAutoTestCase_JsonNullable() {
+    return autoTestCase;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_AUTO_TEST_CASE)
+  public void setAutoTestCase_JsonNullable(JsonNullable<AutoTestCase> autoTestCase) {
+    this.autoTestCase = autoTestCase;
+  }
+
+  public void setAutoTestCase(@jakarta.annotation.Nullable AutoTestCase autoTestCase) {
+    this.autoTestCase = JsonNullable.<AutoTestCase>of(autoTestCase);
+  }
+
+
+  public AutoTest layer(@jakarta.annotation.Nullable LayerApiResult layer) {
+    this.layer = JsonNullable.<LayerApiResult>of(layer);
+    return this;
+  }
+
+  /**
+   * Assigned layer of the autotest.
+   * @return layer
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public LayerApiResult getLayer() {
+        return layer.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LAYER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<LayerApiResult> getLayer_JsonNullable() {
+    return layer;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAYER)
+  public void setLayer_JsonNullable(JsonNullable<LayerApiResult> layer) {
+    this.layer = layer;
+  }
+
+  public void setLayer(@jakarta.annotation.Nullable LayerApiResult layer) {
+    this.layer = JsonNullable.<LayerApiResult>of(layer);
+  }
+
+
   /**
    * Return true if this AutoTest object is equal to o.
    */
@@ -1120,7 +1196,9 @@ public class AutoTest {
         equalsNullable(this.lastTestResultId, autoTest.lastTestResultId) &&
         equalsNullable(this.lastTestResultConfiguration, autoTest.lastTestResultConfiguration) &&
         equalsNullable(this.lastTestResultOutcome, autoTest.lastTestResultOutcome) &&
-        equalsNullable(this.stabilityPercentage, autoTest.stabilityPercentage);
+        equalsNullable(this.stabilityPercentage, autoTest.stabilityPercentage) &&
+        equalsNullable(this.autoTestCase, autoTest.autoTestCase) &&
+        equalsNullable(this.layer, autoTest.layer);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1129,7 +1207,7 @@ public class AutoTest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(externalId, projectId, name, globalId, isDeleted, mustBeApproved, id, createdDate, createdById, hashCodeNullable(links), hashCodeNullable(namespace), hashCodeNullable(classname), hashCodeNullable(steps), hashCodeNullable(setup), hashCodeNullable(teardown), hashCodeNullable(title), hashCodeNullable(description), hashCodeNullable(labels), hashCodeNullable(isFlaky), hashCodeNullable(externalKey), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(lastTestRunId), hashCodeNullable(lastTestRunName), hashCodeNullable(lastTestResultId), hashCodeNullable(lastTestResultConfiguration), hashCodeNullable(lastTestResultOutcome), hashCodeNullable(stabilityPercentage));
+    return Objects.hash(externalId, projectId, name, globalId, isDeleted, mustBeApproved, id, createdDate, createdById, hashCodeNullable(links), hashCodeNullable(namespace), hashCodeNullable(classname), hashCodeNullable(steps), hashCodeNullable(setup), hashCodeNullable(teardown), hashCodeNullable(title), hashCodeNullable(description), hashCodeNullable(labels), hashCodeNullable(isFlaky), hashCodeNullable(externalKey), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(lastTestRunId), hashCodeNullable(lastTestRunName), hashCodeNullable(lastTestResultId), hashCodeNullable(lastTestResultConfiguration), hashCodeNullable(lastTestResultOutcome), hashCodeNullable(stabilityPercentage), hashCodeNullable(autoTestCase), hashCodeNullable(layer));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1171,6 +1249,8 @@ public class AutoTest {
     sb.append("    lastTestResultConfiguration: ").append(toIndentedString(lastTestResultConfiguration)).append("\n");
     sb.append("    lastTestResultOutcome: ").append(toIndentedString(lastTestResultOutcome)).append("\n");
     sb.append("    stabilityPercentage: ").append(toIndentedString(stabilityPercentage)).append("\n");
+    sb.append("    autoTestCase: ").append(toIndentedString(autoTestCase)).append("\n");
+    sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("}");
     return sb.toString();
   }

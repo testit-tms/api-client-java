@@ -1,14 +1,13 @@
 
 
-# PreviewsIssueLinkApiResult
+# AssignRelatedTestCaseIdApiModel
 
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**title** | **String** |  |  |
-|**url** | **String** |  |  |
+|**id** | **UUID** | Unique ID of the related test case |  |
 
 
 

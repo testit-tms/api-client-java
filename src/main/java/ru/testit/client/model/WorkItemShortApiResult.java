@@ -139,6 +139,7 @@ public class WorkItemShortApiResult {
   private Boolean isDeleted;
 
   public static final String JSON_PROPERTY_ITERATIONS = "iterations";
+  @Deprecated
   @jakarta.annotation.Nonnull
   private List<IterationApiResult> iterations = new ArrayList<>();
 
@@ -570,6 +571,7 @@ public class WorkItemShortApiResult {
   }
 
 
+  @Deprecated
   public WorkItemShortApiResult iterations(@jakarta.annotation.Nonnull List<IterationApiResult> iterations) {
     this.iterations = iterations;
     return this;
@@ -584,9 +586,11 @@ public class WorkItemShortApiResult {
   }
 
   /**
-   * Set of iterations related to Work Item
+   * Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.
    * @return iterations
+   * @deprecated
    */
+  @Deprecated
   @jakarta.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_ITERATIONS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
@@ -596,6 +600,7 @@ public class WorkItemShortApiResult {
   }
 
 
+  @Deprecated
   @JsonProperty(JSON_PROPERTY_ITERATIONS)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setIterations(@jakarta.annotation.Nonnull List<IterationApiResult> iterations) {

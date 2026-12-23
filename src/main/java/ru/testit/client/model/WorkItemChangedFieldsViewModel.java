@@ -32,6 +32,7 @@ import ru.testit.client.model.GuidChangedFieldViewModel;
 import ru.testit.client.model.GuidNullableChangedFieldViewModel;
 import ru.testit.client.model.Int32ChangedFieldViewModel;
 import ru.testit.client.model.Int64ChangedFieldViewModel;
+import ru.testit.client.model.RelatedWorkItemChangeViewModelArrayChangedFieldViewModel;
 import ru.testit.client.model.StringArrayChangedFieldViewModel;
 import ru.testit.client.model.StringChangedFieldViewModel;
 import ru.testit.client.model.StringChangedFieldWithDiffsViewModel;
@@ -69,7 +70,8 @@ import ru.testit.client.invoker.JSON;
   WorkItemChangedFieldsViewModel.JSON_PROPERTY_ENTITY_TYPE_NAME,
   WorkItemChangedFieldsViewModel.JSON_PROPERTY_PARENT_ID,
   WorkItemChangedFieldsViewModel.JSON_PROPERTY_NAME,
-  WorkItemChangedFieldsViewModel.JSON_PROPERTY_DESCRIPTION
+  WorkItemChangedFieldsViewModel.JSON_PROPERTY_DESCRIPTION,
+  WorkItemChangedFieldsViewModel.JSON_PROPERTY_RELATED_WORK_ITEMS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class WorkItemChangedFieldsViewModel {
@@ -154,6 +156,9 @@ public class WorkItemChangedFieldsViewModel {
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private JsonNullable<StringChangedFieldWithDiffsViewModel> description = JsonNullable.<StringChangedFieldWithDiffsViewModel>undefined();
+
+  public static final String JSON_PROPERTY_RELATED_WORK_ITEMS = "relatedWorkItems";
+  private JsonNullable<RelatedWorkItemChangeViewModelArrayChangedFieldViewModel> relatedWorkItems = JsonNullable.<RelatedWorkItemChangeViewModelArrayChangedFieldViewModel>undefined();
 
   public WorkItemChangedFieldsViewModel() { 
   }
@@ -707,6 +712,39 @@ public class WorkItemChangedFieldsViewModel {
   }
 
 
+  public WorkItemChangedFieldsViewModel relatedWorkItems(@jakarta.annotation.Nullable RelatedWorkItemChangeViewModelArrayChangedFieldViewModel relatedWorkItems) {
+    this.relatedWorkItems = JsonNullable.<RelatedWorkItemChangeViewModelArrayChangedFieldViewModel>of(relatedWorkItems);
+    return this;
+  }
+
+  /**
+   * Get relatedWorkItems
+   * @return relatedWorkItems
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public RelatedWorkItemChangeViewModelArrayChangedFieldViewModel getRelatedWorkItems() {
+        return relatedWorkItems.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_RELATED_WORK_ITEMS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<RelatedWorkItemChangeViewModelArrayChangedFieldViewModel> getRelatedWorkItems_JsonNullable() {
+    return relatedWorkItems;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_RELATED_WORK_ITEMS)
+  public void setRelatedWorkItems_JsonNullable(JsonNullable<RelatedWorkItemChangeViewModelArrayChangedFieldViewModel> relatedWorkItems) {
+    this.relatedWorkItems = relatedWorkItems;
+  }
+
+  public void setRelatedWorkItems(@jakarta.annotation.Nullable RelatedWorkItemChangeViewModelArrayChangedFieldViewModel relatedWorkItems) {
+    this.relatedWorkItems = JsonNullable.<RelatedWorkItemChangeViewModelArrayChangedFieldViewModel>of(relatedWorkItems);
+  }
+
+
   /**
    * Return true if this WorkItemChangedFieldsViewModel object is equal to o.
    */
@@ -739,7 +777,8 @@ public class WorkItemChangedFieldsViewModel {
         Objects.equals(this.entityTypeName, workItemChangedFieldsViewModel.entityTypeName) &&
         Objects.equals(this.parentId, workItemChangedFieldsViewModel.parentId) &&
         equalsNullable(this.name, workItemChangedFieldsViewModel.name) &&
-        equalsNullable(this.description, workItemChangedFieldsViewModel.description);
+        equalsNullable(this.description, workItemChangedFieldsViewModel.description) &&
+        equalsNullable(this.relatedWorkItems, workItemChangedFieldsViewModel.relatedWorkItems);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -748,7 +787,7 @@ public class WorkItemChangedFieldsViewModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(isDeleted, projectId, isAutomated, sectionId, state, priority, duration, attributes, steps, preconditionSteps, postconditionSteps, autoTests, attachments, tags, links, globalId, versionNumber, entityTypeName, parentId, hashCodeNullable(name), hashCodeNullable(description));
+    return Objects.hash(isDeleted, projectId, isAutomated, sectionId, state, priority, duration, attributes, steps, preconditionSteps, postconditionSteps, autoTests, attachments, tags, links, globalId, versionNumber, entityTypeName, parentId, hashCodeNullable(name), hashCodeNullable(description), hashCodeNullable(relatedWorkItems));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -783,6 +822,7 @@ public class WorkItemChangedFieldsViewModel {
     sb.append("    parentId: ").append(toIndentedString(parentId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    relatedWorkItems: ").append(toIndentedString(relatedWorkItems)).append("\n");
     sb.append("}");
     return sb.toString();
   }

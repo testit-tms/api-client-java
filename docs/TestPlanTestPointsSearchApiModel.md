@@ -30,6 +30,7 @@
 |**workItemCreatedByIds** | **List&lt;UUID&gt;** | Specifies a work item creator IDs to search for |  [optional] |
 |**workItemModifiedDate** | [**DateTimeRangeSelectorModel**](DateTimeRangeSelectorModel.md) | Specifies a work item range of last modification date to search for |  [optional] |
 |**workItemModifiedByIds** | **List&lt;UUID&gt;** | Specifies a work item last editor IDs to search for |  [optional] |
+|**inquiryFilter** | [**IFilter**](IFilter.md) | Specifies inquiry filter over result. |  [optional] |
 
 
 

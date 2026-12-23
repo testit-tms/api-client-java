@@ -30,6 +30,7 @@
 |**postconditionSteps** | [**List&lt;StepModel&gt;**](StepModel.md) | Set of postcondition steps that are executed after completing the main steps |  |
 |**iterations** | [**List&lt;IterationModel&gt;**](IterationModel.md) | Associated iterations linked to the work item |  |
 |**autoTests** | [**List&lt;AutoTestModel&gt;**](AutoTestModel.md) | Automated tests associated with the work item |  |
+|**relatedWorkItems** | [**List&lt;RelatedTestCaseApiModel&gt;**](RelatedTestCaseApiModel.md) | Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field contains related manual test cases. |  |
 |**attachments** | [**List&lt;AttachmentModel&gt;**](AttachmentModel.md) | Files attached to the work item |  |
 |**links** | [**List&lt;LinkModel&gt;**](LinkModel.md) | Set of links related to the work item |  |
 |**externalIssues** | [**List&lt;ExternalIssueApiResult&gt;**](ExternalIssueApiResult.md) | Set of external issues related to the work item |  |
@@ -38,8 +39,12 @@
 |**createdById** | **UUID** | Unique identifier of the work item creator |  |
 |**isDeleted** | **Boolean** | Indicates whether the work item is marked as deleted |  |
 |**description** | **String** | Description of the work item |  [optional] |
+|**mustBeApproved** | **Boolean** | Indicates whether the work item has related manual tests with changes awaiting approval. Computed for auto test cases only; null for other work item types. |  [optional] |
+|**externalId** | **String** | External identifier of the work item from external systems |  [optional] |
+|**layer** | [**WorkItemLayerApiResult**](WorkItemLayerApiResult.md) | Test pyramid layer of the work item |  [optional] |
 |**modifiedDate** | **OffsetDateTime** | Modification date of the work item |  [optional] |
 |**modifiedById** | **UUID** | Unique identifier of the work item modifier |  [optional] |
+|**namespace** | **String** | Full namespace of the work item |  [optional] |
 
 
 

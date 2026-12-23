@@ -40,13 +40,13 @@ import ru.testit.client.invoker.JSON;
   FilterModel.JSON_PROPERTY_CREATED_DATE,
   FilterModel.JSON_PROPERTY_CREATED_BY_ID,
   FilterModel.JSON_PROPERTY_PROJECT_ID,
+  FilterModel.JSON_PROPERTY_FIELDS_TO_SHOW,
   FilterModel.JSON_PROPERTY_NAME,
   FilterModel.JSON_PROPERTY_ID,
   FilterModel.JSON_PROPERTY_IS_DELETED,
   FilterModel.JSON_PROPERTY_MODIFIED_DATE,
   FilterModel.JSON_PROPERTY_MODIFIED_BY_ID,
-  FilterModel.JSON_PROPERTY_DATA,
-  FilterModel.JSON_PROPERTY_FIELDS_TO_SHOW
+  FilterModel.JSON_PROPERTY_DATA
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class FilterModel {
@@ -61,6 +61,10 @@ public class FilterModel {
   public static final String JSON_PROPERTY_PROJECT_ID = "projectId";
   @jakarta.annotation.Nonnull
   private UUID projectId;
+
+  public static final String JSON_PROPERTY_FIELDS_TO_SHOW = "fieldsToShow";
+  @jakarta.annotation.Nullable
+  private Object fieldsToShow = null;
 
   public static final String JSON_PROPERTY_NAME = "name";
   @jakarta.annotation.Nonnull
@@ -82,9 +86,6 @@ public class FilterModel {
 
   public static final String JSON_PROPERTY_DATA = "data";
   private JsonNullable<WorkItemSearchQueryModel> data = JsonNullable.<WorkItemSearchQueryModel>undefined();
-
-  public static final String JSON_PROPERTY_FIELDS_TO_SHOW = "fieldsToShow";
-  private JsonNullable<Object> fieldsToShow = JsonNullable.<Object>of(null);
 
   public FilterModel() { 
   }
@@ -161,6 +162,31 @@ public class FilterModel {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setProjectId(@jakarta.annotation.Nonnull UUID projectId) {
     this.projectId = projectId;
+  }
+
+
+  public FilterModel fieldsToShow(@jakarta.annotation.Nullable Object fieldsToShow) {
+    this.fieldsToShow = fieldsToShow;
+    return this;
+  }
+
+  /**
+   * Get fieldsToShow
+   * @return fieldsToShow
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_FIELDS_TO_SHOW)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getFieldsToShow() {
+    return fieldsToShow;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_FIELDS_TO_SHOW)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setFieldsToShow(@jakarta.annotation.Nullable Object fieldsToShow) {
+    this.fieldsToShow = fieldsToShow;
   }
 
 
@@ -338,39 +364,6 @@ public class FilterModel {
   }
 
 
-  public FilterModel fieldsToShow(@jakarta.annotation.Nullable Object fieldsToShow) {
-    this.fieldsToShow = JsonNullable.<Object>of(fieldsToShow);
-    return this;
-  }
-
-  /**
-   * Get fieldsToShow
-   * @return fieldsToShow
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getFieldsToShow() {
-        return fieldsToShow.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_FIELDS_TO_SHOW)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getFieldsToShow_JsonNullable() {
-    return fieldsToShow;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_FIELDS_TO_SHOW)
-  public void setFieldsToShow_JsonNullable(JsonNullable<Object> fieldsToShow) {
-    this.fieldsToShow = fieldsToShow;
-  }
-
-  public void setFieldsToShow(@jakarta.annotation.Nullable Object fieldsToShow) {
-    this.fieldsToShow = JsonNullable.<Object>of(fieldsToShow);
-  }
-
-
   /**
    * Return true if this FilterModel object is equal to o.
    */
@@ -386,13 +379,13 @@ public class FilterModel {
     return Objects.equals(this.createdDate, filterModel.createdDate) &&
         Objects.equals(this.createdById, filterModel.createdById) &&
         Objects.equals(this.projectId, filterModel.projectId) &&
+        Objects.equals(this.fieldsToShow, filterModel.fieldsToShow) &&
         Objects.equals(this.name, filterModel.name) &&
         Objects.equals(this.id, filterModel.id) &&
         Objects.equals(this.isDeleted, filterModel.isDeleted) &&
         equalsNullable(this.modifiedDate, filterModel.modifiedDate) &&
         equalsNullable(this.modifiedById, filterModel.modifiedById) &&
-        equalsNullable(this.data, filterModel.data) &&
-        equalsNullable(this.fieldsToShow, filterModel.fieldsToShow);
+        equalsNullable(this.data, filterModel.data);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -401,7 +394,7 @@ public class FilterModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(createdDate, createdById, projectId, name, id, isDeleted, hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(data), hashCodeNullable(fieldsToShow));
+    return Objects.hash(createdDate, createdById, projectId, fieldsToShow, name, id, isDeleted, hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(data));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -418,13 +411,13 @@ public class FilterModel {
     sb.append("    createdDate: ").append(toIndentedString(createdDate)).append("\n");
     sb.append("    createdById: ").append(toIndentedString(createdById)).append("\n");
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
+    sb.append("    fieldsToShow: ").append(toIndentedString(fieldsToShow)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    isDeleted: ").append(toIndentedString(isDeleted)).append("\n");
     sb.append("    modifiedDate: ").append(toIndentedString(modifiedDate)).append("\n");
     sb.append("    modifiedById: ").append(toIndentedString(modifiedById)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
-    sb.append("    fieldsToShow: ").append(toIndentedString(fieldsToShow)).append("\n");
     sb.append("}");
     return sb.toString();
   }

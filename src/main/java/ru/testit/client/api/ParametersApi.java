@@ -166,7 +166,7 @@ public class ParametersApi {
   /**
    * Get parameters as group
    *  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
-   * @param parameterKeyIds  (optional)
+   * @param workItemParameterIds  (optional)
    * @param name  (optional)
    * @param isDeleted  (optional)
    * @param projectIds  (optional)
@@ -192,14 +192,14 @@ public class ParametersApi {
    * @deprecated
    */
   @Deprecated
-  public List<ParameterGroupApiResult> apiV2ParametersGroupsGet(Set<UUID> parameterKeyIds, String name, Boolean isDeleted, List<UUID> projectIds, Integer skip, Integer take, String orderBy, String searchField, String searchValue) throws ApiException {
-    return apiV2ParametersGroupsGetWithHttpInfo(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue).getData();
+  public List<ParameterGroupApiResult> apiV2ParametersGroupsGet(Set<UUID> workItemParameterIds, String name, Boolean isDeleted, List<UUID> projectIds, Integer skip, Integer take, String orderBy, String searchField, String searchValue) throws ApiException {
+    return apiV2ParametersGroupsGetWithHttpInfo(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue).getData();
   }
 
   /**
    * Get parameters as group
    *  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
-   * @param parameterKeyIds  (optional)
+   * @param workItemParameterIds  (optional)
    * @param name  (optional)
    * @param isDeleted  (optional)
    * @param projectIds  (optional)
@@ -225,10 +225,10 @@ public class ParametersApi {
    * @deprecated
    */
   @Deprecated
-  public ApiResponse<List<ParameterGroupApiResult>> apiV2ParametersGroupsGetWithHttpInfo(Set<UUID> parameterKeyIds, String name, Boolean isDeleted, List<UUID> projectIds, Integer skip, Integer take, String orderBy, String searchField, String searchValue) throws ApiException {
+  public ApiResponse<List<ParameterGroupApiResult>> apiV2ParametersGroupsGetWithHttpInfo(Set<UUID> workItemParameterIds, String name, Boolean isDeleted, List<UUID> projectIds, Integer skip, Integer take, String orderBy, String searchField, String searchValue) throws ApiException {
     // Query parameters
     List<Pair> localVarQueryParams = new ArrayList<>(
-            apiClient.parameterToPairs("multi", "parameterKeyIds", parameterKeyIds)
+            apiClient.parameterToPairs("multi", "workItemParameterIds", workItemParameterIds)
     );
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "name", name));
     localVarQueryParams.addAll(apiClient.parameterToPairs("", "isDeleted", isDeleted));

@@ -28,6 +28,7 @@ import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.AutoTestStepApiModel;
 import ru.testit.client.model.LabelApiModel;
+import ru.testit.client.model.LayerApiModel;
 import ru.testit.client.model.LinkUpdateApiModel;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -50,6 +51,7 @@ import ru.testit.client.invoker.JSON;
   AutoTestUpdateApiModel.JSON_PROPERTY_TITLE,
   AutoTestUpdateApiModel.JSON_PROPERTY_DESCRIPTION,
   AutoTestUpdateApiModel.JSON_PROPERTY_IS_FLAKY,
+  AutoTestUpdateApiModel.JSON_PROPERTY_LAYER,
   AutoTestUpdateApiModel.JSON_PROPERTY_RESET_LAYER,
   AutoTestUpdateApiModel.JSON_PROPERTY_STEPS,
   AutoTestUpdateApiModel.JSON_PROPERTY_SETUP,
@@ -94,6 +96,9 @@ public class AutoTestUpdateApiModel {
 
   public static final String JSON_PROPERTY_IS_FLAKY = "isFlaky";
   private JsonNullable<Boolean> isFlaky = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_LAYER = "layer";
+  private JsonNullable<LayerApiModel> layer = JsonNullable.<LayerApiModel>undefined();
 
   public static final String JSON_PROPERTY_RESET_LAYER = "resetLayer";
   private JsonNullable<Boolean> resetLayer = JsonNullable.<Boolean>undefined();
@@ -429,6 +434,39 @@ public class AutoTestUpdateApiModel {
 
   public void setIsFlaky(@jakarta.annotation.Nullable Boolean isFlaky) {
     this.isFlaky = JsonNullable.<Boolean>of(isFlaky);
+  }
+
+
+  public AutoTestUpdateApiModel layer(@jakarta.annotation.Nullable LayerApiModel layer) {
+    this.layer = JsonNullable.<LayerApiModel>of(layer);
+    return this;
+  }
+
+  /**
+   * Layer of the autotest. Assigns layer by rules if omitted.
+   * @return layer
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public LayerApiModel getLayer() {
+        return layer.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LAYER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<LayerApiModel> getLayer_JsonNullable() {
+    return layer;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAYER)
+  public void setLayer_JsonNullable(JsonNullable<LayerApiModel> layer) {
+    this.layer = layer;
+  }
+
+  public void setLayer(@jakarta.annotation.Nullable LayerApiModel layer) {
+    this.layer = JsonNullable.<LayerApiModel>of(layer);
   }
 
 
@@ -851,6 +889,7 @@ public class AutoTestUpdateApiModel {
         equalsNullable(this.title, autoTestUpdateApiModel.title) &&
         equalsNullable(this.description, autoTestUpdateApiModel.description) &&
         equalsNullable(this.isFlaky, autoTestUpdateApiModel.isFlaky) &&
+        equalsNullable(this.layer, autoTestUpdateApiModel.layer) &&
         equalsNullable(this.resetLayer, autoTestUpdateApiModel.resetLayer) &&
         equalsNullable(this.steps, autoTestUpdateApiModel.steps) &&
         equalsNullable(this.setup, autoTestUpdateApiModel.setup) &&
@@ -868,7 +907,7 @@ public class AutoTestUpdateApiModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(projectId, externalId, name, hashCodeNullable(id), hashCodeNullable(externalKey), hashCodeNullable(namespace), hashCodeNullable(classname), hashCodeNullable(title), hashCodeNullable(description), hashCodeNullable(isFlaky), hashCodeNullable(resetLayer), hashCodeNullable(steps), hashCodeNullable(setup), hashCodeNullable(teardown), hashCodeNullable(workItemIds), hashCodeNullable(workItemIdsForLinkWithAutoTest), hashCodeNullable(labels), hashCodeNullable(links), hashCodeNullable(tags));
+    return Objects.hash(projectId, externalId, name, hashCodeNullable(id), hashCodeNullable(externalKey), hashCodeNullable(namespace), hashCodeNullable(classname), hashCodeNullable(title), hashCodeNullable(description), hashCodeNullable(isFlaky), hashCodeNullable(layer), hashCodeNullable(resetLayer), hashCodeNullable(steps), hashCodeNullable(setup), hashCodeNullable(teardown), hashCodeNullable(workItemIds), hashCodeNullable(workItemIdsForLinkWithAutoTest), hashCodeNullable(labels), hashCodeNullable(links), hashCodeNullable(tags));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -892,6 +931,7 @@ public class AutoTestUpdateApiModel {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    isFlaky: ").append(toIndentedString(isFlaky)).append("\n");
+    sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    resetLayer: ").append(toIndentedString(resetLayer)).append("\n");
     sb.append("    steps: ").append(toIndentedString(steps)).append("\n");
     sb.append("    setup: ").append(toIndentedString(setup)).append("\n");

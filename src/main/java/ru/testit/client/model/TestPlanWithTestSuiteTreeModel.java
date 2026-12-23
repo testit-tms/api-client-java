@@ -60,6 +60,8 @@ import ru.testit.client.invoker.JSON;
   TestPlanWithTestSuiteTreeModel.JSON_PROPERTY_LOCKED_DATE,
   TestPlanWithTestSuiteTreeModel.JSON_PROPERTY_LOCKED_BY_ID,
   TestPlanWithTestSuiteTreeModel.JSON_PROPERTY_TAGS,
+  TestPlanWithTestSuiteTreeModel.JSON_PROPERTY_URL,
+  TestPlanWithTestSuiteTreeModel.JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED,
   TestPlanWithTestSuiteTreeModel.JSON_PROPERTY_START_DATE,
   TestPlanWithTestSuiteTreeModel.JSON_PROPERTY_END_DATE,
   TestPlanWithTestSuiteTreeModel.JSON_PROPERTY_DESCRIPTION,
@@ -128,6 +130,12 @@ public class TestPlanWithTestSuiteTreeModel {
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private JsonNullable<List<TagModel>> tags = JsonNullable.<List<TagModel>>undefined();
+
+  public static final String JSON_PROPERTY_URL = "url";
+  private JsonNullable<String> url = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED = "bindDefectsToExternalIssueEnabled";
+  private JsonNullable<Boolean> bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>undefined();
 
   public static final String JSON_PROPERTY_START_DATE = "startDate";
   private JsonNullable<OffsetDateTime> startDate = JsonNullable.<OffsetDateTime>undefined();
@@ -667,6 +675,72 @@ public class TestPlanWithTestSuiteTreeModel {
   }
 
 
+  public TestPlanWithTestSuiteTreeModel url(@jakarta.annotation.Nullable String url) {
+    this.url = JsonNullable.<String>of(url);
+    return this;
+  }
+
+  /**
+   * Get url
+   * @return url
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getUrl() {
+        return url.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getUrl_JsonNullable() {
+    return url;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_URL)
+  public void setUrl_JsonNullable(JsonNullable<String> url) {
+    this.url = url;
+  }
+
+  public void setUrl(@jakarta.annotation.Nullable String url) {
+    this.url = JsonNullable.<String>of(url);
+  }
+
+
+  public TestPlanWithTestSuiteTreeModel bindDefectsToExternalIssueEnabled(@jakarta.annotation.Nullable Boolean bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>of(bindDefectsToExternalIssueEnabled);
+    return this;
+  }
+
+  /**
+   * Null does not change the setting, false disables the linking
+   * @return bindDefectsToExternalIssueEnabled
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Boolean getBindDefectsToExternalIssueEnabled() {
+        return bindDefectsToExternalIssueEnabled.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Boolean> getBindDefectsToExternalIssueEnabled_JsonNullable() {
+    return bindDefectsToExternalIssueEnabled;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED)
+  public void setBindDefectsToExternalIssueEnabled_JsonNullable(JsonNullable<Boolean> bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled;
+  }
+
+  public void setBindDefectsToExternalIssueEnabled(@jakarta.annotation.Nullable Boolean bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>of(bindDefectsToExternalIssueEnabled);
+  }
+
+
   public TestPlanWithTestSuiteTreeModel startDate(@jakarta.annotation.Nullable OffsetDateTime startDate) {
     this.startDate = JsonNullable.<OffsetDateTime>of(startDate);
     return this;
@@ -894,6 +968,8 @@ public class TestPlanWithTestSuiteTreeModel {
         equalsNullable(this.lockedDate, testPlanWithTestSuiteTreeModel.lockedDate) &&
         equalsNullable(this.lockedById, testPlanWithTestSuiteTreeModel.lockedById) &&
         equalsNullable(this.tags, testPlanWithTestSuiteTreeModel.tags) &&
+        equalsNullable(this.url, testPlanWithTestSuiteTreeModel.url) &&
+        equalsNullable(this.bindDefectsToExternalIssueEnabled, testPlanWithTestSuiteTreeModel.bindDefectsToExternalIssueEnabled) &&
         equalsNullable(this.startDate, testPlanWithTestSuiteTreeModel.startDate) &&
         equalsNullable(this.endDate, testPlanWithTestSuiteTreeModel.endDate) &&
         equalsNullable(this.description, testPlanWithTestSuiteTreeModel.description) &&
@@ -908,7 +984,7 @@ public class TestPlanWithTestSuiteTreeModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(testSuites, status, createdById, globalId, isDeleted, id, name, projectId, attributes, hashCodeNullable(startedOn), hashCodeNullable(completedOn), hashCodeNullable(createdDate), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(lockedDate), hashCodeNullable(lockedById), hashCodeNullable(tags), hashCodeNullable(startDate), hashCodeNullable(endDate), hashCodeNullable(description), hashCodeNullable(build), hashCodeNullable(productName), hashCodeNullable(hasAutomaticDurationTimer));
+    return Objects.hash(testSuites, status, createdById, globalId, isDeleted, id, name, projectId, attributes, hashCodeNullable(startedOn), hashCodeNullable(completedOn), hashCodeNullable(createdDate), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(lockedDate), hashCodeNullable(lockedById), hashCodeNullable(tags), hashCodeNullable(url), hashCodeNullable(bindDefectsToExternalIssueEnabled), hashCodeNullable(startDate), hashCodeNullable(endDate), hashCodeNullable(description), hashCodeNullable(build), hashCodeNullable(productName), hashCodeNullable(hasAutomaticDurationTimer));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -939,6 +1015,8 @@ public class TestPlanWithTestSuiteTreeModel {
     sb.append("    lockedDate: ").append(toIndentedString(lockedDate)).append("\n");
     sb.append("    lockedById: ").append(toIndentedString(lockedById)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("    bindDefectsToExternalIssueEnabled: ").append(toIndentedString(bindDefectsToExternalIssueEnabled)).append("\n");
     sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
     sb.append("    endDate: ").append(toIndentedString(endDate)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");

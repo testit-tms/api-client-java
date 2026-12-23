@@ -77,7 +77,7 @@ public class TestStatusApiResult {
   }
 
   /**
-   * Get id
+   * Identifier of the test status.
    * @return id
    */
   @jakarta.annotation.Nonnull
@@ -102,7 +102,7 @@ public class TestStatusApiResult {
   }
 
   /**
-   * Get name
+   * Name of the test status.
    * @return name
    */
   @jakarta.annotation.Nonnull
@@ -127,7 +127,7 @@ public class TestStatusApiResult {
   }
 
   /**
-   * Collection of possible status types
+   * Type of the test status.
    * @return type
    */
   @jakarta.annotation.Nonnull
@@ -152,7 +152,7 @@ public class TestStatusApiResult {
   }
 
   /**
-   * Get isSystem
+   * Indicates whether the test status is a system one.
    * @return isSystem
    */
   @jakarta.annotation.Nonnull
@@ -177,7 +177,7 @@ public class TestStatusApiResult {
   }
 
   /**
-   * Get code
+   * Code of the test status.
    * @return code
    */
   @jakarta.annotation.Nonnull
@@ -202,7 +202,7 @@ public class TestStatusApiResult {
   }
 
   /**
-   * Get description
+   * Description of the test status.
    * @return description
    */
   @jakarta.annotation.Nullable

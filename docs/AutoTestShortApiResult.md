@@ -7,11 +7,12 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**globalId** | **Long** |  |  |
 |**id** | **UUID** |  |  |
 |**projectId** | **UUID** |  |  |
-|**name** | **String** |  |  |
 |**externalId** | **String** |  |  |
-|**globalId** | **Long** |  |  |
+|**name** | **String** |  |  |
+|**autoTestCaseGlobalId** | **Long** |  |  [optional] |
 
 
 

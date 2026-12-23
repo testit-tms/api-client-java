@@ -330,7 +330,7 @@ public class AutoTestProjectSettingsApiModel {
 
   /**
    *  The retention period in days for test runs. After this period, outdated test runs may be archived based on project settings
-   * minimum: 0
+   * minimum: 1
    * maximum: 1000
    * @return testRunsRetentionPeriodDays
    */
@@ -357,7 +357,7 @@ public class AutoTestProjectSettingsApiModel {
 
   /**
    * Maximum number of active test runs to keep. When this limit is exceeded, older test runs are automatically archived
-   * minimum: 0
+   * minimum: 1
    * maximum: 10000
    * @return maxActiveTestRunsCount
    */

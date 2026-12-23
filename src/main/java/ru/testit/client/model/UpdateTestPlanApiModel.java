@@ -52,7 +52,9 @@ import ru.testit.client.invoker.JSON;
   UpdateTestPlanApiModel.JSON_PROPERTY_PRODUCT_NAME,
   UpdateTestPlanApiModel.JSON_PROPERTY_HAS_AUTOMATIC_DURATION_TIMER,
   UpdateTestPlanApiModel.JSON_PROPERTY_ATTRIBUTES,
-  UpdateTestPlanApiModel.JSON_PROPERTY_TAGS
+  UpdateTestPlanApiModel.JSON_PROPERTY_TAGS,
+  UpdateTestPlanApiModel.JSON_PROPERTY_URL,
+  UpdateTestPlanApiModel.JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class UpdateTestPlanApiModel {
@@ -94,6 +96,12 @@ public class UpdateTestPlanApiModel {
 
   public static final String JSON_PROPERTY_TAGS = "tags";
   private JsonNullable<List<TagApiModel>> tags = JsonNullable.<List<TagApiModel>>undefined();
+
+  public static final String JSON_PROPERTY_URL = "url";
+  private JsonNullable<String> url = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED = "bindDefectsToExternalIssueEnabled";
+  private JsonNullable<Boolean> bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>undefined();
 
   public UpdateTestPlanApiModel() { 
   }
@@ -494,6 +502,72 @@ public class UpdateTestPlanApiModel {
   }
 
 
+  public UpdateTestPlanApiModel url(@jakarta.annotation.Nullable String url) {
+    this.url = JsonNullable.<String>of(url);
+    return this;
+  }
+
+  /**
+   * Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them.
+   * @return url
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getUrl() {
+        return url.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getUrl_JsonNullable() {
+    return url;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_URL)
+  public void setUrl_JsonNullable(JsonNullable<String> url) {
+    this.url = url;
+  }
+
+  public void setUrl(@jakarta.annotation.Nullable String url) {
+    this.url = JsonNullable.<String>of(url);
+  }
+
+
+  public UpdateTestPlanApiModel bindDefectsToExternalIssueEnabled(@jakarta.annotation.Nullable Boolean bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>of(bindDefectsToExternalIssueEnabled);
+    return this;
+  }
+
+  /**
+   * Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.
+   * @return bindDefectsToExternalIssueEnabled
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Boolean getBindDefectsToExternalIssueEnabled() {
+        return bindDefectsToExternalIssueEnabled.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Boolean> getBindDefectsToExternalIssueEnabled_JsonNullable() {
+    return bindDefectsToExternalIssueEnabled;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED)
+  public void setBindDefectsToExternalIssueEnabled_JsonNullable(JsonNullable<Boolean> bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled;
+  }
+
+  public void setBindDefectsToExternalIssueEnabled(@jakarta.annotation.Nullable Boolean bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>of(bindDefectsToExternalIssueEnabled);
+  }
+
+
   /**
    * Return true if this UpdateTestPlanApiModel object is equal to o.
    */
@@ -517,7 +591,9 @@ public class UpdateTestPlanApiModel {
         equalsNullable(this.productName, updateTestPlanApiModel.productName) &&
         equalsNullable(this.hasAutomaticDurationTimer, updateTestPlanApiModel.hasAutomaticDurationTimer) &&
         equalsNullable(this.attributes, updateTestPlanApiModel.attributes) &&
-        equalsNullable(this.tags, updateTestPlanApiModel.tags);
+        equalsNullable(this.tags, updateTestPlanApiModel.tags) &&
+        equalsNullable(this.url, updateTestPlanApiModel.url) &&
+        equalsNullable(this.bindDefectsToExternalIssueEnabled, updateTestPlanApiModel.bindDefectsToExternalIssueEnabled);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -526,7 +602,7 @@ public class UpdateTestPlanApiModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, projectId, hashCodeNullable(lockedById), hashCodeNullable(startDate), hashCodeNullable(endDate), hashCodeNullable(description), hashCodeNullable(build), hashCodeNullable(productName), hashCodeNullable(hasAutomaticDurationTimer), hashCodeNullable(attributes), hashCodeNullable(tags));
+    return Objects.hash(id, name, projectId, hashCodeNullable(lockedById), hashCodeNullable(startDate), hashCodeNullable(endDate), hashCodeNullable(description), hashCodeNullable(build), hashCodeNullable(productName), hashCodeNullable(hasAutomaticDurationTimer), hashCodeNullable(attributes), hashCodeNullable(tags), hashCodeNullable(url), hashCodeNullable(bindDefectsToExternalIssueEnabled));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -552,6 +628,8 @@ public class UpdateTestPlanApiModel {
     sb.append("    hasAutomaticDurationTimer: ").append(toIndentedString(hasAutomaticDurationTimer)).append("\n");
     sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
+    sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("    bindDefectsToExternalIssueEnabled: ").append(toIndentedString(bindDefectsToExternalIssueEnabled)).append("\n");
     sb.append("}");
     return sb.toString();
   }

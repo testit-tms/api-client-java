@@ -56,7 +56,7 @@ public class UserNameApiResult {
   }
 
   /**
-   * Get id
+   * Identifier of the user.
    * @return id
    */
   @jakarta.annotation.Nonnull
@@ -81,7 +81,7 @@ public class UserNameApiResult {
   }
 
   /**
-   * Get name
+   * Name of the user. Absent when the user is not found.
    * @return name
    */
   @jakarta.annotation.Nullable

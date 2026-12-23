@@ -23,7 +23,7 @@
 |**priority** | **WorkItemPriorityModel** | Work Item priority level |  |
 |**sourceType** | **WorkItemSourceTypeModel** | Work Item priority level |  |
 |**isDeleted** | **Boolean** | Flag determining whether Work Item is deleted |  |
-|**iterations** | [**List&lt;IterationApiResult&gt;**](IterationApiResult.md) | Set of iterations related to Work Item |  |
+|**iterations** | [**List&lt;IterationApiResult&gt;**](IterationApiResult.md) | Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations. |  |
 |**links** | [**List&lt;LinkShortApiResult&gt;**](LinkShortApiResult.md) | Set of links related to Work Item |  |
 |**medianDuration** | **Long** | Work Item median duration |  [optional] |
 |**attributes** | **Map&lt;String, Object&gt;** | Work Item attributes |  [optional] |

@@ -31,13 +31,18 @@ import ru.testit.client.invoker.JSON;
  * WorkItemParameterKeyModel
  */
 @JsonPropertyOrder({
-  WorkItemParameterKeyModel.JSON_PROPERTY_ID
+  WorkItemParameterKeyModel.JSON_PROPERTY_ID,
+  WorkItemParameterKeyModel.JSON_PROPERTY_IS_DELETED
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class WorkItemParameterKeyModel {
   public static final String JSON_PROPERTY_ID = "id";
   @jakarta.annotation.Nonnull
   private UUID id;
+
+  public static final String JSON_PROPERTY_IS_DELETED = "isDeleted";
+  @jakarta.annotation.Nonnull
+  private Boolean isDeleted;
 
   public WorkItemParameterKeyModel() { 
   }
@@ -67,6 +72,31 @@ public class WorkItemParameterKeyModel {
   }
 
 
+  public WorkItemParameterKeyModel isDeleted(@jakarta.annotation.Nonnull Boolean isDeleted) {
+    this.isDeleted = isDeleted;
+    return this;
+  }
+
+  /**
+   * Indicates that the parameter is deleted
+   * @return isDeleted
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_IS_DELETED)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getIsDeleted() {
+    return isDeleted;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_IS_DELETED)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setIsDeleted(@jakarta.annotation.Nonnull Boolean isDeleted) {
+    this.isDeleted = isDeleted;
+  }
+
+
   /**
    * Return true if this WorkItemParameterKeyModel object is equal to o.
    */
@@ -79,12 +109,13 @@ public class WorkItemParameterKeyModel {
       return false;
     }
     WorkItemParameterKeyModel workItemParameterKeyModel = (WorkItemParameterKeyModel) o;
-    return Objects.equals(this.id, workItemParameterKeyModel.id);
+    return Objects.equals(this.id, workItemParameterKeyModel.id) &&
+        Objects.equals(this.isDeleted, workItemParameterKeyModel.isDeleted);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash(id, isDeleted);
   }
 
   @Override
@@ -92,6 +123,7 @@ public class WorkItemParameterKeyModel {
     StringBuilder sb = new StringBuilder();
     sb.append("class WorkItemParameterKeyModel {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    isDeleted: ").append(toIndentedString(isDeleted)).append("\n");
     sb.append("}");
     return sb.toString();
   }

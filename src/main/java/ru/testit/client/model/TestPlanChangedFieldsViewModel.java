@@ -30,6 +30,7 @@ import ru.testit.client.model.BooleanNullableChangedFieldViewModel;
 import ru.testit.client.model.CustomAttributeChangeModel;
 import ru.testit.client.model.PeriodViewModelChangedFieldViewModel;
 import ru.testit.client.model.StringArrayChangedFieldViewModel;
+import ru.testit.client.model.StringChangedFieldViewModel;
 import ru.testit.client.model.StringChangedFieldWithDiffsViewModel;
 import ru.testit.client.model.TestPointChangeViewModelChangedFieldViewModel;
 import ru.testit.client.model.TestResultChangeViewModelChangedFieldViewModel;
@@ -57,6 +58,8 @@ import ru.testit.client.invoker.JSON;
   TestPlanChangedFieldsViewModel.JSON_PROPERTY_TEST_RESULTS,
   TestPlanChangedFieldsViewModel.JSON_PROPERTY_LOCKING,
   TestPlanChangedFieldsViewModel.JSON_PROPERTY_HAS_AUTOMATIC_DURATION_TIMER,
+  TestPlanChangedFieldsViewModel.JSON_PROPERTY_URL,
+  TestPlanChangedFieldsViewModel.JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED,
   TestPlanChangedFieldsViewModel.JSON_PROPERTY_ATTRIBUTES
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
@@ -96,6 +99,12 @@ public class TestPlanChangedFieldsViewModel {
 
   public static final String JSON_PROPERTY_HAS_AUTOMATIC_DURATION_TIMER = "hasAutomaticDurationTimer";
   private JsonNullable<BooleanNullableChangedFieldViewModel> hasAutomaticDurationTimer = JsonNullable.<BooleanNullableChangedFieldViewModel>undefined();
+
+  public static final String JSON_PROPERTY_URL = "url";
+  private JsonNullable<StringChangedFieldViewModel> url = JsonNullable.<StringChangedFieldViewModel>undefined();
+
+  public static final String JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED = "bindDefectsToExternalIssueEnabled";
+  private JsonNullable<BooleanNullableChangedFieldViewModel> bindDefectsToExternalIssueEnabled = JsonNullable.<BooleanNullableChangedFieldViewModel>undefined();
 
   public static final String JSON_PROPERTY_ATTRIBUTES = "attributes";
   private JsonNullable<Map<String, CustomAttributeChangeModel>> attributes = JsonNullable.<Map<String, CustomAttributeChangeModel>>undefined();
@@ -499,6 +508,72 @@ public class TestPlanChangedFieldsViewModel {
   }
 
 
+  public TestPlanChangedFieldsViewModel url(@jakarta.annotation.Nullable StringChangedFieldViewModel url) {
+    this.url = JsonNullable.<StringChangedFieldViewModel>of(url);
+    return this;
+  }
+
+  /**
+   * Get url
+   * @return url
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public StringChangedFieldViewModel getUrl() {
+        return url.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<StringChangedFieldViewModel> getUrl_JsonNullable() {
+    return url;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_URL)
+  public void setUrl_JsonNullable(JsonNullable<StringChangedFieldViewModel> url) {
+    this.url = url;
+  }
+
+  public void setUrl(@jakarta.annotation.Nullable StringChangedFieldViewModel url) {
+    this.url = JsonNullable.<StringChangedFieldViewModel>of(url);
+  }
+
+
+  public TestPlanChangedFieldsViewModel bindDefectsToExternalIssueEnabled(@jakarta.annotation.Nullable BooleanNullableChangedFieldViewModel bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = JsonNullable.<BooleanNullableChangedFieldViewModel>of(bindDefectsToExternalIssueEnabled);
+    return this;
+  }
+
+  /**
+   * Get bindDefectsToExternalIssueEnabled
+   * @return bindDefectsToExternalIssueEnabled
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public BooleanNullableChangedFieldViewModel getBindDefectsToExternalIssueEnabled() {
+        return bindDefectsToExternalIssueEnabled.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<BooleanNullableChangedFieldViewModel> getBindDefectsToExternalIssueEnabled_JsonNullable() {
+    return bindDefectsToExternalIssueEnabled;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED)
+  public void setBindDefectsToExternalIssueEnabled_JsonNullable(JsonNullable<BooleanNullableChangedFieldViewModel> bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled;
+  }
+
+  public void setBindDefectsToExternalIssueEnabled(@jakarta.annotation.Nullable BooleanNullableChangedFieldViewModel bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = JsonNullable.<BooleanNullableChangedFieldViewModel>of(bindDefectsToExternalIssueEnabled);
+  }
+
+
   public TestPlanChangedFieldsViewModel attributes(@jakarta.annotation.Nullable Map<String, CustomAttributeChangeModel> attributes) {
     this.attributes = JsonNullable.<Map<String, CustomAttributeChangeModel>>of(attributes);
     return this;
@@ -568,6 +643,8 @@ public class TestPlanChangedFieldsViewModel {
         equalsNullable(this.testResults, testPlanChangedFieldsViewModel.testResults) &&
         equalsNullable(this.locking, testPlanChangedFieldsViewModel.locking) &&
         equalsNullable(this.hasAutomaticDurationTimer, testPlanChangedFieldsViewModel.hasAutomaticDurationTimer) &&
+        equalsNullable(this.url, testPlanChangedFieldsViewModel.url) &&
+        equalsNullable(this.bindDefectsToExternalIssueEnabled, testPlanChangedFieldsViewModel.bindDefectsToExternalIssueEnabled) &&
         equalsNullable(this.attributes, testPlanChangedFieldsViewModel.attributes);
   }
 
@@ -577,7 +654,7 @@ public class TestPlanChangedFieldsViewModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(name), hashCodeNullable(description), hashCodeNullable(productName), hashCodeNullable(build), hashCodeNullable(period), hashCodeNullable(status), hashCodeNullable(tags), hashCodeNullable(testSuite), hashCodeNullable(testPoints), hashCodeNullable(testResults), hashCodeNullable(locking), hashCodeNullable(hasAutomaticDurationTimer), hashCodeNullable(attributes));
+    return Objects.hash(hashCodeNullable(name), hashCodeNullable(description), hashCodeNullable(productName), hashCodeNullable(build), hashCodeNullable(period), hashCodeNullable(status), hashCodeNullable(tags), hashCodeNullable(testSuite), hashCodeNullable(testPoints), hashCodeNullable(testResults), hashCodeNullable(locking), hashCodeNullable(hasAutomaticDurationTimer), hashCodeNullable(url), hashCodeNullable(bindDefectsToExternalIssueEnabled), hashCodeNullable(attributes));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -603,6 +680,8 @@ public class TestPlanChangedFieldsViewModel {
     sb.append("    testResults: ").append(toIndentedString(testResults)).append("\n");
     sb.append("    locking: ").append(toIndentedString(locking)).append("\n");
     sb.append("    hasAutomaticDurationTimer: ").append(toIndentedString(hasAutomaticDurationTimer)).append("\n");
+    sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("    bindDefectsToExternalIssueEnabled: ").append(toIndentedString(bindDefectsToExternalIssueEnabled)).append("\n");
     sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("}");
     return sb.toString();

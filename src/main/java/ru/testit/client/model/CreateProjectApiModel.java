@@ -24,6 +24,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
 import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
+import ru.testit.client.model.TestCaseCoverageMode;
+import ru.testit.client.model.TestStrategy;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.NoSuchElementException;
@@ -36,6 +38,8 @@ import ru.testit.client.invoker.JSON;
  */
 @JsonPropertyOrder({
   CreateProjectApiModel.JSON_PROPERTY_NAME,
+  CreateProjectApiModel.JSON_PROPERTY_TEST_STRATEGY,
+  CreateProjectApiModel.JSON_PROPERTY_TEST_CASE_COVERAGE_MODE,
   CreateProjectApiModel.JSON_PROPERTY_DESCRIPTION,
   CreateProjectApiModel.JSON_PROPERTY_IS_FAVORITE,
   CreateProjectApiModel.JSON_PROPERTY_WORKFLOW_ID
@@ -45,6 +49,14 @@ public class CreateProjectApiModel {
   public static final String JSON_PROPERTY_NAME = "name";
   @jakarta.annotation.Nonnull
   private String name;
+
+  public static final String JSON_PROPERTY_TEST_STRATEGY = "testStrategy";
+  @jakarta.annotation.Nonnull
+  private TestStrategy testStrategy;
+
+  public static final String JSON_PROPERTY_TEST_CASE_COVERAGE_MODE = "testCaseCoverageMode";
+  @jakarta.annotation.Nonnull
+  private TestCaseCoverageMode testCaseCoverageMode;
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private JsonNullable<String> description = JsonNullable.<String>undefined();
@@ -80,6 +92,56 @@ public class CreateProjectApiModel {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setName(@jakarta.annotation.Nonnull String name) {
     this.name = name;
+  }
+
+
+  public CreateProjectApiModel testStrategy(@jakarta.annotation.Nonnull TestStrategy testStrategy) {
+    this.testStrategy = testStrategy;
+    return this;
+  }
+
+  /**
+   * Get testStrategy
+   * @return testStrategy
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_TEST_STRATEGY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public TestStrategy getTestStrategy() {
+    return testStrategy;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TEST_STRATEGY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setTestStrategy(@jakarta.annotation.Nonnull TestStrategy testStrategy) {
+    this.testStrategy = testStrategy;
+  }
+
+
+  public CreateProjectApiModel testCaseCoverageMode(@jakarta.annotation.Nonnull TestCaseCoverageMode testCaseCoverageMode) {
+    this.testCaseCoverageMode = testCaseCoverageMode;
+    return this;
+  }
+
+  /**
+   * Get testCaseCoverageMode
+   * @return testCaseCoverageMode
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_TEST_CASE_COVERAGE_MODE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public TestCaseCoverageMode getTestCaseCoverageMode() {
+    return testCaseCoverageMode;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TEST_CASE_COVERAGE_MODE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setTestCaseCoverageMode(@jakarta.annotation.Nonnull TestCaseCoverageMode testCaseCoverageMode) {
+    this.testCaseCoverageMode = testCaseCoverageMode;
   }
 
 
@@ -195,6 +257,8 @@ public class CreateProjectApiModel {
     }
     CreateProjectApiModel createProjectApiModel = (CreateProjectApiModel) o;
     return Objects.equals(this.name, createProjectApiModel.name) &&
+        Objects.equals(this.testStrategy, createProjectApiModel.testStrategy) &&
+        Objects.equals(this.testCaseCoverageMode, createProjectApiModel.testCaseCoverageMode) &&
         equalsNullable(this.description, createProjectApiModel.description) &&
         equalsNullable(this.isFavorite, createProjectApiModel.isFavorite) &&
         equalsNullable(this.workflowId, createProjectApiModel.workflowId);
@@ -206,7 +270,7 @@ public class CreateProjectApiModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, hashCodeNullable(description), hashCodeNullable(isFavorite), hashCodeNullable(workflowId));
+    return Objects.hash(name, testStrategy, testCaseCoverageMode, hashCodeNullable(description), hashCodeNullable(isFavorite), hashCodeNullable(workflowId));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -221,6 +285,8 @@ public class CreateProjectApiModel {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateProjectApiModel {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    testStrategy: ").append(toIndentedString(testStrategy)).append("\n");
+    sb.append("    testCaseCoverageMode: ").append(toIndentedString(testCaseCoverageMode)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    isFavorite: ").append(toIndentedString(isFavorite)).append("\n");
     sb.append("    workflowId: ").append(toIndentedString(workflowId)).append("\n");

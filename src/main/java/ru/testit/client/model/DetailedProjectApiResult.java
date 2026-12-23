@@ -29,6 +29,8 @@ import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.CustomAttributeApiResult;
 import ru.testit.client.model.ProjectType;
+import ru.testit.client.model.TestCaseCoverageMode;
+import ru.testit.client.model.TestStrategy;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.NoSuchElementException;
@@ -50,6 +52,8 @@ import ru.testit.client.invoker.JSON;
   DetailedProjectApiResult.JSON_PROPERTY_GLOBAL_ID,
   DetailedProjectApiResult.JSON_PROPERTY_TYPE,
   DetailedProjectApiResult.JSON_PROPERTY_WORKFLOW_ID,
+  DetailedProjectApiResult.JSON_PROPERTY_TEST_STRATEGY,
+  DetailedProjectApiResult.JSON_PROPERTY_TEST_CASE_COVERAGE_MODE,
   DetailedProjectApiResult.JSON_PROPERTY_ATTRIBUTES_SCHEME,
   DetailedProjectApiResult.JSON_PROPERTY_TEST_PLANS_ATTRIBUTES_SCHEME,
   DetailedProjectApiResult.JSON_PROPERTY_DESCRIPTION,
@@ -101,6 +105,14 @@ public class DetailedProjectApiResult {
   public static final String JSON_PROPERTY_WORKFLOW_ID = "workflowId";
   @jakarta.annotation.Nonnull
   private UUID workflowId;
+
+  public static final String JSON_PROPERTY_TEST_STRATEGY = "testStrategy";
+  @jakarta.annotation.Nonnull
+  private TestStrategy testStrategy;
+
+  public static final String JSON_PROPERTY_TEST_CASE_COVERAGE_MODE = "testCaseCoverageMode";
+  @jakarta.annotation.Nonnull
+  private TestCaseCoverageMode testCaseCoverageMode;
 
   public static final String JSON_PROPERTY_ATTRIBUTES_SCHEME = "attributesScheme";
   private JsonNullable<List<CustomAttributeApiResult>> attributesScheme = JsonNullable.<List<CustomAttributeApiResult>>undefined();
@@ -379,6 +391,56 @@ public class DetailedProjectApiResult {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setWorkflowId(@jakarta.annotation.Nonnull UUID workflowId) {
     this.workflowId = workflowId;
+  }
+
+
+  public DetailedProjectApiResult testStrategy(@jakarta.annotation.Nonnull TestStrategy testStrategy) {
+    this.testStrategy = testStrategy;
+    return this;
+  }
+
+  /**
+   * Test strategy of the project
+   * @return testStrategy
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_TEST_STRATEGY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public TestStrategy getTestStrategy() {
+    return testStrategy;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TEST_STRATEGY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setTestStrategy(@jakarta.annotation.Nonnull TestStrategy testStrategy) {
+    this.testStrategy = testStrategy;
+  }
+
+
+  public DetailedProjectApiResult testCaseCoverageMode(@jakarta.annotation.Nonnull TestCaseCoverageMode testCaseCoverageMode) {
+    this.testCaseCoverageMode = testCaseCoverageMode;
+    return this;
+  }
+
+  /**
+   * Coverage mode of test cases of the project
+   * @return testCaseCoverageMode
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_TEST_CASE_COVERAGE_MODE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public TestCaseCoverageMode getTestCaseCoverageMode() {
+    return testCaseCoverageMode;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TEST_CASE_COVERAGE_MODE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setTestCaseCoverageMode(@jakarta.annotation.Nonnull TestCaseCoverageMode testCaseCoverageMode) {
+    this.testCaseCoverageMode = testCaseCoverageMode;
   }
 
 
@@ -725,6 +787,8 @@ public class DetailedProjectApiResult {
         Objects.equals(this.globalId, detailedProjectApiResult.globalId) &&
         Objects.equals(this.type, detailedProjectApiResult.type) &&
         Objects.equals(this.workflowId, detailedProjectApiResult.workflowId) &&
+        Objects.equals(this.testStrategy, detailedProjectApiResult.testStrategy) &&
+        Objects.equals(this.testCaseCoverageMode, detailedProjectApiResult.testCaseCoverageMode) &&
         equalsNullable(this.attributesScheme, detailedProjectApiResult.attributesScheme) &&
         equalsNullable(this.testPlansAttributesScheme, detailedProjectApiResult.testPlansAttributesScheme) &&
         equalsNullable(this.description, detailedProjectApiResult.description) &&
@@ -742,7 +806,7 @@ public class DetailedProjectApiResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, isFavorite, workItemsCount, isDeleted, createdDate, createdById, globalId, type, workflowId, hashCodeNullable(attributesScheme), hashCodeNullable(testPlansAttributesScheme), hashCodeNullable(description), hashCodeNullable(testCasesCount), hashCodeNullable(sharedStepsCount), hashCodeNullable(checkListsCount), hashCodeNullable(autoTestsCount), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById));
+    return Objects.hash(id, name, isFavorite, workItemsCount, isDeleted, createdDate, createdById, globalId, type, workflowId, testStrategy, testCaseCoverageMode, hashCodeNullable(attributesScheme), hashCodeNullable(testPlansAttributesScheme), hashCodeNullable(description), hashCodeNullable(testCasesCount), hashCodeNullable(sharedStepsCount), hashCodeNullable(checkListsCount), hashCodeNullable(autoTestsCount), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -766,6 +830,8 @@ public class DetailedProjectApiResult {
     sb.append("    globalId: ").append(toIndentedString(globalId)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    workflowId: ").append(toIndentedString(workflowId)).append("\n");
+    sb.append("    testStrategy: ").append(toIndentedString(testStrategy)).append("\n");
+    sb.append("    testCaseCoverageMode: ").append(toIndentedString(testCaseCoverageMode)).append("\n");
     sb.append("    attributesScheme: ").append(toIndentedString(attributesScheme)).append("\n");
     sb.append("    testPlansAttributesScheme: ").append(toIndentedString(testPlansAttributesScheme)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");

@@ -4,8 +4,6 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**addTestPointsWithSections**](TestPlansApi.md#addTestPointsWithSections) | **POST** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections |
-| [**addWorkItemsWithSections**](TestPlansApi.md#addWorkItemsWithSections) | **POST** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites |
 | [**apiV2TestPlansIdAnalyticsGet**](TestPlansApi.md#apiV2TestPlansIdAnalyticsGet) | **GET** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan |
 | [**apiV2TestPlansIdAutobalancePost**](TestPlansApi.md#apiV2TestPlansIdAutobalancePost) | **POST** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users |
 | [**apiV2TestPlansIdConfigurationsGet**](TestPlansApi.md#apiV2TestPlansIdConfigurationsGet) | **GET** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations |
@@ -15,7 +13,6 @@ All URIs are relative to *http://localhost*
 | [**apiV2TestPlansIdLinksGet**](TestPlansApi.md#apiV2TestPlansIdLinksGet) | **GET** /api/v2/testPlans/{id}/links | Get Links of TestPlan |
 | [**apiV2TestPlansIdPatch**](TestPlansApi.md#apiV2TestPlansIdPatch) | **PATCH** /api/v2/testPlans/{id} | Patch test plan |
 | [**apiV2TestPlansIdSummariesGet**](TestPlansApi.md#apiV2TestPlansIdSummariesGet) | **GET** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan |
-| [**apiV2TestPlansIdTestPointsLastResultsGet**](TestPlansApi.md#apiV2TestPlansIdTestPointsLastResultsGet) | **GET** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan |
 | [**apiV2TestPlansIdTestPointsResetPost**](TestPlansApi.md#apiV2TestPlansIdTestPointsResetPost) | **POST** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan |
 | [**apiV2TestPlansIdTestPointsTesterDelete**](TestPlansApi.md#apiV2TestPlansIdTestPointsTesterDelete) | **DELETE** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points |
 | [**apiV2TestPlansIdTestPointsTesterUserIdPost**](TestPlansApi.md#apiV2TestPlansIdTestPointsTesterUserIdPost) | **POST** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points |
@@ -36,185 +33,6 @@ All URIs are relative to *http://localhost*
 | [**start**](TestPlansApi.md#start) | **POST** /api/v2/testPlans/{id}/start | Start TestPlan |
 | [**updateTestPlan**](TestPlansApi.md#updateTestPlan) | **PUT** /api/v2/testPlans | Update TestPlan |
 
-
-
-## addTestPointsWithSections
-
-> addTestPointsWithSections(id, workItemSelectModel)
-
-Add test-points to TestPlan with sections
-
-### Example
-
-```java
-// Import classes:
-import ru.testit.client.invoker.ApiClient;
-import ru.testit.client.invoker.ApiException;
-import ru.testit.client.invoker.Configuration;
-import ru.testit.client.invoker.auth.*;
-import ru.testit.client.invoker.model.*;
-import ru.testit.client.api.TestPlansApi;
-
-public class Example {
-    public static void main(String[] args) {
-        ApiClient defaultClient = Configuration.getDefaultApiClient();
-        defaultClient.setBasePath("http://localhost");
-        
-        // Configure API key authorization: PrivateToken
-        ApiKeyAuth PrivateToken = (ApiKeyAuth) defaultClient.getAuthentication("PrivateToken");
-        PrivateToken.setApiKey("YOUR API KEY");
-        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-        //PrivateToken.setApiKeyPrefix("Token");
-
-        // Configure API key authorization: Identity.Application
-        ApiKeyAuth Identity.Application = (ApiKeyAuth) defaultClient.getAuthentication("Identity.Application");
-        Identity.Application.setApiKey("YOUR API KEY");
-        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-        //Identity.Application.setApiKeyPrefix("Token");
-
-        TestPlansApi apiInstance = new TestPlansApi(defaultClient);
-        String id = "3fa85f64-5717-4562-b3fc-2c963f66afa6"; // String | Test plan internal (guid format) or global (int format) identifier
-        WorkItemSelectModel workItemSelectModel = new WorkItemSelectModel(); // WorkItemSelectModel | Filter object to retrieve work items for test-suite's project
-        try {
-            apiInstance.addTestPointsWithSections(id, workItemSelectModel);
-        } catch (ApiException e) {
-            System.err.println("Exception when calling TestPlansApi#addTestPointsWithSections");
-            System.err.println("Status code: " + e.getCode());
-            System.err.println("Reason: " + e.getResponseBody());
-            System.err.println("Response headers: " + e.getResponseHeaders());
-            e.printStackTrace();
-        }
-    }
-}
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **id** | **String**| Test plan internal (guid format) or global (int format) identifier | |
-| **workItemSelectModel** | [**WorkItemSelectModel**](WorkItemSelectModel.md)| Filter object to retrieve work items for test-suite&#39;s project | [optional] |
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **204** | Successful operation |  -  |
-| **400** | Bad Request |  -  |
-| **401** | Unauthorized |  -  |
-| **403** | Update permission for test plan is required |  -  |
-| **404** | Test suite with provided ID was not found |  -  |
-| **409** | Conflict |  -  |
-| **422** | Shared steps cannot be added to test suite |  -  |
-
-
-## addWorkItemsWithSections
-
-> addWorkItemsWithSections(id, UUID)
-
-Add WorkItems to TestPlan with Sections as TestSuites
-
-
-Use case
-
-User sets TestPlan identifier
-
-User sets WorkItem identifiers (listed in request example)
-
-User runs method execution
-
-System added WorkItems and Sections to TestPlan
-
-System returns no content response
-
-### Example
-
-```java
-// Import classes:
-import ru.testit.client.invoker.ApiClient;
-import ru.testit.client.invoker.ApiException;
-import ru.testit.client.invoker.Configuration;
-import ru.testit.client.invoker.auth.*;
-import ru.testit.client.invoker.model.*;
-import ru.testit.client.api.TestPlansApi;
-
-public class Example {
-    public static void main(String[] args) {
-        ApiClient defaultClient = Configuration.getDefaultApiClient();
-        defaultClient.setBasePath("http://localhost");
-        
-        // Configure API key authorization: PrivateToken
-        ApiKeyAuth PrivateToken = (ApiKeyAuth) defaultClient.getAuthentication("PrivateToken");
-        PrivateToken.setApiKey("YOUR API KEY");
-        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-        //PrivateToken.setApiKeyPrefix("Token");
-
-        // Configure API key authorization: Identity.Application
-        ApiKeyAuth Identity.Application = (ApiKeyAuth) defaultClient.getAuthentication("Identity.Application");
-        Identity.Application.setApiKey("YOUR API KEY");
-        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-        //Identity.Application.setApiKeyPrefix("Token");
-
-        TestPlansApi apiInstance = new TestPlansApi(defaultClient);
-        String id = "3fa85f64-5717-4562-b3fc-2c963f66afa6"; // String | Test plan internal (guid format) or global (int format) identifier
-        Set<UUID> UUID = Arrays.asList(); // Set<UUID> | 
-        try {
-            apiInstance.addWorkItemsWithSections(id, UUID);
-        } catch (ApiException e) {
-            System.err.println("Exception when calling TestPlansApi#addWorkItemsWithSections");
-            System.err.println("Status code: " + e.getCode());
-            System.err.println("Reason: " + e.getResponseBody());
-            System.err.println("Response headers: " + e.getResponseHeaders());
-            e.printStackTrace();
-        }
-    }
-}
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **id** | **String**| Test plan internal (guid format) or global (int format) identifier | |
-| **UUID** | **List&lt;UUID&gt;**|  | [optional] |
-
-### Return type
-
-null (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **204** | Successful operation |  -  |
-| **400** |  TestPlan is locked  Some of configurations do not exist in the project, or they are not active |  -  |
-| **401** | Unauthorized |  -  |
-| **403** | Update permission for TestPlan required |  -  |
-| **404** |  Can&#39;t find a TestPlan with id  Some of workItems do not exist |  -  |
-| **409** | Conflict |  -  |
-| **422** | Can&#39;t put a SharedSteps in the TestSuite |  -  |
 
 
 ## apiV2TestPlansIdAnalyticsGet
@@ -1056,112 +874,6 @@ public class Example {
 | **422** | Unprocessable Entity |  -  |
 
 
-## apiV2TestPlansIdTestPointsLastResultsGet
-
-> List&lt;TestPointWithLastResultResponseModel&gt; apiV2TestPlansIdTestPointsLastResultsGet(id, testerId, skip, take, orderBy, searchField, searchValue)
-
-Get TestPoints with last result from TestPlan
-
-
-Use case
-
-User sets test plan identifier
-
-User sets filter (listed in request example)
-
-User runs method execution
-
-System return test points with last result from test plan
-
-### Example
-
-```java
-import java.util.UUID;
-// Import classes:
-import ru.testit.client.invoker.ApiClient;
-import ru.testit.client.invoker.ApiException;
-import ru.testit.client.invoker.Configuration;
-import ru.testit.client.invoker.auth.*;
-import ru.testit.client.invoker.model.*;
-import ru.testit.client.api.TestPlansApi;
-
-public class Example {
-    public static void main(String[] args) {
-        ApiClient defaultClient = Configuration.getDefaultApiClient();
-        defaultClient.setBasePath("http://localhost");
-        
-        // Configure API key authorization: PrivateToken
-        ApiKeyAuth PrivateToken = (ApiKeyAuth) defaultClient.getAuthentication("PrivateToken");
-        PrivateToken.setApiKey("YOUR API KEY");
-        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-        //PrivateToken.setApiKeyPrefix("Token");
-
-        // Configure API key authorization: Identity.Application
-        ApiKeyAuth Identity.Application = (ApiKeyAuth) defaultClient.getAuthentication("Identity.Application");
-        Identity.Application.setApiKey("YOUR API KEY");
-        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
-        //Identity.Application.setApiKeyPrefix("Token");
-
-        TestPlansApi apiInstance = new TestPlansApi(defaultClient);
-        String id = "3fa85f64-5717-4562-b3fc-2c963f66afa6"; // String | Test plan internal (guid format) or global (int format) identifier
-        UUID testerId = UUID.randomUUID(); // UUID | 
-        Integer skip = 56; // Integer | Amount of items to be skipped (offset)
-        Integer take = 56; // Integer | Amount of items to be taken (limit)
-        String orderBy = "orderBy_example"; // String | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
-        String searchField = "searchField_example"; // String | Property name for searching
-        String searchValue = "searchValue_example"; // String | Value for searching
-        try {
-            List<TestPointWithLastResultResponseModel> result = apiInstance.apiV2TestPlansIdTestPointsLastResultsGet(id, testerId, skip, take, orderBy, searchField, searchValue);
-            System.out.println(result);
-        } catch (ApiException e) {
-            System.err.println("Exception when calling TestPlansApi#apiV2TestPlansIdTestPointsLastResultsGet");
-            System.err.println("Status code: " + e.getCode());
-            System.err.println("Reason: " + e.getResponseBody());
-            System.err.println("Response headers: " + e.getResponseHeaders());
-            e.printStackTrace();
-        }
-    }
-}
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **id** | **String**| Test plan internal (guid format) or global (int format) identifier | |
-| **testerId** | **UUID**|  | [optional] |
-| **skip** | **Integer**| Amount of items to be skipped (offset) | [optional] |
-| **take** | **Integer**| Amount of items to be taken (limit) | [optional] |
-| **orderBy** | **String**| SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) | [optional] |
-| **searchField** | **String**| Property name for searching | [optional] |
-| **searchValue** | **String**| Value for searching | [optional] |
-
-### Return type
-
-[**List&lt;TestPointWithLastResultResponseModel&gt;**](TestPointWithLastResultResponseModel.md)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Successful operation |  * Pagination-Skip - Skipped amount of items <br>  * Pagination-Take - Taken items <br>  * Pagination-Pages - Expected number of pages <br>  * Pagination-Total-Items - Total count of items <br>  |
-| **400** | Bad Request |  -  |
-| **401** | Unauthorized |  -  |
-| **403** | Read permission for test plan required |  -  |
-| **404** | TestPlan not found |  -  |
-| **409** | Conflict |  -  |
-| **422** | Unprocessable Entity |  -  |
-
-
 ## apiV2TestPlansIdTestPointsResetPost
 
 > apiV2TestPlansIdTestPointsResetPost(id, UUID)
@@ -1909,7 +1621,7 @@ public class Example {
 
 ## clone
 
-> TestPlanModel clone(id)
+> TestPlanModel clone(id, cloneTestPlanApiModel)
 
 Clone TestPlan
 
@@ -1917,6 +1629,8 @@ Clone TestPlan
 Use case
 
 User sets test plan identifier
+
+User chooses whether to keep assigned testers
 
 User runs method execution
 
@@ -1954,8 +1668,9 @@ public class Example {
 
         TestPlansApi apiInstance = new TestPlansApi(defaultClient);
         String id = "3fa85f64-5717-4562-b3fc-2c963f66afa6"; // String | Test plan internal (guid format) or global (int format) identifier
+        CloneTestPlanApiModel cloneTestPlanApiModel = new CloneTestPlanApiModel(); // CloneTestPlanApiModel | Clone options. An empty body keeps the previous behavior — testers of the copy are reset
         try {
-            TestPlanModel result = apiInstance.clone(id);
+            TestPlanModel result = apiInstance.clone(id, cloneTestPlanApiModel);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TestPlansApi#clone");
@@ -1974,6 +1689,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **id** | **String**| Test plan internal (guid format) or global (int format) identifier | |
+| **cloneTestPlanApiModel** | [**CloneTestPlanApiModel**](CloneTestPlanApiModel.md)| Clone options. An empty body keeps the previous behavior — testers of the copy are reset | [optional] |
 
 ### Return type
 
@@ -1985,7 +1701,7 @@ public class Example {
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### HTTP response details

@@ -22,10 +22,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import org.openapitools.jackson.nullable.JsonNullable;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import ru.testit.client.invoker.JSON;
 
@@ -34,39 +30,66 @@ import ru.testit.client.invoker.JSON;
  * WebhookResponse
  */
 @JsonPropertyOrder({
+  WebhookResponse.JSON_PROPERTY_URI,
   WebhookResponse.JSON_PROPERTY_STATUS_CODE,
+  WebhookResponse.JSON_PROPERTY_REQUEST_BODY,
   WebhookResponse.JSON_PROPERTY_REQUEST_META,
   WebhookResponse.JSON_PROPERTY_RESPONSE_BODY,
-  WebhookResponse.JSON_PROPERTY_RESPONSE_META,
-  WebhookResponse.JSON_PROPERTY_URI,
-  WebhookResponse.JSON_PROPERTY_REQUEST_BODY
+  WebhookResponse.JSON_PROPERTY_RESPONSE_META
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class WebhookResponse {
+  public static final String JSON_PROPERTY_URI = "uri";
+  @jakarta.annotation.Nullable
+  private String uri;
+
   public static final String JSON_PROPERTY_STATUS_CODE = "statusCode";
   @jakarta.annotation.Nonnull
   private Integer statusCode;
 
+  public static final String JSON_PROPERTY_REQUEST_BODY = "requestBody";
+  @jakarta.annotation.Nullable
+  private String requestBody;
+
   public static final String JSON_PROPERTY_REQUEST_META = "requestMeta";
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private String requestMeta;
 
   public static final String JSON_PROPERTY_RESPONSE_BODY = "responseBody";
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private String responseBody;
 
   public static final String JSON_PROPERTY_RESPONSE_META = "responseMeta";
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   private String responseMeta;
-
-  public static final String JSON_PROPERTY_URI = "uri";
-  private JsonNullable<String> uri = JsonNullable.<String>undefined();
-
-  public static final String JSON_PROPERTY_REQUEST_BODY = "requestBody";
-  private JsonNullable<String> requestBody = JsonNullable.<String>undefined();
 
   public WebhookResponse() { 
   }
+
+  public WebhookResponse uri(@jakarta.annotation.Nullable String uri) {
+    this.uri = uri;
+    return this;
+  }
+
+  /**
+   * Get uri
+   * @return uri
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_URI)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getUri() {
+    return uri;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_URI)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setUri(@jakarta.annotation.Nullable String uri) {
+    this.uri = uri;
+  }
+
 
   public WebhookResponse statusCode(@jakarta.annotation.Nonnull Integer statusCode) {
     this.statusCode = statusCode;
@@ -93,7 +116,32 @@ public class WebhookResponse {
   }
 
 
-  public WebhookResponse requestMeta(@jakarta.annotation.Nonnull String requestMeta) {
+  public WebhookResponse requestBody(@jakarta.annotation.Nullable String requestBody) {
+    this.requestBody = requestBody;
+    return this;
+  }
+
+  /**
+   * Get requestBody
+   * @return requestBody
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_REQUEST_BODY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getRequestBody() {
+    return requestBody;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_REQUEST_BODY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setRequestBody(@jakarta.annotation.Nullable String requestBody) {
+    this.requestBody = requestBody;
+  }
+
+
+  public WebhookResponse requestMeta(@jakarta.annotation.Nullable String requestMeta) {
     this.requestMeta = requestMeta;
     return this;
   }
@@ -102,7 +150,7 @@ public class WebhookResponse {
    * Get requestMeta
    * @return requestMeta
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_REQUEST_META)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -113,12 +161,12 @@ public class WebhookResponse {
 
   @JsonProperty(JSON_PROPERTY_REQUEST_META)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setRequestMeta(@jakarta.annotation.Nonnull String requestMeta) {
+  public void setRequestMeta(@jakarta.annotation.Nullable String requestMeta) {
     this.requestMeta = requestMeta;
   }
 
 
-  public WebhookResponse responseBody(@jakarta.annotation.Nonnull String responseBody) {
+  public WebhookResponse responseBody(@jakarta.annotation.Nullable String responseBody) {
     this.responseBody = responseBody;
     return this;
   }
@@ -127,7 +175,7 @@ public class WebhookResponse {
    * Get responseBody
    * @return responseBody
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_RESPONSE_BODY)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -138,12 +186,12 @@ public class WebhookResponse {
 
   @JsonProperty(JSON_PROPERTY_RESPONSE_BODY)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setResponseBody(@jakarta.annotation.Nonnull String responseBody) {
+  public void setResponseBody(@jakarta.annotation.Nullable String responseBody) {
     this.responseBody = responseBody;
   }
 
 
-  public WebhookResponse responseMeta(@jakarta.annotation.Nonnull String responseMeta) {
+  public WebhookResponse responseMeta(@jakarta.annotation.Nullable String responseMeta) {
     this.responseMeta = responseMeta;
     return this;
   }
@@ -152,7 +200,7 @@ public class WebhookResponse {
    * Get responseMeta
    * @return responseMeta
    */
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   @JsonProperty(JSON_PROPERTY_RESPONSE_META)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
@@ -163,74 +211,8 @@ public class WebhookResponse {
 
   @JsonProperty(JSON_PROPERTY_RESPONSE_META)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setResponseMeta(@jakarta.annotation.Nonnull String responseMeta) {
+  public void setResponseMeta(@jakarta.annotation.Nullable String responseMeta) {
     this.responseMeta = responseMeta;
-  }
-
-
-  public WebhookResponse uri(@jakarta.annotation.Nullable String uri) {
-    this.uri = JsonNullable.<String>of(uri);
-    return this;
-  }
-
-  /**
-   * Get uri
-   * @return uri
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public String getUri() {
-        return uri.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_URI)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<String> getUri_JsonNullable() {
-    return uri;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_URI)
-  public void setUri_JsonNullable(JsonNullable<String> uri) {
-    this.uri = uri;
-  }
-
-  public void setUri(@jakarta.annotation.Nullable String uri) {
-    this.uri = JsonNullable.<String>of(uri);
-  }
-
-
-  public WebhookResponse requestBody(@jakarta.annotation.Nullable String requestBody) {
-    this.requestBody = JsonNullable.<String>of(requestBody);
-    return this;
-  }
-
-  /**
-   * Get requestBody
-   * @return requestBody
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public String getRequestBody() {
-        return requestBody.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_REQUEST_BODY)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<String> getRequestBody_JsonNullable() {
-    return requestBody;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_REQUEST_BODY)
-  public void setRequestBody_JsonNullable(JsonNullable<String> requestBody) {
-    this.requestBody = requestBody;
-  }
-
-  public void setRequestBody(@jakarta.annotation.Nullable String requestBody) {
-    this.requestBody = JsonNullable.<String>of(requestBody);
   }
 
 
@@ -246,40 +228,29 @@ public class WebhookResponse {
       return false;
     }
     WebhookResponse webhookResponse = (WebhookResponse) o;
-    return Objects.equals(this.statusCode, webhookResponse.statusCode) &&
+    return Objects.equals(this.uri, webhookResponse.uri) &&
+        Objects.equals(this.statusCode, webhookResponse.statusCode) &&
+        Objects.equals(this.requestBody, webhookResponse.requestBody) &&
         Objects.equals(this.requestMeta, webhookResponse.requestMeta) &&
         Objects.equals(this.responseBody, webhookResponse.responseBody) &&
-        Objects.equals(this.responseMeta, webhookResponse.responseMeta) &&
-        equalsNullable(this.uri, webhookResponse.uri) &&
-        equalsNullable(this.requestBody, webhookResponse.requestBody);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+        Objects.equals(this.responseMeta, webhookResponse.responseMeta);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(statusCode, requestMeta, responseBody, responseMeta, hashCodeNullable(uri), hashCodeNullable(requestBody));
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(uri, statusCode, requestBody, requestMeta, responseBody, responseMeta);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class WebhookResponse {\n");
+    sb.append("    uri: ").append(toIndentedString(uri)).append("\n");
     sb.append("    statusCode: ").append(toIndentedString(statusCode)).append("\n");
+    sb.append("    requestBody: ").append(toIndentedString(requestBody)).append("\n");
     sb.append("    requestMeta: ").append(toIndentedString(requestMeta)).append("\n");
     sb.append("    responseBody: ").append(toIndentedString(responseBody)).append("\n");
     sb.append("    responseMeta: ").append(toIndentedString(responseMeta)).append("\n");
-    sb.append("    uri: ").append(toIndentedString(uri)).append("\n");
-    sb.append("    requestBody: ").append(toIndentedString(requestBody)).append("\n");
     sb.append("}");
     return sb.toString();
   }

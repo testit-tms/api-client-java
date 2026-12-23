@@ -30,6 +30,7 @@ import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.AuditApiResult;
 import ru.testit.client.model.TestPlanTestPointsSectionSearchApiResult;
+import ru.testit.client.model.WorkItemEntityTypeApiModel;
 import ru.testit.client.model.WorkItemPriority;
 import ru.testit.client.model.WorkItemState;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -52,6 +53,7 @@ import ru.testit.client.invoker.JSON;
   TestPlanTestPointsWorkItemSearchApiResult.JSON_PROPERTY_TAGS,
   TestPlanTestPointsWorkItemSearchApiResult.JSON_PROPERTY_ATTRIBUTES,
   TestPlanTestPointsWorkItemSearchApiResult.JSON_PROPERTY_IS_AUTOMATED,
+  TestPlanTestPointsWorkItemSearchApiResult.JSON_PROPERTY_TYPE,
   TestPlanTestPointsWorkItemSearchApiResult.JSON_PROPERTY_NAME,
   TestPlanTestPointsWorkItemSearchApiResult.JSON_PROPERTY_PRIORITY,
   TestPlanTestPointsWorkItemSearchApiResult.JSON_PROPERTY_SECTION,
@@ -98,6 +100,10 @@ public class TestPlanTestPointsWorkItemSearchApiResult {
   public static final String JSON_PROPERTY_IS_AUTOMATED = "isAutomated";
   @jakarta.annotation.Nonnull
   private Boolean isAutomated;
+
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @jakarta.annotation.Nonnull
+  private WorkItemEntityTypeApiModel type;
 
   public static final String JSON_PROPERTY_NAME = "name";
   @jakarta.annotation.Nonnull
@@ -371,6 +377,31 @@ public class TestPlanTestPointsWorkItemSearchApiResult {
   }
 
 
+  public TestPlanTestPointsWorkItemSearchApiResult type(@jakarta.annotation.Nonnull WorkItemEntityTypeApiModel type) {
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Get type
+   * @return type
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public WorkItemEntityTypeApiModel getType() {
+    return type;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TYPE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setType(@jakarta.annotation.Nonnull WorkItemEntityTypeApiModel type) {
+    this.type = type;
+  }
+
+
   public TestPlanTestPointsWorkItemSearchApiResult name(@jakarta.annotation.Nonnull String name) {
     this.name = name;
     return this;
@@ -624,6 +655,7 @@ public class TestPlanTestPointsWorkItemSearchApiResult {
         Objects.equals(this.tags, testPlanTestPointsWorkItemSearchApiResult.tags) &&
         Objects.equals(this.attributes, testPlanTestPointsWorkItemSearchApiResult.attributes) &&
         Objects.equals(this.isAutomated, testPlanTestPointsWorkItemSearchApiResult.isAutomated) &&
+        Objects.equals(this.type, testPlanTestPointsWorkItemSearchApiResult.type) &&
         Objects.equals(this.name, testPlanTestPointsWorkItemSearchApiResult.name) &&
         Objects.equals(this.priority, testPlanTestPointsWorkItemSearchApiResult.priority) &&
         Objects.equals(this.section, testPlanTestPointsWorkItemSearchApiResult.section) &&
@@ -640,7 +672,7 @@ public class TestPlanTestPointsWorkItemSearchApiResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, globalId, versionId, versionNumber, duration, state, tags, attributes, isAutomated, name, priority, section, created, hashCodeNullable(medianDuration), hashCodeNullable(isDeleted), hashCodeNullable(orderRank), hashCodeNullable(modified));
+    return Objects.hash(id, globalId, versionId, versionNumber, duration, state, tags, attributes, isAutomated, type, name, priority, section, created, hashCodeNullable(medianDuration), hashCodeNullable(isDeleted), hashCodeNullable(orderRank), hashCodeNullable(modified));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -663,6 +695,7 @@ public class TestPlanTestPointsWorkItemSearchApiResult {
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    isAutomated: ").append(toIndentedString(isAutomated)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    priority: ").append(toIndentedString(priority)).append("\n");
     sb.append("    section: ").append(toIndentedString(section)).append("\n");

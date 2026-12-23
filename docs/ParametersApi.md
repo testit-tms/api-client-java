@@ -207,7 +207,7 @@ null (empty response body)
 
 ## apiV2ParametersGroupsGet
 
-> List&lt;ParameterGroupApiResult&gt; apiV2ParametersGroupsGet(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue)
+> List&lt;ParameterGroupApiResult&gt; apiV2ParametersGroupsGet(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue)
 
 Get parameters as group
 
@@ -249,7 +249,7 @@ public class Example {
         //Identity.Application.setApiKeyPrefix("Token");
 
         ParametersApi apiInstance = new ParametersApi(defaultClient);
-        Set<UUID> parameterKeyIds = Arrays.asList(); // Set<UUID> | 
+        Set<UUID> workItemParameterIds = Arrays.asList(); // Set<UUID> | 
         String name = "name_example"; // String | 
         Boolean isDeleted = true; // Boolean | 
         List<UUID> projectIds = Arrays.asList(); // List<UUID> | 
@@ -259,7 +259,7 @@ public class Example {
         String searchField = "searchField_example"; // String | Property name for searching
         String searchValue = "searchValue_example"; // String | Value for searching
         try {
-            List<ParameterGroupApiResult> result = apiInstance.apiV2ParametersGroupsGet(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
+            List<ParameterGroupApiResult> result = apiInstance.apiV2ParametersGroupsGet(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ParametersApi#apiV2ParametersGroupsGet");
@@ -277,7 +277,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **parameterKeyIds** | **List&lt;UUID&gt;**|  | [optional] |
+| **workItemParameterIds** | **List&lt;UUID&gt;**|  | [optional] |
 | **name** | **String**|  | [optional] |
 | **isDeleted** | **Boolean**|  | [optional] |
 | **projectIds** | **List&lt;UUID&gt;**|  | [optional] |

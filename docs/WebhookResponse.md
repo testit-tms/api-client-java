@@ -7,12 +7,12 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**uri** | **String** |  |  |
 |**statusCode** | **Integer** |  |  |
+|**requestBody** | **String** |  |  |
 |**requestMeta** | **String** |  |  |
 |**responseBody** | **String** |  |  |
 |**responseMeta** | **String** |  |  |
-|**uri** | **String** |  |  [optional] |
-|**requestBody** | **String** |  |  [optional] |
 
 
 

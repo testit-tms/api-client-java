@@ -68,6 +68,12 @@ public enum BackgroundJobType {
   
   IMPORT_AUTO_TESTS_REPORT("ImportAutoTestsReport"),
   
+  ANALYZE_AUTO_TEST_LAYERS("AnalyzeAutoTestLayers"),
+  
+  ACTUALIZE_WORK_ITEM_ITERATIONS("ActualizeWorkItemIterations"),
+  
+  ACTUALIZE_WORK_ITEM_PARAMETERS("ActualizeWorkItemParameters"),
+  
   UNKNOWN_DEFAULT_OPEN_API("unknown_default_open_api");
 
   private String value;
