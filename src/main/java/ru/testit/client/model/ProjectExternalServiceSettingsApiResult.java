@@ -22,10 +22,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import org.openapitools.jackson.nullable.JsonNullable;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import ru.testit.client.invoker.JSON;
 
@@ -39,13 +35,14 @@ import ru.testit.client.invoker.JSON;
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class ProjectExternalServiceSettingsApiResult {
   public static final String JSON_PROPERTY_SETTINGS = "settings";
-  private JsonNullable<Object> settings = JsonNullable.<Object>of(null);
+  @jakarta.annotation.Nullable
+  private Object settings = null;
 
   public ProjectExternalServiceSettingsApiResult() { 
   }
 
   public ProjectExternalServiceSettingsApiResult settings(@jakarta.annotation.Nullable Object settings) {
-    this.settings = JsonNullable.<Object>of(settings);
+    this.settings = settings;
     return this;
   }
 
@@ -54,26 +51,18 @@ public class ProjectExternalServiceSettingsApiResult {
    * @return settings
    */
   @jakarta.annotation.Nullable
-  @JsonIgnore
+  @JsonProperty(JSON_PROPERTY_SETTINGS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public Object getSettings() {
-        return settings.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_SETTINGS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getSettings_JsonNullable() {
     return settings;
   }
-  
-  @JsonProperty(JSON_PROPERTY_SETTINGS)
-  public void setSettings_JsonNullable(JsonNullable<Object> settings) {
-    this.settings = settings;
-  }
 
+
+  @JsonProperty(JSON_PROPERTY_SETTINGS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setSettings(@jakarta.annotation.Nullable Object settings) {
-    this.settings = JsonNullable.<Object>of(settings);
+    this.settings = settings;
   }
 
 
@@ -89,23 +78,12 @@ public class ProjectExternalServiceSettingsApiResult {
       return false;
     }
     ProjectExternalServiceSettingsApiResult projectExternalServiceSettingsApiResult = (ProjectExternalServiceSettingsApiResult) o;
-    return equalsNullable(this.settings, projectExternalServiceSettingsApiResult.settings);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    return Objects.equals(this.settings, projectExternalServiceSettingsApiResult.settings);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(settings));
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(settings);
   }
 
   @Override

@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**value** | **Object** |  |  [optional] |
+|**value** | **Object** |  |  |
 |**path** | **String** |  |  [optional] |
 |**op** | **String** |  |  [optional] |
 |**from** | **String** |  |  [optional] |

@@ -1,13 +1,13 @@
 
 
-# AutoTestCaseApiModel
+# RelatedTestCaseApiModel
 
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | **UUID** | Unique identifier of the automated test case |  |
+|**id** | **UUID** | Unique identifier of the related test case |  |
 
 
 

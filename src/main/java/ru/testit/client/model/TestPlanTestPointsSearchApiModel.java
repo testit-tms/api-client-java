@@ -30,6 +30,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.DateTimeRangeSelectorModel;
+import ru.testit.client.model.IFilter;
 import ru.testit.client.model.Int64RangeSelectorModel;
 import ru.testit.client.model.TestPointStatus;
 import ru.testit.client.model.WorkItemPriorityModel;
@@ -66,7 +67,8 @@ import ru.testit.client.invoker.JSON;
   TestPlanTestPointsSearchApiModel.JSON_PROPERTY_WORK_ITEM_CREATED_DATE,
   TestPlanTestPointsSearchApiModel.JSON_PROPERTY_WORK_ITEM_CREATED_BY_IDS,
   TestPlanTestPointsSearchApiModel.JSON_PROPERTY_WORK_ITEM_MODIFIED_DATE,
-  TestPlanTestPointsSearchApiModel.JSON_PROPERTY_WORK_ITEM_MODIFIED_BY_IDS
+  TestPlanTestPointsSearchApiModel.JSON_PROPERTY_WORK_ITEM_MODIFIED_BY_IDS,
+  TestPlanTestPointsSearchApiModel.JSON_PROPERTY_INQUIRY_FILTER
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class TestPlanTestPointsSearchApiModel {
@@ -139,6 +141,9 @@ public class TestPlanTestPointsSearchApiModel {
 
   public static final String JSON_PROPERTY_WORK_ITEM_MODIFIED_BY_IDS = "workItemModifiedByIds";
   private JsonNullable<List<UUID>> workItemModifiedByIds = JsonNullable.<List<UUID>>undefined();
+
+  public static final String JSON_PROPERTY_INQUIRY_FILTER = "inquiryFilter";
+  private JsonNullable<IFilter> inquiryFilter = JsonNullable.<IFilter>undefined();
 
   public TestPlanTestPointsSearchApiModel() { 
   }
@@ -1086,6 +1091,39 @@ public class TestPlanTestPointsSearchApiModel {
   }
 
 
+  public TestPlanTestPointsSearchApiModel inquiryFilter(@jakarta.annotation.Nullable IFilter inquiryFilter) {
+    this.inquiryFilter = JsonNullable.<IFilter>of(inquiryFilter);
+    return this;
+  }
+
+  /**
+   * Specifies inquiry filter over result.
+   * @return inquiryFilter
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public IFilter getInquiryFilter() {
+        return inquiryFilter.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_INQUIRY_FILTER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<IFilter> getInquiryFilter_JsonNullable() {
+    return inquiryFilter;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_INQUIRY_FILTER)
+  public void setInquiryFilter_JsonNullable(JsonNullable<IFilter> inquiryFilter) {
+    this.inquiryFilter = inquiryFilter;
+  }
+
+  public void setInquiryFilter(@jakarta.annotation.Nullable IFilter inquiryFilter) {
+    this.inquiryFilter = JsonNullable.<IFilter>of(inquiryFilter);
+  }
+
+
   /**
    * Return true if this TestPlanTestPointsSearchApiModel object is equal to o.
    */
@@ -1120,7 +1158,8 @@ public class TestPlanTestPointsSearchApiModel {
         equalsNullable(this.workItemCreatedDate, testPlanTestPointsSearchApiModel.workItemCreatedDate) &&
         equalsNullable(this.workItemCreatedByIds, testPlanTestPointsSearchApiModel.workItemCreatedByIds) &&
         equalsNullable(this.workItemModifiedDate, testPlanTestPointsSearchApiModel.workItemModifiedDate) &&
-        equalsNullable(this.workItemModifiedByIds, testPlanTestPointsSearchApiModel.workItemModifiedByIds);
+        equalsNullable(this.workItemModifiedByIds, testPlanTestPointsSearchApiModel.workItemModifiedByIds) &&
+        equalsNullable(this.inquiryFilter, testPlanTestPointsSearchApiModel.inquiryFilter);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1129,7 +1168,7 @@ public class TestPlanTestPointsSearchApiModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(testSuiteIds), hashCodeNullable(workItemGlobalIds), hashCodeNullable(workItemMedianDuration), hashCodeNullable(statuses), hashCodeNullable(statusCodes), hashCodeNullable(priorities), hashCodeNullable(isAutomated), hashCodeNullable(name), hashCodeNullable(configurationIds), hashCodeNullable(testerIds), hashCodeNullable(duration), hashCodeNullable(sectionIds), hashCodeNullable(createdDate), hashCodeNullable(createdByIds), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedByIds), hashCodeNullable(tags), hashCodeNullable(excludeTags), hashCodeNullable(attributes), hashCodeNullable(workItemCreatedDate), hashCodeNullable(workItemCreatedByIds), hashCodeNullable(workItemModifiedDate), hashCodeNullable(workItemModifiedByIds));
+    return Objects.hash(hashCodeNullable(testSuiteIds), hashCodeNullable(workItemGlobalIds), hashCodeNullable(workItemMedianDuration), hashCodeNullable(statuses), hashCodeNullable(statusCodes), hashCodeNullable(priorities), hashCodeNullable(isAutomated), hashCodeNullable(name), hashCodeNullable(configurationIds), hashCodeNullable(testerIds), hashCodeNullable(duration), hashCodeNullable(sectionIds), hashCodeNullable(createdDate), hashCodeNullable(createdByIds), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedByIds), hashCodeNullable(tags), hashCodeNullable(excludeTags), hashCodeNullable(attributes), hashCodeNullable(workItemCreatedDate), hashCodeNullable(workItemCreatedByIds), hashCodeNullable(workItemModifiedDate), hashCodeNullable(workItemModifiedByIds), hashCodeNullable(inquiryFilter));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1166,6 +1205,7 @@ public class TestPlanTestPointsSearchApiModel {
     sb.append("    workItemCreatedByIds: ").append(toIndentedString(workItemCreatedByIds)).append("\n");
     sb.append("    workItemModifiedDate: ").append(toIndentedString(workItemModifiedDate)).append("\n");
     sb.append("    workItemModifiedByIds: ").append(toIndentedString(workItemModifiedByIds)).append("\n");
+    sb.append("    inquiryFilter: ").append(toIndentedString(inquiryFilter)).append("\n");
     sb.append("}");
     return sb.toString();
   }

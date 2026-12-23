@@ -34,9 +34,11 @@ import ru.testit.client.model.AutoTestModel;
 import ru.testit.client.model.ExternalIssueApiResult;
 import ru.testit.client.model.IterationModel;
 import ru.testit.client.model.LinkModel;
+import ru.testit.client.model.RelatedTestCaseApiModel;
 import ru.testit.client.model.StepModel;
 import ru.testit.client.model.TagModel;
 import ru.testit.client.model.WorkItemEntityTypeApiModel;
+import ru.testit.client.model.WorkItemLayerApiResult;
 import ru.testit.client.model.WorkItemParameterKeyApiResult;
 import ru.testit.client.model.WorkItemPriorityApiModel;
 import ru.testit.client.model.WorkItemSourceTypeApiModel;
@@ -75,6 +77,7 @@ import ru.testit.client.invoker.JSON;
   WorkItemApiResult.JSON_PROPERTY_POSTCONDITION_STEPS,
   WorkItemApiResult.JSON_PROPERTY_ITERATIONS,
   WorkItemApiResult.JSON_PROPERTY_AUTO_TESTS,
+  WorkItemApiResult.JSON_PROPERTY_RELATED_WORK_ITEMS,
   WorkItemApiResult.JSON_PROPERTY_ATTACHMENTS,
   WorkItemApiResult.JSON_PROPERTY_LINKS,
   WorkItemApiResult.JSON_PROPERTY_EXTERNAL_ISSUES,
@@ -83,8 +86,12 @@ import ru.testit.client.invoker.JSON;
   WorkItemApiResult.JSON_PROPERTY_CREATED_BY_ID,
   WorkItemApiResult.JSON_PROPERTY_IS_DELETED,
   WorkItemApiResult.JSON_PROPERTY_DESCRIPTION,
+  WorkItemApiResult.JSON_PROPERTY_MUST_BE_APPROVED,
+  WorkItemApiResult.JSON_PROPERTY_EXTERNAL_ID,
+  WorkItemApiResult.JSON_PROPERTY_LAYER,
   WorkItemApiResult.JSON_PROPERTY_MODIFIED_DATE,
-  WorkItemApiResult.JSON_PROPERTY_MODIFIED_BY_ID
+  WorkItemApiResult.JSON_PROPERTY_MODIFIED_BY_ID,
+  WorkItemApiResult.JSON_PROPERTY_NAMESPACE
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class WorkItemApiResult {
@@ -180,6 +187,10 @@ public class WorkItemApiResult {
   @jakarta.annotation.Nonnull
   private List<AutoTestModel> autoTests = new ArrayList<>();
 
+  public static final String JSON_PROPERTY_RELATED_WORK_ITEMS = "relatedWorkItems";
+  @jakarta.annotation.Nonnull
+  private List<RelatedTestCaseApiModel> relatedWorkItems = new ArrayList<>();
+
   public static final String JSON_PROPERTY_ATTACHMENTS = "attachments";
   @jakarta.annotation.Nonnull
   private List<AttachmentModel> attachments = new ArrayList<>();
@@ -211,11 +222,23 @@ public class WorkItemApiResult {
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private JsonNullable<String> description = JsonNullable.<String>undefined();
 
+  public static final String JSON_PROPERTY_MUST_BE_APPROVED = "mustBeApproved";
+  private JsonNullable<Boolean> mustBeApproved = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
+  private JsonNullable<String> externalId = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_LAYER = "layer";
+  private JsonNullable<WorkItemLayerApiResult> layer = JsonNullable.<WorkItemLayerApiResult>undefined();
+
   public static final String JSON_PROPERTY_MODIFIED_DATE = "modifiedDate";
   private JsonNullable<OffsetDateTime> modifiedDate = JsonNullable.<OffsetDateTime>undefined();
 
   public static final String JSON_PROPERTY_MODIFIED_BY_ID = "modifiedById";
   private JsonNullable<UUID> modifiedById = JsonNullable.<UUID>undefined();
+
+  public static final String JSON_PROPERTY_NAMESPACE = "namespace";
+  private JsonNullable<String> namespace = JsonNullable.<String>undefined();
 
   public WorkItemApiResult() { 
   }
@@ -867,6 +890,39 @@ public class WorkItemApiResult {
   }
 
 
+  public WorkItemApiResult relatedWorkItems(@jakarta.annotation.Nonnull List<RelatedTestCaseApiModel> relatedWorkItems) {
+    this.relatedWorkItems = relatedWorkItems;
+    return this;
+  }
+
+  public WorkItemApiResult addRelatedWorkItemsItem(RelatedTestCaseApiModel relatedWorkItemsItem) {
+    if (this.relatedWorkItems == null) {
+      this.relatedWorkItems = new ArrayList<>();
+    }
+    this.relatedWorkItems.add(relatedWorkItemsItem);
+    return this;
+  }
+
+  /**
+   * Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field contains related manual test cases.
+   * @return relatedWorkItems
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_RELATED_WORK_ITEMS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public List<RelatedTestCaseApiModel> getRelatedWorkItems() {
+    return relatedWorkItems;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_RELATED_WORK_ITEMS)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setRelatedWorkItems(@jakarta.annotation.Nonnull List<RelatedTestCaseApiModel> relatedWorkItems) {
+    this.relatedWorkItems = relatedWorkItems;
+  }
+
+
   public WorkItemApiResult attachments(@jakarta.annotation.Nonnull List<AttachmentModel> attachments) {
     this.attachments = attachments;
     return this;
@@ -1107,6 +1163,105 @@ public class WorkItemApiResult {
   }
 
 
+  public WorkItemApiResult mustBeApproved(@jakarta.annotation.Nullable Boolean mustBeApproved) {
+    this.mustBeApproved = JsonNullable.<Boolean>of(mustBeApproved);
+    return this;
+  }
+
+  /**
+   * Indicates whether the work item has related manual tests with changes awaiting approval. Computed for auto test cases only; null for other work item types.
+   * @return mustBeApproved
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Boolean getMustBeApproved() {
+        return mustBeApproved.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_MUST_BE_APPROVED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Boolean> getMustBeApproved_JsonNullable() {
+    return mustBeApproved;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_MUST_BE_APPROVED)
+  public void setMustBeApproved_JsonNullable(JsonNullable<Boolean> mustBeApproved) {
+    this.mustBeApproved = mustBeApproved;
+  }
+
+  public void setMustBeApproved(@jakarta.annotation.Nullable Boolean mustBeApproved) {
+    this.mustBeApproved = JsonNullable.<Boolean>of(mustBeApproved);
+  }
+
+
+  public WorkItemApiResult externalId(@jakarta.annotation.Nullable String externalId) {
+    this.externalId = JsonNullable.<String>of(externalId);
+    return this;
+  }
+
+  /**
+   * External identifier of the work item from external systems
+   * @return externalId
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getExternalId() {
+        return externalId.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getExternalId_JsonNullable() {
+    return externalId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+  public void setExternalId_JsonNullable(JsonNullable<String> externalId) {
+    this.externalId = externalId;
+  }
+
+  public void setExternalId(@jakarta.annotation.Nullable String externalId) {
+    this.externalId = JsonNullable.<String>of(externalId);
+  }
+
+
+  public WorkItemApiResult layer(@jakarta.annotation.Nullable WorkItemLayerApiResult layer) {
+    this.layer = JsonNullable.<WorkItemLayerApiResult>of(layer);
+    return this;
+  }
+
+  /**
+   * Test pyramid layer of the work item
+   * @return layer
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public WorkItemLayerApiResult getLayer() {
+        return layer.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LAYER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<WorkItemLayerApiResult> getLayer_JsonNullable() {
+    return layer;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAYER)
+  public void setLayer_JsonNullable(JsonNullable<WorkItemLayerApiResult> layer) {
+    this.layer = layer;
+  }
+
+  public void setLayer(@jakarta.annotation.Nullable WorkItemLayerApiResult layer) {
+    this.layer = JsonNullable.<WorkItemLayerApiResult>of(layer);
+  }
+
+
   public WorkItemApiResult modifiedDate(@jakarta.annotation.Nullable OffsetDateTime modifiedDate) {
     this.modifiedDate = JsonNullable.<OffsetDateTime>of(modifiedDate);
     return this;
@@ -1173,6 +1328,39 @@ public class WorkItemApiResult {
   }
 
 
+  public WorkItemApiResult namespace(@jakarta.annotation.Nullable String namespace) {
+    this.namespace = JsonNullable.<String>of(namespace);
+    return this;
+  }
+
+  /**
+   * Full namespace of the work item
+   * @return namespace
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getNamespace() {
+        return namespace.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_NAMESPACE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getNamespace_JsonNullable() {
+    return namespace;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_NAMESPACE)
+  public void setNamespace_JsonNullable(JsonNullable<String> namespace) {
+    this.namespace = namespace;
+  }
+
+  public void setNamespace(@jakarta.annotation.Nullable String namespace) {
+    this.namespace = JsonNullable.<String>of(namespace);
+  }
+
+
   /**
    * Return true if this WorkItemApiResult object is equal to o.
    */
@@ -1208,6 +1396,7 @@ public class WorkItemApiResult {
         Objects.equals(this.postconditionSteps, workItemApiResult.postconditionSteps) &&
         Objects.equals(this.iterations, workItemApiResult.iterations) &&
         Objects.equals(this.autoTests, workItemApiResult.autoTests) &&
+        Objects.equals(this.relatedWorkItems, workItemApiResult.relatedWorkItems) &&
         Objects.equals(this.attachments, workItemApiResult.attachments) &&
         Objects.equals(this.links, workItemApiResult.links) &&
         Objects.equals(this.externalIssues, workItemApiResult.externalIssues) &&
@@ -1216,8 +1405,12 @@ public class WorkItemApiResult {
         Objects.equals(this.createdById, workItemApiResult.createdById) &&
         Objects.equals(this.isDeleted, workItemApiResult.isDeleted) &&
         equalsNullable(this.description, workItemApiResult.description) &&
+        equalsNullable(this.mustBeApproved, workItemApiResult.mustBeApproved) &&
+        equalsNullable(this.externalId, workItemApiResult.externalId) &&
+        equalsNullable(this.layer, workItemApiResult.layer) &&
         equalsNullable(this.modifiedDate, workItemApiResult.modifiedDate) &&
-        equalsNullable(this.modifiedById, workItemApiResult.modifiedById);
+        equalsNullable(this.modifiedById, workItemApiResult.modifiedById) &&
+        equalsNullable(this.namespace, workItemApiResult.namespace);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1226,7 +1419,7 @@ public class WorkItemApiResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, globalId, versionId, versionNumber, projectId, sectionId, name, sourceType, entityTypeName, duration, medianDuration, state, priority, isAutomated, attributes, tags, sectionPreconditionSteps, sectionPostconditionSteps, preconditionSteps, steps, postconditionSteps, iterations, autoTests, attachments, links, externalIssues, parameters, createdDate, createdById, isDeleted, hashCodeNullable(description), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById));
+    return Objects.hash(id, globalId, versionId, versionNumber, projectId, sectionId, name, sourceType, entityTypeName, duration, medianDuration, state, priority, isAutomated, attributes, tags, sectionPreconditionSteps, sectionPostconditionSteps, preconditionSteps, steps, postconditionSteps, iterations, autoTests, relatedWorkItems, attachments, links, externalIssues, parameters, createdDate, createdById, isDeleted, hashCodeNullable(description), hashCodeNullable(mustBeApproved), hashCodeNullable(externalId), hashCodeNullable(layer), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(namespace));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1263,6 +1456,7 @@ public class WorkItemApiResult {
     sb.append("    postconditionSteps: ").append(toIndentedString(postconditionSteps)).append("\n");
     sb.append("    iterations: ").append(toIndentedString(iterations)).append("\n");
     sb.append("    autoTests: ").append(toIndentedString(autoTests)).append("\n");
+    sb.append("    relatedWorkItems: ").append(toIndentedString(relatedWorkItems)).append("\n");
     sb.append("    attachments: ").append(toIndentedString(attachments)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    externalIssues: ").append(toIndentedString(externalIssues)).append("\n");
@@ -1271,8 +1465,12 @@ public class WorkItemApiResult {
     sb.append("    createdById: ").append(toIndentedString(createdById)).append("\n");
     sb.append("    isDeleted: ").append(toIndentedString(isDeleted)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    mustBeApproved: ").append(toIndentedString(mustBeApproved)).append("\n");
+    sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
+    sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    modifiedDate: ").append(toIndentedString(modifiedDate)).append("\n");
     sb.append("    modifiedById: ").append(toIndentedString(modifiedById)).append("\n");
+    sb.append("    namespace: ").append(toIndentedString(namespace)).append("\n");
     sb.append("}");
     return sb.toString();
   }

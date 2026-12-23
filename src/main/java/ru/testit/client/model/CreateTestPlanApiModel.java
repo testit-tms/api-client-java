@@ -52,6 +52,8 @@ import ru.testit.client.invoker.JSON;
   CreateTestPlanApiModel.JSON_PROPERTY_BUILD,
   CreateTestPlanApiModel.JSON_PROPERTY_PRODUCT_NAME,
   CreateTestPlanApiModel.JSON_PROPERTY_HAS_AUTOMATIC_DURATION_TIMER,
+  CreateTestPlanApiModel.JSON_PROPERTY_URL,
+  CreateTestPlanApiModel.JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED,
   CreateTestPlanApiModel.JSON_PROPERTY_TEST_SUITE
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
@@ -88,6 +90,12 @@ public class CreateTestPlanApiModel {
 
   public static final String JSON_PROPERTY_HAS_AUTOMATIC_DURATION_TIMER = "hasAutomaticDurationTimer";
   private JsonNullable<Boolean> hasAutomaticDurationTimer = JsonNullable.<Boolean>undefined();
+
+  public static final String JSON_PROPERTY_URL = "url";
+  private JsonNullable<String> url = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED = "bindDefectsToExternalIssueEnabled";
+  private JsonNullable<Boolean> bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>undefined();
 
   public static final String JSON_PROPERTY_TEST_SUITE = "testSuite";
   private JsonNullable<TestSuiteTestPlanApiModel> testSuite = JsonNullable.<TestSuiteTestPlanApiModel>undefined();
@@ -421,6 +429,72 @@ public class CreateTestPlanApiModel {
   }
 
 
+  public CreateTestPlanApiModel url(@jakarta.annotation.Nullable String url) {
+    this.url = JsonNullable.<String>of(url);
+    return this;
+  }
+
+  /**
+   * Url of the task-tracker issue linked to the test plan. Null creates the test plan without a link.
+   * @return url
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getUrl() {
+        return url.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getUrl_JsonNullable() {
+    return url;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_URL)
+  public void setUrl_JsonNullable(JsonNullable<String> url) {
+    this.url = url;
+  }
+
+  public void setUrl(@jakarta.annotation.Nullable String url) {
+    this.url = JsonNullable.<String>of(url);
+  }
+
+
+  public CreateTestPlanApiModel bindDefectsToExternalIssueEnabled(@jakarta.annotation.Nullable Boolean bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>of(bindDefectsToExternalIssueEnabled);
+    return this;
+  }
+
+  /**
+   * Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.
+   * @return bindDefectsToExternalIssueEnabled
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Boolean getBindDefectsToExternalIssueEnabled() {
+        return bindDefectsToExternalIssueEnabled.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Boolean> getBindDefectsToExternalIssueEnabled_JsonNullable() {
+    return bindDefectsToExternalIssueEnabled;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_BIND_DEFECTS_TO_EXTERNAL_ISSUE_ENABLED)
+  public void setBindDefectsToExternalIssueEnabled_JsonNullable(JsonNullable<Boolean> bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled;
+  }
+
+  public void setBindDefectsToExternalIssueEnabled(@jakarta.annotation.Nullable Boolean bindDefectsToExternalIssueEnabled) {
+    this.bindDefectsToExternalIssueEnabled = JsonNullable.<Boolean>of(bindDefectsToExternalIssueEnabled);
+  }
+
+
   public CreateTestPlanApiModel testSuite(@jakarta.annotation.Nullable TestSuiteTestPlanApiModel testSuite) {
     this.testSuite = JsonNullable.<TestSuiteTestPlanApiModel>of(testSuite);
     return this;
@@ -476,6 +550,8 @@ public class CreateTestPlanApiModel {
         equalsNullable(this.build, createTestPlanApiModel.build) &&
         equalsNullable(this.productName, createTestPlanApiModel.productName) &&
         equalsNullable(this.hasAutomaticDurationTimer, createTestPlanApiModel.hasAutomaticDurationTimer) &&
+        equalsNullable(this.url, createTestPlanApiModel.url) &&
+        equalsNullable(this.bindDefectsToExternalIssueEnabled, createTestPlanApiModel.bindDefectsToExternalIssueEnabled) &&
         equalsNullable(this.testSuite, createTestPlanApiModel.testSuite);
   }
 
@@ -485,7 +561,7 @@ public class CreateTestPlanApiModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, projectId, attributes, hashCodeNullable(tags), hashCodeNullable(startDate), hashCodeNullable(endDate), hashCodeNullable(description), hashCodeNullable(build), hashCodeNullable(productName), hashCodeNullable(hasAutomaticDurationTimer), hashCodeNullable(testSuite));
+    return Objects.hash(name, projectId, attributes, hashCodeNullable(tags), hashCodeNullable(startDate), hashCodeNullable(endDate), hashCodeNullable(description), hashCodeNullable(build), hashCodeNullable(productName), hashCodeNullable(hasAutomaticDurationTimer), hashCodeNullable(url), hashCodeNullable(bindDefectsToExternalIssueEnabled), hashCodeNullable(testSuite));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -509,6 +585,8 @@ public class CreateTestPlanApiModel {
     sb.append("    build: ").append(toIndentedString(build)).append("\n");
     sb.append("    productName: ").append(toIndentedString(productName)).append("\n");
     sb.append("    hasAutomaticDurationTimer: ").append(toIndentedString(hasAutomaticDurationTimer)).append("\n");
+    sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("    bindDefectsToExternalIssueEnabled: ").append(toIndentedString(bindDefectsToExternalIssueEnabled)).append("\n");
     sb.append("    testSuite: ").append(toIndentedString(testSuite)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -34,6 +34,7 @@ import ru.testit.client.model.AutoTestModel;
 import ru.testit.client.model.ExternalIssueModel;
 import ru.testit.client.model.IterationModel;
 import ru.testit.client.model.LinkModel;
+import ru.testit.client.model.RelatedTestCaseResult;
 import ru.testit.client.model.StepModel;
 import ru.testit.client.model.TagModel;
 import ru.testit.client.model.WorkItemParameterKeyModel;
@@ -78,12 +79,16 @@ import ru.testit.client.invoker.JSON;
   WorkItemModel.JSON_PROPERTY_LINKS,
   WorkItemModel.JSON_PROPERTY_NAME,
   WorkItemModel.JSON_PROPERTY_AUTO_TESTS,
+  WorkItemModel.JSON_PROPERTY_RELATED_WORK_ITEMS,
   WorkItemModel.JSON_PROPERTY_ATTACHMENTS,
   WorkItemModel.JSON_PROPERTY_SECTION_PRECONDITION_STEPS,
   WorkItemModel.JSON_PROPERTY_SECTION_POSTCONDITION_STEPS,
   WorkItemModel.JSON_PROPERTY_ITERATIONS,
   WorkItemModel.JSON_PROPERTY_MODIFIED_DATE,
   WorkItemModel.JSON_PROPERTY_MODIFIED_BY_ID,
+  WorkItemModel.JSON_PROPERTY_EXTERNAL_ID,
+  WorkItemModel.JSON_PROPERTY_NAMESPACE,
+  WorkItemModel.JSON_PROPERTY_MUST_BE_APPROVED,
   WorkItemModel.JSON_PROPERTY_DESCRIPTION
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
@@ -191,6 +196,9 @@ public class WorkItemModel {
   public static final String JSON_PROPERTY_AUTO_TESTS = "autoTests";
   private JsonNullable<List<AutoTestModel>> autoTests = JsonNullable.<List<AutoTestModel>>undefined();
 
+  public static final String JSON_PROPERTY_RELATED_WORK_ITEMS = "relatedWorkItems";
+  private JsonNullable<List<RelatedTestCaseResult>> relatedWorkItems = JsonNullable.<List<RelatedTestCaseResult>>undefined();
+
   public static final String JSON_PROPERTY_ATTACHMENTS = "attachments";
   private JsonNullable<List<AttachmentModel>> attachments = JsonNullable.<List<AttachmentModel>>undefined();
 
@@ -208,6 +216,15 @@ public class WorkItemModel {
 
   public static final String JSON_PROPERTY_MODIFIED_BY_ID = "modifiedById";
   private JsonNullable<UUID> modifiedById = JsonNullable.<UUID>undefined();
+
+  public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
+  private JsonNullable<String> externalId = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_NAMESPACE = "namespace";
+  private JsonNullable<String> namespace = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_MUST_BE_APPROVED = "mustBeApproved";
+  private JsonNullable<Boolean> mustBeApproved = JsonNullable.<Boolean>undefined();
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private JsonNullable<String> description = JsonNullable.<String>undefined();
@@ -951,6 +968,51 @@ public class WorkItemModel {
   }
 
 
+  public WorkItemModel relatedWorkItems(@jakarta.annotation.Nullable List<RelatedTestCaseResult> relatedWorkItems) {
+    this.relatedWorkItems = JsonNullable.<List<RelatedTestCaseResult>>of(relatedWorkItems);
+    return this;
+  }
+
+  public WorkItemModel addRelatedWorkItemsItem(RelatedTestCaseResult relatedWorkItemsItem) {
+    if (this.relatedWorkItems == null || !this.relatedWorkItems.isPresent()) {
+      this.relatedWorkItems = JsonNullable.<List<RelatedTestCaseResult>>of(new ArrayList<>());
+    }
+    try {
+      this.relatedWorkItems.get().add(relatedWorkItemsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Get relatedWorkItems
+   * @return relatedWorkItems
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public List<RelatedTestCaseResult> getRelatedWorkItems() {
+        return relatedWorkItems.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_RELATED_WORK_ITEMS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<List<RelatedTestCaseResult>> getRelatedWorkItems_JsonNullable() {
+    return relatedWorkItems;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_RELATED_WORK_ITEMS)
+  public void setRelatedWorkItems_JsonNullable(JsonNullable<List<RelatedTestCaseResult>> relatedWorkItems) {
+    this.relatedWorkItems = relatedWorkItems;
+  }
+
+  public void setRelatedWorkItems(@jakarta.annotation.Nullable List<RelatedTestCaseResult> relatedWorkItems) {
+    this.relatedWorkItems = JsonNullable.<List<RelatedTestCaseResult>>of(relatedWorkItems);
+  }
+
+
   public WorkItemModel attachments(@jakarta.annotation.Nullable List<AttachmentModel> attachments) {
     this.attachments = JsonNullable.<List<AttachmentModel>>of(attachments);
     return this;
@@ -1197,6 +1259,105 @@ public class WorkItemModel {
   }
 
 
+  public WorkItemModel externalId(@jakarta.annotation.Nullable String externalId) {
+    this.externalId = JsonNullable.<String>of(externalId);
+    return this;
+  }
+
+  /**
+   * Get externalId
+   * @return externalId
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getExternalId() {
+        return externalId.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getExternalId_JsonNullable() {
+    return externalId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+  public void setExternalId_JsonNullable(JsonNullable<String> externalId) {
+    this.externalId = externalId;
+  }
+
+  public void setExternalId(@jakarta.annotation.Nullable String externalId) {
+    this.externalId = JsonNullable.<String>of(externalId);
+  }
+
+
+  public WorkItemModel namespace(@jakarta.annotation.Nullable String namespace) {
+    this.namespace = JsonNullable.<String>of(namespace);
+    return this;
+  }
+
+  /**
+   * Get namespace
+   * @return namespace
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getNamespace() {
+        return namespace.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_NAMESPACE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getNamespace_JsonNullable() {
+    return namespace;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_NAMESPACE)
+  public void setNamespace_JsonNullable(JsonNullable<String> namespace) {
+    this.namespace = namespace;
+  }
+
+  public void setNamespace(@jakarta.annotation.Nullable String namespace) {
+    this.namespace = JsonNullable.<String>of(namespace);
+  }
+
+
+  public WorkItemModel mustBeApproved(@jakarta.annotation.Nullable Boolean mustBeApproved) {
+    this.mustBeApproved = JsonNullable.<Boolean>of(mustBeApproved);
+    return this;
+  }
+
+  /**
+   * Get mustBeApproved
+   * @return mustBeApproved
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Boolean getMustBeApproved() {
+        return mustBeApproved.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_MUST_BE_APPROVED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Boolean> getMustBeApproved_JsonNullable() {
+    return mustBeApproved;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_MUST_BE_APPROVED)
+  public void setMustBeApproved_JsonNullable(JsonNullable<Boolean> mustBeApproved) {
+    this.mustBeApproved = mustBeApproved;
+  }
+
+  public void setMustBeApproved(@jakarta.annotation.Nullable Boolean mustBeApproved) {
+    this.mustBeApproved = JsonNullable.<Boolean>of(mustBeApproved);
+  }
+
+
   public WorkItemModel description(@jakarta.annotation.Nullable String description) {
     this.description = JsonNullable.<String>of(description);
     return this;
@@ -1268,12 +1429,16 @@ public class WorkItemModel {
         Objects.equals(this.links, workItemModel.links) &&
         Objects.equals(this.name, workItemModel.name) &&
         equalsNullable(this.autoTests, workItemModel.autoTests) &&
+        equalsNullable(this.relatedWorkItems, workItemModel.relatedWorkItems) &&
         equalsNullable(this.attachments, workItemModel.attachments) &&
         equalsNullable(this.sectionPreconditionSteps, workItemModel.sectionPreconditionSteps) &&
         equalsNullable(this.sectionPostconditionSteps, workItemModel.sectionPostconditionSteps) &&
         equalsNullable(this.iterations, workItemModel.iterations) &&
         equalsNullable(this.modifiedDate, workItemModel.modifiedDate) &&
         equalsNullable(this.modifiedById, workItemModel.modifiedById) &&
+        equalsNullable(this.externalId, workItemModel.externalId) &&
+        equalsNullable(this.namespace, workItemModel.namespace) &&
+        equalsNullable(this.mustBeApproved, workItemModel.mustBeApproved) &&
         equalsNullable(this.description, workItemModel.description);
   }
 
@@ -1283,7 +1448,7 @@ public class WorkItemModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(versionId, medianDuration, isDeleted, projectId, entityTypeName, isAutomated, versionNumber, externalIssues, parameters, createdDate, createdById, globalId, id, sectionId, state, priority, sourceType, steps, preconditionSteps, postconditionSteps, duration, attributes, tags, links, name, hashCodeNullable(autoTests), hashCodeNullable(attachments), hashCodeNullable(sectionPreconditionSteps), hashCodeNullable(sectionPostconditionSteps), hashCodeNullable(iterations), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(description));
+    return Objects.hash(versionId, medianDuration, isDeleted, projectId, entityTypeName, isAutomated, versionNumber, externalIssues, parameters, createdDate, createdById, globalId, id, sectionId, state, priority, sourceType, steps, preconditionSteps, postconditionSteps, duration, attributes, tags, links, name, hashCodeNullable(autoTests), hashCodeNullable(relatedWorkItems), hashCodeNullable(attachments), hashCodeNullable(sectionPreconditionSteps), hashCodeNullable(sectionPostconditionSteps), hashCodeNullable(iterations), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(externalId), hashCodeNullable(namespace), hashCodeNullable(mustBeApproved), hashCodeNullable(description));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1323,12 +1488,16 @@ public class WorkItemModel {
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    autoTests: ").append(toIndentedString(autoTests)).append("\n");
+    sb.append("    relatedWorkItems: ").append(toIndentedString(relatedWorkItems)).append("\n");
     sb.append("    attachments: ").append(toIndentedString(attachments)).append("\n");
     sb.append("    sectionPreconditionSteps: ").append(toIndentedString(sectionPreconditionSteps)).append("\n");
     sb.append("    sectionPostconditionSteps: ").append(toIndentedString(sectionPostconditionSteps)).append("\n");
     sb.append("    iterations: ").append(toIndentedString(iterations)).append("\n");
     sb.append("    modifiedDate: ").append(toIndentedString(modifiedDate)).append("\n");
     sb.append("    modifiedById: ").append(toIndentedString(modifiedById)).append("\n");
+    sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
+    sb.append("    namespace: ").append(toIndentedString(namespace)).append("\n");
+    sb.append("    mustBeApproved: ").append(toIndentedString(mustBeApproved)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("}");
     return sb.toString();

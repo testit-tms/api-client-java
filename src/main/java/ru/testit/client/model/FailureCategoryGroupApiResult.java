@@ -22,10 +22,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import org.openapitools.jackson.nullable.JsonNullable;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import ru.testit.client.invoker.JSON;
 
@@ -34,24 +30,76 @@ import ru.testit.client.invoker.JSON;
  * FailureCategoryGroupApiResult
  */
 @JsonPropertyOrder({
-  FailureCategoryGroupApiResult.JSON_PROPERTY_COUNT,
   FailureCategoryGroupApiResult.JSON_PROPERTY_FIELD_VALUE,
-  FailureCategoryGroupApiResult.JSON_PROPERTY_DISPLAY_FIELD_VALUE
+  FailureCategoryGroupApiResult.JSON_PROPERTY_DISPLAY_FIELD_VALUE,
+  FailureCategoryGroupApiResult.JSON_PROPERTY_COUNT
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class FailureCategoryGroupApiResult {
+  public static final String JSON_PROPERTY_FIELD_VALUE = "fieldValue";
+  @jakarta.annotation.Nullable
+  private Object fieldValue = null;
+
+  public static final String JSON_PROPERTY_DISPLAY_FIELD_VALUE = "displayFieldValue";
+  @jakarta.annotation.Nullable
+  private Object displayFieldValue = null;
+
   public static final String JSON_PROPERTY_COUNT = "count";
   @jakarta.annotation.Nonnull
   private Integer count;
 
-  public static final String JSON_PROPERTY_FIELD_VALUE = "fieldValue";
-  private JsonNullable<Object> fieldValue = JsonNullable.<Object>of(null);
-
-  public static final String JSON_PROPERTY_DISPLAY_FIELD_VALUE = "displayFieldValue";
-  private JsonNullable<Object> displayFieldValue = JsonNullable.<Object>of(null);
-
   public FailureCategoryGroupApiResult() { 
   }
+
+  public FailureCategoryGroupApiResult fieldValue(@jakarta.annotation.Nullable Object fieldValue) {
+    this.fieldValue = fieldValue;
+    return this;
+  }
+
+  /**
+   * Group field value
+   * @return fieldValue
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_FIELD_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getFieldValue() {
+    return fieldValue;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_FIELD_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setFieldValue(@jakarta.annotation.Nullable Object fieldValue) {
+    this.fieldValue = fieldValue;
+  }
+
+
+  public FailureCategoryGroupApiResult displayFieldValue(@jakarta.annotation.Nullable Object displayFieldValue) {
+    this.displayFieldValue = displayFieldValue;
+    return this;
+  }
+
+  /**
+   * Group display field value
+   * @return displayFieldValue
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DISPLAY_FIELD_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getDisplayFieldValue() {
+    return displayFieldValue;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_DISPLAY_FIELD_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setDisplayFieldValue(@jakarta.annotation.Nullable Object displayFieldValue) {
+    this.displayFieldValue = displayFieldValue;
+  }
+
 
   public FailureCategoryGroupApiResult count(@jakarta.annotation.Nonnull Integer count) {
     this.count = count;
@@ -78,72 +126,6 @@ public class FailureCategoryGroupApiResult {
   }
 
 
-  public FailureCategoryGroupApiResult fieldValue(@jakarta.annotation.Nullable Object fieldValue) {
-    this.fieldValue = JsonNullable.<Object>of(fieldValue);
-    return this;
-  }
-
-  /**
-   * Group field value
-   * @return fieldValue
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getFieldValue() {
-        return fieldValue.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_FIELD_VALUE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getFieldValue_JsonNullable() {
-    return fieldValue;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_FIELD_VALUE)
-  public void setFieldValue_JsonNullable(JsonNullable<Object> fieldValue) {
-    this.fieldValue = fieldValue;
-  }
-
-  public void setFieldValue(@jakarta.annotation.Nullable Object fieldValue) {
-    this.fieldValue = JsonNullable.<Object>of(fieldValue);
-  }
-
-
-  public FailureCategoryGroupApiResult displayFieldValue(@jakarta.annotation.Nullable Object displayFieldValue) {
-    this.displayFieldValue = JsonNullable.<Object>of(displayFieldValue);
-    return this;
-  }
-
-  /**
-   * Group display field value
-   * @return displayFieldValue
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getDisplayFieldValue() {
-        return displayFieldValue.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_DISPLAY_FIELD_VALUE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getDisplayFieldValue_JsonNullable() {
-    return displayFieldValue;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_DISPLAY_FIELD_VALUE)
-  public void setDisplayFieldValue_JsonNullable(JsonNullable<Object> displayFieldValue) {
-    this.displayFieldValue = displayFieldValue;
-  }
-
-  public void setDisplayFieldValue(@jakarta.annotation.Nullable Object displayFieldValue) {
-    this.displayFieldValue = JsonNullable.<Object>of(displayFieldValue);
-  }
-
-
   /**
    * Return true if this FailureCategoryGroupApiResult object is equal to o.
    */
@@ -156,34 +138,23 @@ public class FailureCategoryGroupApiResult {
       return false;
     }
     FailureCategoryGroupApiResult failureCategoryGroupApiResult = (FailureCategoryGroupApiResult) o;
-    return Objects.equals(this.count, failureCategoryGroupApiResult.count) &&
-        equalsNullable(this.fieldValue, failureCategoryGroupApiResult.fieldValue) &&
-        equalsNullable(this.displayFieldValue, failureCategoryGroupApiResult.displayFieldValue);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    return Objects.equals(this.fieldValue, failureCategoryGroupApiResult.fieldValue) &&
+        Objects.equals(this.displayFieldValue, failureCategoryGroupApiResult.displayFieldValue) &&
+        Objects.equals(this.count, failureCategoryGroupApiResult.count);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, hashCodeNullable(fieldValue), hashCodeNullable(displayFieldValue));
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(fieldValue, displayFieldValue, count);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class FailureCategoryGroupApiResult {\n");
-    sb.append("    count: ").append(toIndentedString(count)).append("\n");
     sb.append("    fieldValue: ").append(toIndentedString(fieldValue)).append("\n");
     sb.append("    displayFieldValue: ").append(toIndentedString(displayFieldValue)).append("\n");
+    sb.append("    count: ").append(toIndentedString(count)).append("\n");
     sb.append("}");
     return sb.toString();
   }

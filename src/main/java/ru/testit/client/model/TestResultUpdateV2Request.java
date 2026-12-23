@@ -437,7 +437,7 @@ public class TestResultUpdateV2Request {
   /**
    * Get durationInMs
    * minimum: 0
-   * maximum: 86400000
+   * maximum: 43200000000
    * @return durationInMs
    * @deprecated
    */
@@ -475,7 +475,7 @@ public class TestResultUpdateV2Request {
   /**
    * Get duration
    * minimum: 0
-   * maximum: 86400000
+   * maximum: 43200000000
    * @return duration
    */
   @jakarta.annotation.Nullable

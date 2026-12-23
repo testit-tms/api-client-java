@@ -62,6 +62,7 @@ import ru.testit.client.invoker.JSON;
   AutoTestApiResult.JSON_PROPERTY_TITLE,
   AutoTestApiResult.JSON_PROPERTY_DESCRIPTION,
   AutoTestApiResult.JSON_PROPERTY_EXTERNAL_KEY,
+  AutoTestApiResult.JSON_PROPERTY_AUTO_TEST_CASE_GLOBAL_ID,
   AutoTestApiResult.JSON_PROPERTY_MODIFIED_DATE,
   AutoTestApiResult.JSON_PROPERTY_MODIFIED_BY_ID,
   AutoTestApiResult.JSON_PROPERTY_LAST_TEST_RUN_ID,
@@ -140,6 +141,9 @@ public class AutoTestApiResult {
 
   public static final String JSON_PROPERTY_EXTERNAL_KEY = "externalKey";
   private JsonNullable<String> externalKey = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_AUTO_TEST_CASE_GLOBAL_ID = "autoTestCaseGlobalId";
+  private JsonNullable<Long> autoTestCaseGlobalId = JsonNullable.<Long>undefined();
 
   public static final String JSON_PROPERTY_MODIFIED_DATE = "modifiedDate";
   private JsonNullable<OffsetDateTime> modifiedDate = JsonNullable.<OffsetDateTime>undefined();
@@ -741,6 +745,39 @@ public class AutoTestApiResult {
   }
 
 
+  public AutoTestApiResult autoTestCaseGlobalId(@jakarta.annotation.Nullable Long autoTestCaseGlobalId) {
+    this.autoTestCaseGlobalId = JsonNullable.<Long>of(autoTestCaseGlobalId);
+    return this;
+  }
+
+  /**
+   * Global identifier of the auto test case work item linked with the autotest
+   * @return autoTestCaseGlobalId
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Long getAutoTestCaseGlobalId() {
+        return autoTestCaseGlobalId.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_AUTO_TEST_CASE_GLOBAL_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Long> getAutoTestCaseGlobalId_JsonNullable() {
+    return autoTestCaseGlobalId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_AUTO_TEST_CASE_GLOBAL_ID)
+  public void setAutoTestCaseGlobalId_JsonNullable(JsonNullable<Long> autoTestCaseGlobalId) {
+    this.autoTestCaseGlobalId = autoTestCaseGlobalId;
+  }
+
+  public void setAutoTestCaseGlobalId(@jakarta.annotation.Nullable Long autoTestCaseGlobalId) {
+    this.autoTestCaseGlobalId = JsonNullable.<Long>of(autoTestCaseGlobalId);
+  }
+
+
   public AutoTestApiResult modifiedDate(@jakarta.annotation.Nullable OffsetDateTime modifiedDate) {
     this.modifiedDate = JsonNullable.<OffsetDateTime>of(modifiedDate);
     return this;
@@ -1236,6 +1273,7 @@ public class AutoTestApiResult {
         equalsNullable(this.title, autoTestApiResult.title) &&
         equalsNullable(this.description, autoTestApiResult.description) &&
         equalsNullable(this.externalKey, autoTestApiResult.externalKey) &&
+        equalsNullable(this.autoTestCaseGlobalId, autoTestApiResult.autoTestCaseGlobalId) &&
         equalsNullable(this.modifiedDate, autoTestApiResult.modifiedDate) &&
         equalsNullable(this.modifiedById, autoTestApiResult.modifiedById) &&
         equalsNullable(this.lastTestRunId, autoTestApiResult.lastTestRunId) &&
@@ -1257,7 +1295,7 @@ public class AutoTestApiResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, projectId, name, isFlaky, globalId, isDeleted, mustBeApproved, createdDate, createdById, hashCodeNullable(externalId), hashCodeNullable(namespace), hashCodeNullable(classname), hashCodeNullable(steps), hashCodeNullable(setup), hashCodeNullable(teardown), hashCodeNullable(title), hashCodeNullable(description), hashCodeNullable(externalKey), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(lastTestRunId), hashCodeNullable(lastTestRunName), hashCodeNullable(lastTestResultId), hashCodeNullable(lastTestResultConfiguration), hashCodeNullable(lastTestResultOutcome), hashCodeNullable(lastTestResultStatus), hashCodeNullable(stabilityPercentage), hashCodeNullable(layer), hashCodeNullable(links), hashCodeNullable(labels), hashCodeNullable(tags));
+    return Objects.hash(id, projectId, name, isFlaky, globalId, isDeleted, mustBeApproved, createdDate, createdById, hashCodeNullable(externalId), hashCodeNullable(namespace), hashCodeNullable(classname), hashCodeNullable(steps), hashCodeNullable(setup), hashCodeNullable(teardown), hashCodeNullable(title), hashCodeNullable(description), hashCodeNullable(externalKey), hashCodeNullable(autoTestCaseGlobalId), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(lastTestRunId), hashCodeNullable(lastTestRunName), hashCodeNullable(lastTestResultId), hashCodeNullable(lastTestResultConfiguration), hashCodeNullable(lastTestResultOutcome), hashCodeNullable(lastTestResultStatus), hashCodeNullable(stabilityPercentage), hashCodeNullable(layer), hashCodeNullable(links), hashCodeNullable(labels), hashCodeNullable(tags));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1289,6 +1327,7 @@ public class AutoTestApiResult {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    externalKey: ").append(toIndentedString(externalKey)).append("\n");
+    sb.append("    autoTestCaseGlobalId: ").append(toIndentedString(autoTestCaseGlobalId)).append("\n");
     sb.append("    modifiedDate: ").append(toIndentedString(modifiedDate)).append("\n");
     sb.append("    modifiedById: ").append(toIndentedString(modifiedById)).append("\n");
     sb.append("    lastTestRunId: ").append(toIndentedString(lastTestRunId)).append("\n");

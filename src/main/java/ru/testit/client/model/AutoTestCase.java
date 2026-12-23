@@ -22,53 +22,52 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import ru.testit.client.invoker.JSON;
 
 
 /**
- * AssignAutoTestCaseIdApiModel
+ * AutoTestCase
  */
 @JsonPropertyOrder({
-  AssignAutoTestCaseIdApiModel.JSON_PROPERTY_ID
+  AutoTestCase.JSON_PROPERTY_GLOBAL_ID
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
-public class AssignAutoTestCaseIdApiModel {
-  public static final String JSON_PROPERTY_ID = "id";
+public class AutoTestCase {
+  public static final String JSON_PROPERTY_GLOBAL_ID = "globalId";
   @jakarta.annotation.Nonnull
-  private UUID id;
+  private Long globalId;
 
-  public AssignAutoTestCaseIdApiModel() { 
+  public AutoTestCase() { 
   }
 
-  public AssignAutoTestCaseIdApiModel id(@jakarta.annotation.Nonnull UUID id) {
-    this.id = id;
+  public AutoTestCase globalId(@jakarta.annotation.Nonnull Long globalId) {
+    this.globalId = globalId;
     return this;
   }
 
   /**
-   * Unique ID of the automated test case
-   * @return id
+   * Global ID of the auto test case
+   * @return globalId
    */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(JSON_PROPERTY_GLOBAL_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public UUID getId() {
-    return id;
+  public Long getGlobalId() {
+    return globalId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(JSON_PROPERTY_GLOBAL_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(@jakarta.annotation.Nonnull UUID id) {
-    this.id = id;
+  public void setGlobalId(@jakarta.annotation.Nonnull Long globalId) {
+    this.globalId = globalId;
   }
 
 
   /**
-   * Return true if this AssignAutoTestCaseIdApiModel object is equal to o.
+   * Return true if this AutoTestCase object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -78,20 +77,20 @@ public class AssignAutoTestCaseIdApiModel {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    AssignAutoTestCaseIdApiModel assignAutoTestCaseIdApiModel = (AssignAutoTestCaseIdApiModel) o;
-    return Objects.equals(this.id, assignAutoTestCaseIdApiModel.id);
+    AutoTestCase autoTestCase = (AutoTestCase) o;
+    return Objects.equals(this.globalId, autoTestCase.globalId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash(globalId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class AssignAutoTestCaseIdApiModel {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("class AutoTestCase {\n");
+    sb.append("    globalId: ").append(toIndentedString(globalId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

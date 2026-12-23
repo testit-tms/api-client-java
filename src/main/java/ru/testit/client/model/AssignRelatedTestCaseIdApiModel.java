@@ -22,82 +22,53 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
+import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import ru.testit.client.invoker.JSON;
 
 
 /**
- * PreviewsIssueLinkApiResult
+ * AssignRelatedTestCaseIdApiModel
  */
 @JsonPropertyOrder({
-  PreviewsIssueLinkApiResult.JSON_PROPERTY_TITLE,
-  PreviewsIssueLinkApiResult.JSON_PROPERTY_URL
+  AssignRelatedTestCaseIdApiModel.JSON_PROPERTY_ID
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
-public class PreviewsIssueLinkApiResult {
-  public static final String JSON_PROPERTY_TITLE = "title";
+public class AssignRelatedTestCaseIdApiModel {
+  public static final String JSON_PROPERTY_ID = "id";
   @jakarta.annotation.Nonnull
-  private String title;
+  private UUID id;
 
-  public static final String JSON_PROPERTY_URL = "url";
-  @jakarta.annotation.Nonnull
-  private String url;
-
-  public PreviewsIssueLinkApiResult() { 
+  public AssignRelatedTestCaseIdApiModel() { 
   }
 
-  public PreviewsIssueLinkApiResult title(@jakarta.annotation.Nonnull String title) {
-    this.title = title;
+  public AssignRelatedTestCaseIdApiModel id(@jakarta.annotation.Nonnull UUID id) {
+    this.id = id;
     return this;
   }
 
   /**
-   * Get title
-   * @return title
+   * Unique ID of the related test case
+   * @return id
    */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_TITLE)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public String getTitle() {
-    return title;
+  public UUID getId() {
+    return id;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_TITLE)
+  @JsonProperty(JSON_PROPERTY_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setTitle(@jakarta.annotation.Nonnull String title) {
-    this.title = title;
-  }
-
-
-  public PreviewsIssueLinkApiResult url(@jakarta.annotation.Nonnull String url) {
-    this.url = url;
-    return this;
-  }
-
-  /**
-   * Get url
-   * @return url
-   */
-  @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_URL)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public String getUrl() {
-    return url;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_URL)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setUrl(@jakarta.annotation.Nonnull String url) {
-    this.url = url;
+  public void setId(@jakarta.annotation.Nonnull UUID id) {
+    this.id = id;
   }
 
 
   /**
-   * Return true if this PreviewsIssueLinkApiResult object is equal to o.
+   * Return true if this AssignRelatedTestCaseIdApiModel object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -107,22 +78,20 @@ public class PreviewsIssueLinkApiResult {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    PreviewsIssueLinkApiResult previewsIssueLinkApiResult = (PreviewsIssueLinkApiResult) o;
-    return Objects.equals(this.title, previewsIssueLinkApiResult.title) &&
-        Objects.equals(this.url, previewsIssueLinkApiResult.url);
+    AssignRelatedTestCaseIdApiModel assignRelatedTestCaseIdApiModel = (AssignRelatedTestCaseIdApiModel) o;
+    return Objects.equals(this.id, assignRelatedTestCaseIdApiModel.id);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(title, url);
+    return Objects.hash(id);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class PreviewsIssueLinkApiResult {\n");
-    sb.append("    title: ").append(toIndentedString(title)).append("\n");
-    sb.append("    url: ").append(toIndentedString(url)).append("\n");
+    sb.append("class AssignRelatedTestCaseIdApiModel {\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("}");
     return sb.toString();
   }

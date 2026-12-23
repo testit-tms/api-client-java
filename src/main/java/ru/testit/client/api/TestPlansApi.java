@@ -8,6 +8,7 @@ import ru.testit.client.invoker.Pair;
 
 import jakarta.ws.rs.core.GenericType;
 
+import ru.testit.client.model.CloneTestPlanApiModel;
 import ru.testit.client.model.ConfigurationModel;
 import ru.testit.client.model.CreateTestPlanApiModel;
 import ru.testit.client.model.GetXlsxTestPointsByTestPlanApiModel;
@@ -23,13 +24,11 @@ import ru.testit.client.model.TestPlanSummaryModel;
 import ru.testit.client.model.TestPlanWithTestSuiteTreeModel;
 import ru.testit.client.model.TestPointAnalyticResult;
 import ru.testit.client.model.TestPointSelectModel;
-import ru.testit.client.model.TestPointWithLastResultResponseModel;
 import ru.testit.client.model.TestRunApiResult;
 import ru.testit.client.model.TestSuiteHierarchyApiResult;
 import java.util.UUID;
 import ru.testit.client.model.UpdateTestPlanApiModel;
 import ru.testit.client.model.ValidationProblemDetails;
-import ru.testit.client.model.WorkItemSelectModel;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -67,134 +66,6 @@ public class TestPlansApi {
     this.apiClient = apiClient;
   }
 
-  /**
-   * Add test-points to TestPlan with sections
-   * 
-   * @param id Test plan internal (guid format) or global (int format) identifier (required)
-   * @param workItemSelectModel Filter object to retrieve work items for test-suite&#39;s project (optional)
-   * @throws ApiException if fails to make API call
-   * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-       <tr><td> 204 </td><td> Successful operation </td><td>  -  </td></tr>
-       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
-       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
-       <tr><td> 403 </td><td> Update permission for test plan is required </td><td>  -  </td></tr>
-       <tr><td> 404 </td><td> Test suite with provided ID was not found </td><td>  -  </td></tr>
-       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-       <tr><td> 422 </td><td> Shared steps cannot be added to test suite </td><td>  -  </td></tr>
-     </table>
-   * @deprecated
-   */
-  @Deprecated
-  public void addTestPointsWithSections(String id, WorkItemSelectModel workItemSelectModel) throws ApiException {
-    addTestPointsWithSectionsWithHttpInfo(id, workItemSelectModel);
-  }
-
-  /**
-   * Add test-points to TestPlan with sections
-   * 
-   * @param id Test plan internal (guid format) or global (int format) identifier (required)
-   * @param workItemSelectModel Filter object to retrieve work items for test-suite&#39;s project (optional)
-   * @return ApiResponse&lt;Void&gt;
-   * @throws ApiException if fails to make API call
-   * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-       <tr><td> 204 </td><td> Successful operation </td><td>  -  </td></tr>
-       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
-       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
-       <tr><td> 403 </td><td> Update permission for test plan is required </td><td>  -  </td></tr>
-       <tr><td> 404 </td><td> Test suite with provided ID was not found </td><td>  -  </td></tr>
-       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-       <tr><td> 422 </td><td> Shared steps cannot be added to test suite </td><td>  -  </td></tr>
-     </table>
-   * @deprecated
-   */
-  @Deprecated
-  public ApiResponse<Void> addTestPointsWithSectionsWithHttpInfo(String id, WorkItemSelectModel workItemSelectModel) throws ApiException {
-    // Check required parameters
-    if (id == null) {
-      throw new ApiException(400, "Missing the required parameter 'id' when calling addTestPointsWithSections");
-    }
-
-    // Path parameters
-    String localVarPath = "/api/v2/testPlans/{id}/test-points/withSections"
-            .replaceAll("\\{id}", apiClient.escapeString(id.toString()));
-
-    String localVarAccept = apiClient.selectHeaderAccept("application/json");
-    String localVarContentType = apiClient.selectHeaderContentType("application/json");
-    String[] localVarAuthNames = new String[] {"PrivateToken", "Identity.Application"};
-    return apiClient.invokeAPI("TestPlansApi.addTestPointsWithSections", localVarPath, "POST", new ArrayList<>(), workItemSelectModel,
-                               new LinkedHashMap<>(), new LinkedHashMap<>(), new LinkedHashMap<>(), localVarAccept, localVarContentType,
-                               localVarAuthNames, null, false);
-  }
-  /**
-   * Add WorkItems to TestPlan with Sections as TestSuites
-   *  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-   * @param id Test plan internal (guid format) or global (int format) identifier (required)
-   * @param UUID  (optional)
-   * @throws ApiException if fails to make API call
-   * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-       <tr><td> 204 </td><td> Successful operation </td><td>  -  </td></tr>
-       <tr><td> 400 </td><td>  TestPlan is locked  Some of configurations do not exist in the project, or they are not active </td><td>  -  </td></tr>
-       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
-       <tr><td> 403 </td><td> Update permission for TestPlan required </td><td>  -  </td></tr>
-       <tr><td> 404 </td><td>  Can&#39;t find a TestPlan with id  Some of workItems do not exist </td><td>  -  </td></tr>
-       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-       <tr><td> 422 </td><td> Can&#39;t put a SharedSteps in the TestSuite </td><td>  -  </td></tr>
-     </table>
-   * @deprecated
-   */
-  @Deprecated
-  public void addWorkItemsWithSections(String id, Set<UUID> UUID) throws ApiException {
-    addWorkItemsWithSectionsWithHttpInfo(id, UUID);
-  }
-
-  /**
-   * Add WorkItems to TestPlan with Sections as TestSuites
-   *  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-   * @param id Test plan internal (guid format) or global (int format) identifier (required)
-   * @param UUID  (optional)
-   * @return ApiResponse&lt;Void&gt;
-   * @throws ApiException if fails to make API call
-   * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-       <tr><td> 204 </td><td> Successful operation </td><td>  -  </td></tr>
-       <tr><td> 400 </td><td>  TestPlan is locked  Some of configurations do not exist in the project, or they are not active </td><td>  -  </td></tr>
-       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
-       <tr><td> 403 </td><td> Update permission for TestPlan required </td><td>  -  </td></tr>
-       <tr><td> 404 </td><td>  Can&#39;t find a TestPlan with id  Some of workItems do not exist </td><td>  -  </td></tr>
-       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-       <tr><td> 422 </td><td> Can&#39;t put a SharedSteps in the TestSuite </td><td>  -  </td></tr>
-     </table>
-   * @deprecated
-   */
-  @Deprecated
-  public ApiResponse<Void> addWorkItemsWithSectionsWithHttpInfo(String id, Set<UUID> UUID) throws ApiException {
-    // Check required parameters
-    if (id == null) {
-      throw new ApiException(400, "Missing the required parameter 'id' when calling addWorkItemsWithSections");
-    }
-
-    // Path parameters
-    String localVarPath = "/api/v2/testPlans/{id}/workItems/withSections"
-            .replaceAll("\\{id}", apiClient.escapeString(id.toString()));
-
-    String localVarAccept = apiClient.selectHeaderAccept("application/json");
-    String localVarContentType = apiClient.selectHeaderContentType("application/json");
-    String[] localVarAuthNames = new String[] {"PrivateToken", "Identity.Application"};
-    return apiClient.invokeAPI("TestPlansApi.addWorkItemsWithSections", localVarPath, "POST", new ArrayList<>(), UUID,
-                               new LinkedHashMap<>(), new LinkedHashMap<>(), new LinkedHashMap<>(), localVarAccept, localVarContentType,
-                               localVarAuthNames, null, false);
-  }
   /**
    * Get analytics by TestPlan
    *  Use case  User sets test plan identifier  User runs method execution  System returns analytics by test plan
@@ -806,92 +677,6 @@ public class TestPlansApi {
                                localVarAuthNames, localVarReturnType, false);
   }
   /**
-   * Get TestPoints with last result from TestPlan
-   *  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-   * @param id Test plan internal (guid format) or global (int format) identifier (required)
-   * @param testerId  (optional)
-   * @param skip Amount of items to be skipped (offset) (optional)
-   * @param take Amount of items to be taken (limit) (optional)
-   * @param orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-   * @param searchField Property name for searching (optional)
-   * @param searchValue Value for searching (optional)
-   * @return List&lt;TestPointWithLastResultResponseModel&gt;
-   * @throws ApiException if fails to make API call
-   * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-       <tr><td> 200 </td><td> Successful operation </td><td>  * Pagination-Skip - Skipped amount of items <br>  * Pagination-Take - Taken items <br>  * Pagination-Pages - Expected number of pages <br>  * Pagination-Total-Items - Total count of items <br>  </td></tr>
-       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
-       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
-       <tr><td> 403 </td><td> Read permission for test plan required </td><td>  -  </td></tr>
-       <tr><td> 404 </td><td> TestPlan not found </td><td>  -  </td></tr>
-       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
-     </table>
-   * @deprecated
-   */
-  @Deprecated
-  public List<TestPointWithLastResultResponseModel> apiV2TestPlansIdTestPointsLastResultsGet(String id, UUID testerId, Integer skip, Integer take, String orderBy, String searchField, String searchValue) throws ApiException {
-    return apiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(id, testerId, skip, take, orderBy, searchField, searchValue).getData();
-  }
-
-  /**
-   * Get TestPoints with last result from TestPlan
-   *  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-   * @param id Test plan internal (guid format) or global (int format) identifier (required)
-   * @param testerId  (optional)
-   * @param skip Amount of items to be skipped (offset) (optional)
-   * @param take Amount of items to be taken (limit) (optional)
-   * @param orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-   * @param searchField Property name for searching (optional)
-   * @param searchValue Value for searching (optional)
-   * @return ApiResponse&lt;List&lt;TestPointWithLastResultResponseModel&gt;&gt;
-   * @throws ApiException if fails to make API call
-   * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-       <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-       <tr><td> 200 </td><td> Successful operation </td><td>  * Pagination-Skip - Skipped amount of items <br>  * Pagination-Take - Taken items <br>  * Pagination-Pages - Expected number of pages <br>  * Pagination-Total-Items - Total count of items <br>  </td></tr>
-       <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
-       <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
-       <tr><td> 403 </td><td> Read permission for test plan required </td><td>  -  </td></tr>
-       <tr><td> 404 </td><td> TestPlan not found </td><td>  -  </td></tr>
-       <tr><td> 409 </td><td> Conflict </td><td>  -  </td></tr>
-       <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
-     </table>
-   * @deprecated
-   */
-  @Deprecated
-  public ApiResponse<List<TestPointWithLastResultResponseModel>> apiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(String id, UUID testerId, Integer skip, Integer take, String orderBy, String searchField, String searchValue) throws ApiException {
-    // Check required parameters
-    if (id == null) {
-      throw new ApiException(400, "Missing the required parameter 'id' when calling apiV2TestPlansIdTestPointsLastResultsGet");
-    }
-
-    // Path parameters
-    String localVarPath = "/api/v2/testPlans/{id}/testPoints/lastResults"
-            .replaceAll("\\{id}", apiClient.escapeString(id.toString()));
-
-    // Query parameters
-    List<Pair> localVarQueryParams = new ArrayList<>(
-            apiClient.parameterToPairs("", "testerId", testerId)
-    );
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "Skip", skip));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "Take", take));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "OrderBy", orderBy));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "SearchField", searchField));
-    localVarQueryParams.addAll(apiClient.parameterToPairs("", "SearchValue", searchValue));
-
-    String localVarAccept = apiClient.selectHeaderAccept("application/json");
-    String localVarContentType = apiClient.selectHeaderContentType();
-    String[] localVarAuthNames = new String[] {"PrivateToken", "Identity.Application"};
-    GenericType<List<TestPointWithLastResultResponseModel>> localVarReturnType = new GenericType<List<TestPointWithLastResultResponseModel>>() {};
-    return apiClient.invokeAPI("TestPlansApi.apiV2TestPlansIdTestPointsLastResultsGet", localVarPath, "GET", localVarQueryParams, null,
-                               new LinkedHashMap<>(), new LinkedHashMap<>(), new LinkedHashMap<>(), localVarAccept, localVarContentType,
-                               localVarAuthNames, localVarReturnType, false);
-  }
-  /**
    * Reset TestPoints status of TestPlan
    *  Use case  User sets test plan identifier  User sets test points identifiers  User runs method execution  System reset test points statuses of test plan
    * @param id Test plan internal (guid format) or global (int format) identifier (required)
@@ -1429,8 +1214,9 @@ public class TestPlansApi {
   }
   /**
    * Clone TestPlan
-   *  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+   *  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
    * @param id Test plan internal (guid format) or global (int format) identifier (required)
+   * @param cloneTestPlanApiModel Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
    * @return TestPlanModel
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -1446,14 +1232,15 @@ public class TestPlansApi {
        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
      </table>
    */
-  public TestPlanModel clone(String id) throws ApiException {
-    return cloneWithHttpInfo(id).getData();
+  public TestPlanModel clone(String id, CloneTestPlanApiModel cloneTestPlanApiModel) throws ApiException {
+    return cloneWithHttpInfo(id, cloneTestPlanApiModel).getData();
   }
 
   /**
    * Clone TestPlan
-   *  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+   *  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
    * @param id Test plan internal (guid format) or global (int format) identifier (required)
+   * @param cloneTestPlanApiModel Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
    * @return ApiResponse&lt;TestPlanModel&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
@@ -1469,7 +1256,7 @@ public class TestPlansApi {
        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
      </table>
    */
-  public ApiResponse<TestPlanModel> cloneWithHttpInfo(String id) throws ApiException {
+  public ApiResponse<TestPlanModel> cloneWithHttpInfo(String id, CloneTestPlanApiModel cloneTestPlanApiModel) throws ApiException {
     // Check required parameters
     if (id == null) {
       throw new ApiException(400, "Missing the required parameter 'id' when calling clone");
@@ -1480,10 +1267,10 @@ public class TestPlansApi {
             .replaceAll("\\{id}", apiClient.escapeString(id.toString()));
 
     String localVarAccept = apiClient.selectHeaderAccept("application/json");
-    String localVarContentType = apiClient.selectHeaderContentType();
+    String localVarContentType = apiClient.selectHeaderContentType("application/json");
     String[] localVarAuthNames = new String[] {"PrivateToken", "Identity.Application"};
     GenericType<TestPlanModel> localVarReturnType = new GenericType<TestPlanModel>() {};
-    return apiClient.invokeAPI("TestPlansApi.clone", localVarPath, "POST", new ArrayList<>(), null,
+    return apiClient.invokeAPI("TestPlansApi.clone", localVarPath, "POST", new ArrayList<>(), cloneTestPlanApiModel,
                                new LinkedHashMap<>(), new LinkedHashMap<>(), new LinkedHashMap<>(), localVarAccept, localVarContentType,
                                localVarAuthNames, localVarReturnType, false);
   }

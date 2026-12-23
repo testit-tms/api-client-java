@@ -45,6 +45,12 @@
 
 * `IMPORT_AUTO_TESTS_REPORT` (value: `"ImportAutoTestsReport"`)
 
+* `ANALYZE_AUTO_TEST_LAYERS` (value: `"AnalyzeAutoTestLayers"`)
+
+* `ACTUALIZE_WORK_ITEM_ITERATIONS` (value: `"ActualizeWorkItemIterations"`)
+
+* `ACTUALIZE_WORK_ITEM_PARAMETERS` (value: `"ActualizeWorkItemParameters"`)
+
 * `UNKNOWN_DEFAULT_OPEN_API` (value: `"unknown_default_open_api"`)
 
 

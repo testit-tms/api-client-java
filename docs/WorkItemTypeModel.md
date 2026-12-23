@@ -11,6 +11,8 @@
 
 * `SHARED_STEPS` (value: `"SharedSteps"`)
 
+* `AUTO_TEST_CASES` (value: `"AutoTestCases"`)
+
 * `UNKNOWN_DEFAULT_OPEN_API` (value: `"unknown_default_open_api"`)
 
 

@@ -33,12 +33,16 @@
 |**links** | [**List&lt;LinkModel&gt;**](LinkModel.md) |  |  |
 |**name** | **String** |  |  |
 |**autoTests** | [**List&lt;AutoTestModel&gt;**](AutoTestModel.md) |  |  [optional] |
+|**relatedWorkItems** | [**List&lt;RelatedTestCaseResult&gt;**](RelatedTestCaseResult.md) |  |  [optional] |
 |**attachments** | [**List&lt;AttachmentModel&gt;**](AttachmentModel.md) |  |  [optional] |
 |**sectionPreconditionSteps** | [**List&lt;StepModel&gt;**](StepModel.md) |  |  [optional] |
 |**sectionPostconditionSteps** | [**List&lt;StepModel&gt;**](StepModel.md) |  |  [optional] |
 |**iterations** | [**List&lt;IterationModel&gt;**](IterationModel.md) |  |  [optional] |
 |**modifiedDate** | **OffsetDateTime** |  |  [optional] |
 |**modifiedById** | **UUID** |  |  [optional] |
+|**externalId** | **String** |  |  [optional] |
+|**namespace** | **String** |  |  [optional] |
+|**mustBeApproved** | **Boolean** |  |  [optional] |
 |**description** | **String** |  |  [optional] |
 
 

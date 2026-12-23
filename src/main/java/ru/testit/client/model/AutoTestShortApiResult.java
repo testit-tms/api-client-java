@@ -23,6 +23,10 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import ru.testit.client.invoker.JSON;
 
@@ -31,14 +35,19 @@ import ru.testit.client.invoker.JSON;
  * AutoTestShortApiResult
  */
 @JsonPropertyOrder({
+  AutoTestShortApiResult.JSON_PROPERTY_GLOBAL_ID,
   AutoTestShortApiResult.JSON_PROPERTY_ID,
   AutoTestShortApiResult.JSON_PROPERTY_PROJECT_ID,
-  AutoTestShortApiResult.JSON_PROPERTY_NAME,
   AutoTestShortApiResult.JSON_PROPERTY_EXTERNAL_ID,
-  AutoTestShortApiResult.JSON_PROPERTY_GLOBAL_ID
+  AutoTestShortApiResult.JSON_PROPERTY_NAME,
+  AutoTestShortApiResult.JSON_PROPERTY_AUTO_TEST_CASE_GLOBAL_ID
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class AutoTestShortApiResult {
+  public static final String JSON_PROPERTY_GLOBAL_ID = "globalId";
+  @jakarta.annotation.Nonnull
+  private Long globalId;
+
   public static final String JSON_PROPERTY_ID = "id";
   @jakarta.annotation.Nonnull
   private UUID id;
@@ -47,20 +56,44 @@ public class AutoTestShortApiResult {
   @jakarta.annotation.Nonnull
   private UUID projectId;
 
-  public static final String JSON_PROPERTY_NAME = "name";
-  @jakarta.annotation.Nonnull
-  private String name;
-
   public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
   @jakarta.annotation.Nonnull
   private String externalId;
 
-  public static final String JSON_PROPERTY_GLOBAL_ID = "globalId";
+  public static final String JSON_PROPERTY_NAME = "name";
   @jakarta.annotation.Nonnull
-  private Long globalId;
+  private String name;
+
+  public static final String JSON_PROPERTY_AUTO_TEST_CASE_GLOBAL_ID = "autoTestCaseGlobalId";
+  private JsonNullable<Long> autoTestCaseGlobalId = JsonNullable.<Long>undefined();
 
   public AutoTestShortApiResult() { 
   }
+
+  public AutoTestShortApiResult globalId(@jakarta.annotation.Nonnull Long globalId) {
+    this.globalId = globalId;
+    return this;
+  }
+
+  /**
+   * Get globalId
+   * @return globalId
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_GLOBAL_ID)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Long getGlobalId() {
+    return globalId;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_GLOBAL_ID)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setGlobalId(@jakarta.annotation.Nonnull Long globalId) {
+    this.globalId = globalId;
+  }
+
 
   public AutoTestShortApiResult id(@jakarta.annotation.Nonnull UUID id) {
     this.id = id;
@@ -112,31 +145,6 @@ public class AutoTestShortApiResult {
   }
 
 
-  public AutoTestShortApiResult name(@jakarta.annotation.Nonnull String name) {
-    this.name = name;
-    return this;
-  }
-
-  /**
-   * Get name
-   * @return name
-   */
-  @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_NAME)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public String getName() {
-    return name;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_NAME)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setName(@jakarta.annotation.Nonnull String name) {
-    this.name = name;
-  }
-
-
   public AutoTestShortApiResult externalId(@jakarta.annotation.Nonnull String externalId) {
     this.externalId = externalId;
     return this;
@@ -162,28 +170,61 @@ public class AutoTestShortApiResult {
   }
 
 
-  public AutoTestShortApiResult globalId(@jakarta.annotation.Nonnull Long globalId) {
-    this.globalId = globalId;
+  public AutoTestShortApiResult name(@jakarta.annotation.Nonnull String name) {
+    this.name = name;
     return this;
   }
 
   /**
-   * Get globalId
-   * @return globalId
+   * Get name
+   * @return name
    */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_GLOBAL_ID)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public Long getGlobalId() {
-    return globalId;
+  public String getName() {
+    return name;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_GLOBAL_ID)
+  @JsonProperty(JSON_PROPERTY_NAME)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setGlobalId(@jakarta.annotation.Nonnull Long globalId) {
-    this.globalId = globalId;
+  public void setName(@jakarta.annotation.Nonnull String name) {
+    this.name = name;
+  }
+
+
+  public AutoTestShortApiResult autoTestCaseGlobalId(@jakarta.annotation.Nullable Long autoTestCaseGlobalId) {
+    this.autoTestCaseGlobalId = JsonNullable.<Long>of(autoTestCaseGlobalId);
+    return this;
+  }
+
+  /**
+   * Get autoTestCaseGlobalId
+   * @return autoTestCaseGlobalId
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Long getAutoTestCaseGlobalId() {
+        return autoTestCaseGlobalId.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_AUTO_TEST_CASE_GLOBAL_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Long> getAutoTestCaseGlobalId_JsonNullable() {
+    return autoTestCaseGlobalId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_AUTO_TEST_CASE_GLOBAL_ID)
+  public void setAutoTestCaseGlobalId_JsonNullable(JsonNullable<Long> autoTestCaseGlobalId) {
+    this.autoTestCaseGlobalId = autoTestCaseGlobalId;
+  }
+
+  public void setAutoTestCaseGlobalId(@jakarta.annotation.Nullable Long autoTestCaseGlobalId) {
+    this.autoTestCaseGlobalId = JsonNullable.<Long>of(autoTestCaseGlobalId);
   }
 
 
@@ -199,27 +240,40 @@ public class AutoTestShortApiResult {
       return false;
     }
     AutoTestShortApiResult autoTestShortApiResult = (AutoTestShortApiResult) o;
-    return Objects.equals(this.id, autoTestShortApiResult.id) &&
+    return Objects.equals(this.globalId, autoTestShortApiResult.globalId) &&
+        Objects.equals(this.id, autoTestShortApiResult.id) &&
         Objects.equals(this.projectId, autoTestShortApiResult.projectId) &&
-        Objects.equals(this.name, autoTestShortApiResult.name) &&
         Objects.equals(this.externalId, autoTestShortApiResult.externalId) &&
-        Objects.equals(this.globalId, autoTestShortApiResult.globalId);
+        Objects.equals(this.name, autoTestShortApiResult.name) &&
+        equalsNullable(this.autoTestCaseGlobalId, autoTestShortApiResult.autoTestCaseGlobalId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, projectId, name, externalId, globalId);
+    return Objects.hash(globalId, id, projectId, externalId, name, hashCodeNullable(autoTestCaseGlobalId));
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AutoTestShortApiResult {\n");
+    sb.append("    globalId: ").append(toIndentedString(globalId)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
-    sb.append("    globalId: ").append(toIndentedString(globalId)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    autoTestCaseGlobalId: ").append(toIndentedString(autoTestCaseGlobalId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

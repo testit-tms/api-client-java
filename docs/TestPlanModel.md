@@ -23,6 +23,8 @@
 |**lockedDate** | **OffsetDateTime** |  |  [optional] |
 |**lockedById** | **UUID** |  |  [optional] |
 |**tags** | [**List&lt;TagModel&gt;**](TagModel.md) |  |  [optional] |
+|**url** | **String** |  |  [optional] |
+|**bindDefectsToExternalIssueEnabled** | **Boolean** | Null does not change the setting, false disables the linking |  [optional] |
 |**startDate** | **OffsetDateTime** | Used for analytics |  [optional] |
 |**endDate** | **OffsetDateTime** | Used for analytics |  [optional] |
 |**description** | **String** |  |  [optional] |

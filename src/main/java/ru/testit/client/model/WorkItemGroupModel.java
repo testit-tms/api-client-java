@@ -24,11 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.WorkItemShortModel;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import ru.testit.client.invoker.JSON;
 
@@ -37,12 +33,16 @@ import ru.testit.client.invoker.JSON;
  * WorkItemGroupModel
  */
 @JsonPropertyOrder({
+  WorkItemGroupModel.JSON_PROPERTY_KEY,
   WorkItemGroupModel.JSON_PROPERTY_SIZE,
-  WorkItemGroupModel.JSON_PROPERTY_WORK_ITEMS,
-  WorkItemGroupModel.JSON_PROPERTY_KEY
+  WorkItemGroupModel.JSON_PROPERTY_WORK_ITEMS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class WorkItemGroupModel {
+  public static final String JSON_PROPERTY_KEY = "key";
+  @jakarta.annotation.Nullable
+  private Object key = null;
+
   public static final String JSON_PROPERTY_SIZE = "size";
   @jakarta.annotation.Nonnull
   private Integer size;
@@ -51,11 +51,33 @@ public class WorkItemGroupModel {
   @jakarta.annotation.Nonnull
   private List<WorkItemShortModel> workItems = new ArrayList<>();
 
-  public static final String JSON_PROPERTY_KEY = "key";
-  private JsonNullable<Object> key = JsonNullable.<Object>of(null);
-
   public WorkItemGroupModel() { 
   }
+
+  public WorkItemGroupModel key(@jakarta.annotation.Nullable Object key) {
+    this.key = key;
+    return this;
+  }
+
+  /**
+   * Get key
+   * @return key
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_KEY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getKey() {
+    return key;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_KEY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setKey(@jakarta.annotation.Nullable Object key) {
+    this.key = key;
+  }
+
 
   public WorkItemGroupModel size(@jakarta.annotation.Nonnull Integer size) {
     this.size = size;
@@ -115,39 +137,6 @@ public class WorkItemGroupModel {
   }
 
 
-  public WorkItemGroupModel key(@jakarta.annotation.Nullable Object key) {
-    this.key = JsonNullable.<Object>of(key);
-    return this;
-  }
-
-  /**
-   * Get key
-   * @return key
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getKey() {
-        return key.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_KEY)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getKey_JsonNullable() {
-    return key;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_KEY)
-  public void setKey_JsonNullable(JsonNullable<Object> key) {
-    this.key = key;
-  }
-
-  public void setKey(@jakarta.annotation.Nullable Object key) {
-    this.key = JsonNullable.<Object>of(key);
-  }
-
-
   /**
    * Return true if this WorkItemGroupModel object is equal to o.
    */
@@ -160,34 +149,23 @@ public class WorkItemGroupModel {
       return false;
     }
     WorkItemGroupModel workItemGroupModel = (WorkItemGroupModel) o;
-    return Objects.equals(this.size, workItemGroupModel.size) &&
-        Objects.equals(this.workItems, workItemGroupModel.workItems) &&
-        equalsNullable(this.key, workItemGroupModel.key);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    return Objects.equals(this.key, workItemGroupModel.key) &&
+        Objects.equals(this.size, workItemGroupModel.size) &&
+        Objects.equals(this.workItems, workItemGroupModel.workItems);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(size, workItems, hashCodeNullable(key));
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(key, size, workItems);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class WorkItemGroupModel {\n");
+    sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    workItems: ").append(toIndentedString(workItems)).append("\n");
-    sb.append("    key: ").append(toIndentedString(key)).append("\n");
     sb.append("}");
     return sb.toString();
   }

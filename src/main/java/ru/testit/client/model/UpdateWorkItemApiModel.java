@@ -30,7 +30,9 @@ import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.AssignAttachmentApiModel;
 import ru.testit.client.model.AssignIterationApiModel;
+import ru.testit.client.model.AssignRelatedTestCaseIdApiModel;
 import ru.testit.client.model.AutoTestIdModel;
+import ru.testit.client.model.LayerSource;
 import ru.testit.client.model.TagModel;
 import ru.testit.client.model.UpdateLinkApiModel;
 import ru.testit.client.model.UpdateStepApiModel;
@@ -62,9 +64,13 @@ import ru.testit.client.invoker.JSON;
   UpdateWorkItemApiModel.JSON_PROPERTY_POSTCONDITION_STEPS,
   UpdateWorkItemApiModel.JSON_PROPERTY_ITERATIONS,
   UpdateWorkItemApiModel.JSON_PROPERTY_AUTO_TESTS,
+  UpdateWorkItemApiModel.JSON_PROPERTY_RELATED_WORK_ITEMS,
   UpdateWorkItemApiModel.JSON_PROPERTY_ATTACHMENTS,
   UpdateWorkItemApiModel.JSON_PROPERTY_LINKS,
-  UpdateWorkItemApiModel.JSON_PROPERTY_PARAMETERS
+  UpdateWorkItemApiModel.JSON_PROPERTY_PARAMETERS,
+  UpdateWorkItemApiModel.JSON_PROPERTY_LAYER_NAME,
+  UpdateWorkItemApiModel.JSON_PROPERTY_LAYER_SOURCE,
+  UpdateWorkItemApiModel.JSON_PROPERTY_RESET_LAYER
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class UpdateWorkItemApiModel {
@@ -116,6 +122,9 @@ public class UpdateWorkItemApiModel {
   public static final String JSON_PROPERTY_AUTO_TESTS = "autoTests";
   private JsonNullable<List<AutoTestIdModel>> autoTests = JsonNullable.<List<AutoTestIdModel>>undefined();
 
+  public static final String JSON_PROPERTY_RELATED_WORK_ITEMS = "relatedWorkItems";
+  private JsonNullable<List<AssignRelatedTestCaseIdApiModel>> relatedWorkItems = JsonNullable.<List<AssignRelatedTestCaseIdApiModel>>undefined();
+
   public static final String JSON_PROPERTY_ATTACHMENTS = "attachments";
   private JsonNullable<List<AssignAttachmentApiModel>> attachments = JsonNullable.<List<AssignAttachmentApiModel>>undefined();
 
@@ -124,6 +133,15 @@ public class UpdateWorkItemApiModel {
 
   public static final String JSON_PROPERTY_PARAMETERS = "parameters";
   private JsonNullable<List<WorkItemParameterKeyApiModel>> parameters = JsonNullable.<List<WorkItemParameterKeyApiModel>>undefined();
+
+  public static final String JSON_PROPERTY_LAYER_NAME = "layerName";
+  private JsonNullable<String> layerName = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_LAYER_SOURCE = "layerSource";
+  private JsonNullable<LayerSource> layerSource = JsonNullable.<LayerSource>undefined();
+
+  public static final String JSON_PROPERTY_RESET_LAYER = "resetLayer";
+  private JsonNullable<Boolean> resetLayer = JsonNullable.<Boolean>undefined();
 
   public UpdateWorkItemApiModel() { 
   }
@@ -628,6 +646,51 @@ public class UpdateWorkItemApiModel {
   }
 
 
+  public UpdateWorkItemApiModel relatedWorkItems(@jakarta.annotation.Nullable List<AssignRelatedTestCaseIdApiModel> relatedWorkItems) {
+    this.relatedWorkItems = JsonNullable.<List<AssignRelatedTestCaseIdApiModel>>of(relatedWorkItems);
+    return this;
+  }
+
+  public UpdateWorkItemApiModel addRelatedWorkItemsItem(AssignRelatedTestCaseIdApiModel relatedWorkItemsItem) {
+    if (this.relatedWorkItems == null || !this.relatedWorkItems.isPresent()) {
+      this.relatedWorkItems = JsonNullable.<List<AssignRelatedTestCaseIdApiModel>>of(new ArrayList<>());
+    }
+    try {
+      this.relatedWorkItems.get().add(relatedWorkItemsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field is ignored.
+   * @return relatedWorkItems
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public List<AssignRelatedTestCaseIdApiModel> getRelatedWorkItems() {
+        return relatedWorkItems.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_RELATED_WORK_ITEMS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<List<AssignRelatedTestCaseIdApiModel>> getRelatedWorkItems_JsonNullable() {
+    return relatedWorkItems;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_RELATED_WORK_ITEMS)
+  public void setRelatedWorkItems_JsonNullable(JsonNullable<List<AssignRelatedTestCaseIdApiModel>> relatedWorkItems) {
+    this.relatedWorkItems = relatedWorkItems;
+  }
+
+  public void setRelatedWorkItems(@jakarta.annotation.Nullable List<AssignRelatedTestCaseIdApiModel> relatedWorkItems) {
+    this.relatedWorkItems = JsonNullable.<List<AssignRelatedTestCaseIdApiModel>>of(relatedWorkItems);
+  }
+
+
   public UpdateWorkItemApiModel attachments(@jakarta.annotation.Nullable List<AssignAttachmentApiModel> attachments) {
     this.attachments = JsonNullable.<List<AssignAttachmentApiModel>>of(attachments);
     return this;
@@ -763,6 +826,105 @@ public class UpdateWorkItemApiModel {
   }
 
 
+  public UpdateWorkItemApiModel layerName(@jakarta.annotation.Nullable String layerName) {
+    this.layerName = JsonNullable.<String>of(layerName);
+    return this;
+  }
+
+  /**
+   * Name of test pyramid layer associated with the work item
+   * @return layerName
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getLayerName() {
+        return layerName.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LAYER_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getLayerName_JsonNullable() {
+    return layerName;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAYER_NAME)
+  public void setLayerName_JsonNullable(JsonNullable<String> layerName) {
+    this.layerName = layerName;
+  }
+
+  public void setLayerName(@jakarta.annotation.Nullable String layerName) {
+    this.layerName = JsonNullable.<String>of(layerName);
+  }
+
+
+  public UpdateWorkItemApiModel layerSource(@jakarta.annotation.Nullable LayerSource layerSource) {
+    this.layerSource = JsonNullable.<LayerSource>of(layerSource);
+    return this;
+  }
+
+  /**
+   * Source of test pyramid layer associated with the work item
+   * @return layerSource
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public LayerSource getLayerSource() {
+        return layerSource.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LAYER_SOURCE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<LayerSource> getLayerSource_JsonNullable() {
+    return layerSource;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAYER_SOURCE)
+  public void setLayerSource_JsonNullable(JsonNullable<LayerSource> layerSource) {
+    this.layerSource = layerSource;
+  }
+
+  public void setLayerSource(@jakarta.annotation.Nullable LayerSource layerSource) {
+    this.layerSource = JsonNullable.<LayerSource>of(layerSource);
+  }
+
+
+  public UpdateWorkItemApiModel resetLayer(@jakarta.annotation.Nullable Boolean resetLayer) {
+    this.resetLayer = JsonNullable.<Boolean>of(resetLayer);
+    return this;
+  }
+
+  /**
+   * Reset current test pyramid layer associated with the work item and re-evaluates it
+   * @return resetLayer
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Boolean getResetLayer() {
+        return resetLayer.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_RESET_LAYER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Boolean> getResetLayer_JsonNullable() {
+    return resetLayer;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_RESET_LAYER)
+  public void setResetLayer_JsonNullable(JsonNullable<Boolean> resetLayer) {
+    this.resetLayer = resetLayer;
+  }
+
+  public void setResetLayer(@jakarta.annotation.Nullable Boolean resetLayer) {
+    this.resetLayer = JsonNullable.<Boolean>of(resetLayer);
+  }
+
+
   /**
    * Return true if this UpdateWorkItemApiModel object is equal to o.
    */
@@ -789,9 +951,13 @@ public class UpdateWorkItemApiModel {
         equalsNullable(this.postconditionSteps, updateWorkItemApiModel.postconditionSteps) &&
         equalsNullable(this.iterations, updateWorkItemApiModel.iterations) &&
         equalsNullable(this.autoTests, updateWorkItemApiModel.autoTests) &&
+        equalsNullable(this.relatedWorkItems, updateWorkItemApiModel.relatedWorkItems) &&
         equalsNullable(this.attachments, updateWorkItemApiModel.attachments) &&
         equalsNullable(this.links, updateWorkItemApiModel.links) &&
-        equalsNullable(this.parameters, updateWorkItemApiModel.parameters);
+        equalsNullable(this.parameters, updateWorkItemApiModel.parameters) &&
+        equalsNullable(this.layerName, updateWorkItemApiModel.layerName) &&
+        equalsNullable(this.layerSource, updateWorkItemApiModel.layerSource) &&
+        equalsNullable(this.resetLayer, updateWorkItemApiModel.resetLayer);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -800,7 +966,7 @@ public class UpdateWorkItemApiModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, sectionId, name, duration, state, priority, hashCodeNullable(description), hashCodeNullable(attributes), hashCodeNullable(tags), hashCodeNullable(preconditionSteps), hashCodeNullable(steps), hashCodeNullable(postconditionSteps), hashCodeNullable(iterations), hashCodeNullable(autoTests), hashCodeNullable(attachments), hashCodeNullable(links), hashCodeNullable(parameters));
+    return Objects.hash(id, sectionId, name, duration, state, priority, hashCodeNullable(description), hashCodeNullable(attributes), hashCodeNullable(tags), hashCodeNullable(preconditionSteps), hashCodeNullable(steps), hashCodeNullable(postconditionSteps), hashCodeNullable(iterations), hashCodeNullable(autoTests), hashCodeNullable(relatedWorkItems), hashCodeNullable(attachments), hashCodeNullable(links), hashCodeNullable(parameters), hashCodeNullable(layerName), hashCodeNullable(layerSource), hashCodeNullable(resetLayer));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -828,9 +994,13 @@ public class UpdateWorkItemApiModel {
     sb.append("    postconditionSteps: ").append(toIndentedString(postconditionSteps)).append("\n");
     sb.append("    iterations: ").append(toIndentedString(iterations)).append("\n");
     sb.append("    autoTests: ").append(toIndentedString(autoTests)).append("\n");
+    sb.append("    relatedWorkItems: ").append(toIndentedString(relatedWorkItems)).append("\n");
     sb.append("    attachments: ").append(toIndentedString(attachments)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
+    sb.append("    layerName: ").append(toIndentedString(layerName)).append("\n");
+    sb.append("    layerSource: ").append(toIndentedString(layerSource)).append("\n");
+    sb.append("    resetLayer: ").append(toIndentedString(resetLayer)).append("\n");
     sb.append("}");
     return sb.toString();
   }

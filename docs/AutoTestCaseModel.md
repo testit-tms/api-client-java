@@ -1,14 +1,13 @@
 
 
-# PreviewsIssueLinkApiModel
+# AutoTestCaseModel
 
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**title** | **String** |  |  |
-|**url** | **String** |  |  |
+|**globalId** | **Long** | Global ID of the auto test case |  |
 
 
 

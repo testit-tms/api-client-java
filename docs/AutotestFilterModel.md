@@ -29,6 +29,9 @@
 |**lastTestResultConfigurationIds** | **List&lt;UUID&gt;** |  |  [optional] |
 |**tags** | **List&lt;String&gt;** |  |  [optional] |
 |**excludeTags** | **List&lt;String&gt;** |  |  [optional] |
+|**layers** | **List&lt;String&gt;** |  |  [optional] |
+|**layerSources** | **List&lt;LayerSource&gt;** |  |  [optional] |
+|**autoTestCaseIds** | **List&lt;UUID&gt;** |  |  [optional] |
 
 
 

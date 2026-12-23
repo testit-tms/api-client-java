@@ -7,9 +7,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**fieldValue** | **Object** | Group field value |  |
+|**displayFieldValue** | **Object** | Group display field value |  |
 |**count** | **Integer** | Group entries count |  |
-|**fieldValue** | **Object** | Group field value |  [optional] |
-|**displayFieldValue** | **Object** | Group display field value |  [optional] |
 
 
 

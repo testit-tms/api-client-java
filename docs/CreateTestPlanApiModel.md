@@ -17,6 +17,8 @@
 |**build** | **String** | Build of the application on which test plan is executed |  [optional] |
 |**productName** | **String** | Name of the testing product |  [optional] |
 |**hasAutomaticDurationTimer** | **Boolean** | Boolean flag defines if test plan has automatic duration timer |  [optional] |
+|**url** | **String** | Url of the task-tracker issue linked to the test plan. Null creates the test plan without a link. |  [optional] |
+|**bindDefectsToExternalIssueEnabled** | **Boolean** | Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified. |  [optional] |
 |**testSuite** | [**TestSuiteTestPlanApiModel**](TestSuiteTestPlanApiModel.md) |  |  [optional] |
 
 

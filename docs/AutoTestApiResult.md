@@ -25,6 +25,7 @@
 |**title** | **String** |  |  [optional] |
 |**description** | **String** |  |  [optional] |
 |**externalKey** | **String** |  |  [optional] |
+|**autoTestCaseGlobalId** | **Long** | Global identifier of the auto test case work item linked with the autotest |  [optional] |
 |**modifiedDate** | **OffsetDateTime** |  |  [optional] |
 |**modifiedById** | **UUID** |  |  [optional] |
 |**lastTestRunId** | **UUID** |  |  [optional] |

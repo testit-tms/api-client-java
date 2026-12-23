@@ -62,7 +62,7 @@ public class AuditApiResult {
   }
 
   /**
-   * Get userId
+   * Identifier of the user.
    * @return userId
    */
   @jakarta.annotation.Nonnull
@@ -87,7 +87,7 @@ public class AuditApiResult {
   }
 
   /**
-   * Get dateTime
+   * Date and time of the audit entry.
    * @return dateTime
    */
   @jakarta.annotation.Nonnull
@@ -112,7 +112,7 @@ public class AuditApiResult {
   }
 
   /**
-   * Get userName
+   * Name of the user. Absent when the user is not found.
    * @return userName
    */
   @jakarta.annotation.Nullable

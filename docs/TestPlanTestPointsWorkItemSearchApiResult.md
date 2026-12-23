@@ -16,6 +16,7 @@
 |**tags** | **List&lt;String&gt;** |  |  |
 |**attributes** | **Map&lt;String, Object&gt;** |  |  |
 |**isAutomated** | **Boolean** |  |  |
+|**type** | **WorkItemEntityTypeApiModel** |  |  |
 |**name** | **String** |  |  |
 |**priority** | **WorkItemPriority** |  |  |
 |**section** | [**TestPlanTestPointsSectionSearchApiResult**](TestPlanTestPointsSectionSearchApiResult.md) |  |  |

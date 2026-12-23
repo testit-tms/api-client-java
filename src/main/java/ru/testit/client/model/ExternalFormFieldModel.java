@@ -34,26 +34,38 @@ import ru.testit.client.invoker.JSON;
  * ExternalFormFieldModel
  */
 @JsonPropertyOrder({
+  ExternalFormFieldModel.JSON_PROPERTY_DEFAULT_VALUE,
   ExternalFormFieldModel.JSON_PROPERTY_IS_CUSTOM_VALUE_ALLOWED,
+  ExternalFormFieldModel.JSON_PROPERTY_MIN,
+  ExternalFormFieldModel.JSON_PROPERTY_MAX,
   ExternalFormFieldModel.JSON_PROPERTY_FIELD_ID,
   ExternalFormFieldModel.JSON_PROPERTY_FIELD_NAME,
   ExternalFormFieldModel.JSON_PROPERTY_HELP_TEXT,
   ExternalFormFieldModel.JSON_PROPERTY_TYPE,
   ExternalFormFieldModel.JSON_PROPERTY_ARRAY_VALUES_TYPE,
-  ExternalFormFieldModel.JSON_PROPERTY_DEFAULT_VALUE,
   ExternalFormFieldModel.JSON_PROPERTY_AUTO_COMPLETE_URL,
   ExternalFormFieldModel.JSON_PROPERTY_CONTROL_TYPE,
   ExternalFormFieldModel.JSON_PROPERTY_MIN_LENGTH,
   ExternalFormFieldModel.JSON_PROPERTY_MAX_LENGTH,
-  ExternalFormFieldModel.JSON_PROPERTY_IS_REQUIRED,
-  ExternalFormFieldModel.JSON_PROPERTY_MIN,
-  ExternalFormFieldModel.JSON_PROPERTY_MAX
+  ExternalFormFieldModel.JSON_PROPERTY_IS_REQUIRED
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class ExternalFormFieldModel {
+  public static final String JSON_PROPERTY_DEFAULT_VALUE = "defaultValue";
+  @jakarta.annotation.Nullable
+  private Object defaultValue = null;
+
   public static final String JSON_PROPERTY_IS_CUSTOM_VALUE_ALLOWED = "isCustomValueAllowed";
   @jakarta.annotation.Nonnull
   private Boolean isCustomValueAllowed;
+
+  public static final String JSON_PROPERTY_MIN = "min";
+  @jakarta.annotation.Nullable
+  private Object min = null;
+
+  public static final String JSON_PROPERTY_MAX = "max";
+  @jakarta.annotation.Nullable
+  private Object max = null;
 
   public static final String JSON_PROPERTY_FIELD_ID = "fieldId";
   private JsonNullable<String> fieldId = JsonNullable.<String>undefined();
@@ -70,9 +82,6 @@ public class ExternalFormFieldModel {
   public static final String JSON_PROPERTY_ARRAY_VALUES_TYPE = "arrayValuesType";
   private JsonNullable<String> arrayValuesType = JsonNullable.<String>undefined();
 
-  public static final String JSON_PROPERTY_DEFAULT_VALUE = "defaultValue";
-  private JsonNullable<Object> defaultValue = JsonNullable.<Object>of(null);
-
   public static final String JSON_PROPERTY_AUTO_COMPLETE_URL = "autoCompleteUrl";
   private JsonNullable<String> autoCompleteUrl = JsonNullable.<String>undefined();
 
@@ -88,14 +97,33 @@ public class ExternalFormFieldModel {
   public static final String JSON_PROPERTY_IS_REQUIRED = "isRequired";
   private JsonNullable<Boolean> isRequired = JsonNullable.<Boolean>undefined();
 
-  public static final String JSON_PROPERTY_MIN = "min";
-  private JsonNullable<Object> min = JsonNullable.<Object>of(null);
-
-  public static final String JSON_PROPERTY_MAX = "max";
-  private JsonNullable<Object> max = JsonNullable.<Object>of(null);
-
   public ExternalFormFieldModel() { 
   }
+
+  public ExternalFormFieldModel defaultValue(@jakarta.annotation.Nullable Object defaultValue) {
+    this.defaultValue = defaultValue;
+    return this;
+  }
+
+  /**
+   * Get defaultValue
+   * @return defaultValue
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_DEFAULT_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getDefaultValue() {
+    return defaultValue;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_DEFAULT_VALUE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setDefaultValue(@jakarta.annotation.Nullable Object defaultValue) {
+    this.defaultValue = defaultValue;
+  }
+
 
   public ExternalFormFieldModel isCustomValueAllowed(@jakarta.annotation.Nonnull Boolean isCustomValueAllowed) {
     this.isCustomValueAllowed = isCustomValueAllowed;
@@ -119,6 +147,56 @@ public class ExternalFormFieldModel {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setIsCustomValueAllowed(@jakarta.annotation.Nonnull Boolean isCustomValueAllowed) {
     this.isCustomValueAllowed = isCustomValueAllowed;
+  }
+
+
+  public ExternalFormFieldModel min(@jakarta.annotation.Nullable Object min) {
+    this.min = min;
+    return this;
+  }
+
+  /**
+   * Get min
+   * @return min
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MIN)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getMin() {
+    return min;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_MIN)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setMin(@jakarta.annotation.Nullable Object min) {
+    this.min = min;
+  }
+
+
+  public ExternalFormFieldModel max(@jakarta.annotation.Nullable Object max) {
+    this.max = max;
+    return this;
+  }
+
+  /**
+   * Get max
+   * @return max
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_MAX)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Object getMax() {
+    return max;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_MAX)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setMax(@jakarta.annotation.Nullable Object max) {
+    this.max = max;
   }
 
 
@@ -287,39 +365,6 @@ public class ExternalFormFieldModel {
   }
 
 
-  public ExternalFormFieldModel defaultValue(@jakarta.annotation.Nullable Object defaultValue) {
-    this.defaultValue = JsonNullable.<Object>of(defaultValue);
-    return this;
-  }
-
-  /**
-   * Get defaultValue
-   * @return defaultValue
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getDefaultValue() {
-        return defaultValue.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_DEFAULT_VALUE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getDefaultValue_JsonNullable() {
-    return defaultValue;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_DEFAULT_VALUE)
-  public void setDefaultValue_JsonNullable(JsonNullable<Object> defaultValue) {
-    this.defaultValue = defaultValue;
-  }
-
-  public void setDefaultValue(@jakarta.annotation.Nullable Object defaultValue) {
-    this.defaultValue = JsonNullable.<Object>of(defaultValue);
-  }
-
-
   public ExternalFormFieldModel autoCompleteUrl(@jakarta.annotation.Nullable String autoCompleteUrl) {
     this.autoCompleteUrl = JsonNullable.<String>of(autoCompleteUrl);
     return this;
@@ -485,72 +530,6 @@ public class ExternalFormFieldModel {
   }
 
 
-  public ExternalFormFieldModel min(@jakarta.annotation.Nullable Object min) {
-    this.min = JsonNullable.<Object>of(min);
-    return this;
-  }
-
-  /**
-   * Get min
-   * @return min
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getMin() {
-        return min.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_MIN)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getMin_JsonNullable() {
-    return min;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_MIN)
-  public void setMin_JsonNullable(JsonNullable<Object> min) {
-    this.min = min;
-  }
-
-  public void setMin(@jakarta.annotation.Nullable Object min) {
-    this.min = JsonNullable.<Object>of(min);
-  }
-
-
-  public ExternalFormFieldModel max(@jakarta.annotation.Nullable Object max) {
-    this.max = JsonNullable.<Object>of(max);
-    return this;
-  }
-
-  /**
-   * Get max
-   * @return max
-   */
-  @jakarta.annotation.Nullable
-  @JsonIgnore
-
-  public Object getMax() {
-        return max.orElse(null);
-  }
-
-  @JsonProperty(JSON_PROPERTY_MAX)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-
-  public JsonNullable<Object> getMax_JsonNullable() {
-    return max;
-  }
-  
-  @JsonProperty(JSON_PROPERTY_MAX)
-  public void setMax_JsonNullable(JsonNullable<Object> max) {
-    this.max = max;
-  }
-
-  public void setMax(@jakarta.annotation.Nullable Object max) {
-    this.max = JsonNullable.<Object>of(max);
-  }
-
-
   /**
    * Return true if this ExternalFormFieldModel object is equal to o.
    */
@@ -563,20 +542,20 @@ public class ExternalFormFieldModel {
       return false;
     }
     ExternalFormFieldModel externalFormFieldModel = (ExternalFormFieldModel) o;
-    return Objects.equals(this.isCustomValueAllowed, externalFormFieldModel.isCustomValueAllowed) &&
+    return Objects.equals(this.defaultValue, externalFormFieldModel.defaultValue) &&
+        Objects.equals(this.isCustomValueAllowed, externalFormFieldModel.isCustomValueAllowed) &&
+        Objects.equals(this.min, externalFormFieldModel.min) &&
+        Objects.equals(this.max, externalFormFieldModel.max) &&
         equalsNullable(this.fieldId, externalFormFieldModel.fieldId) &&
         equalsNullable(this.fieldName, externalFormFieldModel.fieldName) &&
         equalsNullable(this.helpText, externalFormFieldModel.helpText) &&
         equalsNullable(this.type, externalFormFieldModel.type) &&
         equalsNullable(this.arrayValuesType, externalFormFieldModel.arrayValuesType) &&
-        equalsNullable(this.defaultValue, externalFormFieldModel.defaultValue) &&
         equalsNullable(this.autoCompleteUrl, externalFormFieldModel.autoCompleteUrl) &&
         equalsNullable(this.controlType, externalFormFieldModel.controlType) &&
         equalsNullable(this.minLength, externalFormFieldModel.minLength) &&
         equalsNullable(this.maxLength, externalFormFieldModel.maxLength) &&
-        equalsNullable(this.isRequired, externalFormFieldModel.isRequired) &&
-        equalsNullable(this.min, externalFormFieldModel.min) &&
-        equalsNullable(this.max, externalFormFieldModel.max);
+        equalsNullable(this.isRequired, externalFormFieldModel.isRequired);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -585,7 +564,7 @@ public class ExternalFormFieldModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(isCustomValueAllowed, hashCodeNullable(fieldId), hashCodeNullable(fieldName), hashCodeNullable(helpText), hashCodeNullable(type), hashCodeNullable(arrayValuesType), hashCodeNullable(defaultValue), hashCodeNullable(autoCompleteUrl), hashCodeNullable(controlType), hashCodeNullable(minLength), hashCodeNullable(maxLength), hashCodeNullable(isRequired), hashCodeNullable(min), hashCodeNullable(max));
+    return Objects.hash(defaultValue, isCustomValueAllowed, min, max, hashCodeNullable(fieldId), hashCodeNullable(fieldName), hashCodeNullable(helpText), hashCodeNullable(type), hashCodeNullable(arrayValuesType), hashCodeNullable(autoCompleteUrl), hashCodeNullable(controlType), hashCodeNullable(minLength), hashCodeNullable(maxLength), hashCodeNullable(isRequired));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -599,20 +578,20 @@ public class ExternalFormFieldModel {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExternalFormFieldModel {\n");
+    sb.append("    defaultValue: ").append(toIndentedString(defaultValue)).append("\n");
     sb.append("    isCustomValueAllowed: ").append(toIndentedString(isCustomValueAllowed)).append("\n");
+    sb.append("    min: ").append(toIndentedString(min)).append("\n");
+    sb.append("    max: ").append(toIndentedString(max)).append("\n");
     sb.append("    fieldId: ").append(toIndentedString(fieldId)).append("\n");
     sb.append("    fieldName: ").append(toIndentedString(fieldName)).append("\n");
     sb.append("    helpText: ").append(toIndentedString(helpText)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    arrayValuesType: ").append(toIndentedString(arrayValuesType)).append("\n");
-    sb.append("    defaultValue: ").append(toIndentedString(defaultValue)).append("\n");
     sb.append("    autoCompleteUrl: ").append(toIndentedString(autoCompleteUrl)).append("\n");
     sb.append("    controlType: ").append(toIndentedString(controlType)).append("\n");
     sb.append("    minLength: ").append(toIndentedString(minLength)).append("\n");
     sb.append("    maxLength: ").append(toIndentedString(maxLength)).append("\n");
     sb.append("    isRequired: ").append(toIndentedString(isRequired)).append("\n");
-    sb.append("    min: ").append(toIndentedString(min)).append("\n");
-    sb.append("    max: ").append(toIndentedString(max)).append("\n");
     sb.append("}");
     return sb.toString();
   }

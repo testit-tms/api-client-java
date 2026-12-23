@@ -1,13 +1,13 @@
 
 
-# AssignAutoTestCaseIdApiModel
+# AutoTestCase
 
 
 ## Properties
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | **UUID** | Unique ID of the automated test case |  |
+|**globalId** | **Long** | Global ID of the auto test case |  |
 
 
 

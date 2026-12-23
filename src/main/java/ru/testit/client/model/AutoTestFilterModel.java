@@ -29,6 +29,7 @@ import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.AutotestResultOutcome;
 import ru.testit.client.model.DateTimeRangeSelectorModel;
 import ru.testit.client.model.Int64RangeSelectorModel;
+import ru.testit.client.model.LayerSource;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.NoSuchElementException;
@@ -61,7 +62,10 @@ import ru.testit.client.invoker.JSON;
   AutoTestFilterModel.JSON_PROPERTY_EXTERNAL_KEY,
   AutoTestFilterModel.JSON_PROPERTY_LAST_TEST_RESULT_CONFIGURATION_IDS,
   AutoTestFilterModel.JSON_PROPERTY_TAGS,
-  AutoTestFilterModel.JSON_PROPERTY_EXCLUDE_TAGS
+  AutoTestFilterModel.JSON_PROPERTY_EXCLUDE_TAGS,
+  AutoTestFilterModel.JSON_PROPERTY_LAYERS,
+  AutoTestFilterModel.JSON_PROPERTY_LAYER_SOURCES,
+  AutoTestFilterModel.JSON_PROPERTY_AUTO_TEST_CASE_IDS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class AutoTestFilterModel {
@@ -130,6 +134,15 @@ public class AutoTestFilterModel {
 
   public static final String JSON_PROPERTY_EXCLUDE_TAGS = "excludeTags";
   private JsonNullable<List<String>> excludeTags = JsonNullable.<List<String>>undefined();
+
+  public static final String JSON_PROPERTY_LAYERS = "layers";
+  private JsonNullable<List<String>> layers = JsonNullable.<List<String>>undefined();
+
+  public static final String JSON_PROPERTY_LAYER_SOURCES = "layerSources";
+  private JsonNullable<List<LayerSource>> layerSources = JsonNullable.<List<LayerSource>>undefined();
+
+  public static final String JSON_PROPERTY_AUTO_TEST_CASE_IDS = "autoTestCaseIds";
+  private JsonNullable<List<UUID>> autoTestCaseIds = JsonNullable.<List<UUID>>undefined();
 
   public AutoTestFilterModel() { 
   }
@@ -968,6 +981,141 @@ public class AutoTestFilterModel {
   }
 
 
+  public AutoTestFilterModel layers(@jakarta.annotation.Nullable List<String> layers) {
+    this.layers = JsonNullable.<List<String>>of(layers);
+    return this;
+  }
+
+  public AutoTestFilterModel addLayersItem(String layersItem) {
+    if (this.layers == null || !this.layers.isPresent()) {
+      this.layers = JsonNullable.<List<String>>of(new ArrayList<>());
+    }
+    try {
+      this.layers.get().add(layersItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Get layers
+   * @return layers
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public List<String> getLayers() {
+        return layers.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LAYERS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<List<String>> getLayers_JsonNullable() {
+    return layers;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAYERS)
+  public void setLayers_JsonNullable(JsonNullable<List<String>> layers) {
+    this.layers = layers;
+  }
+
+  public void setLayers(@jakarta.annotation.Nullable List<String> layers) {
+    this.layers = JsonNullable.<List<String>>of(layers);
+  }
+
+
+  public AutoTestFilterModel layerSources(@jakarta.annotation.Nullable List<LayerSource> layerSources) {
+    this.layerSources = JsonNullable.<List<LayerSource>>of(layerSources);
+    return this;
+  }
+
+  public AutoTestFilterModel addLayerSourcesItem(LayerSource layerSourcesItem) {
+    if (this.layerSources == null || !this.layerSources.isPresent()) {
+      this.layerSources = JsonNullable.<List<LayerSource>>of(new ArrayList<>());
+    }
+    try {
+      this.layerSources.get().add(layerSourcesItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Get layerSources
+   * @return layerSources
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public List<LayerSource> getLayerSources() {
+        return layerSources.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_LAYER_SOURCES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<List<LayerSource>> getLayerSources_JsonNullable() {
+    return layerSources;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_LAYER_SOURCES)
+  public void setLayerSources_JsonNullable(JsonNullable<List<LayerSource>> layerSources) {
+    this.layerSources = layerSources;
+  }
+
+  public void setLayerSources(@jakarta.annotation.Nullable List<LayerSource> layerSources) {
+    this.layerSources = JsonNullable.<List<LayerSource>>of(layerSources);
+  }
+
+
+  public AutoTestFilterModel autoTestCaseIds(@jakarta.annotation.Nullable List<UUID> autoTestCaseIds) {
+    this.autoTestCaseIds = JsonNullable.<List<UUID>>of(autoTestCaseIds);
+    return this;
+  }
+
+  public AutoTestFilterModel addAutoTestCaseIdsItem(UUID autoTestCaseIdsItem) {
+    if (this.autoTestCaseIds == null || !this.autoTestCaseIds.isPresent()) {
+      this.autoTestCaseIds = JsonNullable.<List<UUID>>of(new ArrayList<>());
+    }
+    try {
+      this.autoTestCaseIds.get().add(autoTestCaseIdsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Get autoTestCaseIds
+   * @return autoTestCaseIds
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public List<UUID> getAutoTestCaseIds() {
+        return autoTestCaseIds.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_AUTO_TEST_CASE_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<List<UUID>> getAutoTestCaseIds_JsonNullable() {
+    return autoTestCaseIds;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_AUTO_TEST_CASE_IDS)
+  public void setAutoTestCaseIds_JsonNullable(JsonNullable<List<UUID>> autoTestCaseIds) {
+    this.autoTestCaseIds = autoTestCaseIds;
+  }
+
+  public void setAutoTestCaseIds(@jakarta.annotation.Nullable List<UUID> autoTestCaseIds) {
+    this.autoTestCaseIds = JsonNullable.<List<UUID>>of(autoTestCaseIds);
+  }
+
+
   /**
    * Return true if this AutoTestFilterModel object is equal to o.
    */
@@ -1001,7 +1149,10 @@ public class AutoTestFilterModel {
         equalsNullable(this.externalKey, autoTestFilterModel.externalKey) &&
         equalsNullable(this.lastTestResultConfigurationIds, autoTestFilterModel.lastTestResultConfigurationIds) &&
         equalsNullable(this.tags, autoTestFilterModel.tags) &&
-        equalsNullable(this.excludeTags, autoTestFilterModel.excludeTags);
+        equalsNullable(this.excludeTags, autoTestFilterModel.excludeTags) &&
+        equalsNullable(this.layers, autoTestFilterModel.layers) &&
+        equalsNullable(this.layerSources, autoTestFilterModel.layerSources) &&
+        equalsNullable(this.autoTestCaseIds, autoTestFilterModel.autoTestCaseIds);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1010,7 +1161,7 @@ public class AutoTestFilterModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(projectIds), hashCodeNullable(externalIds), hashCodeNullable(globalIds), hashCodeNullable(name), hashCodeNullable(isFlaky), hashCodeNullable(mustBeApproved), hashCodeNullable(stabilityPercentage), hashCodeNullable(createdDate), hashCodeNullable(createdByIds), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedByIds), hashCodeNullable(isDeleted), hashCodeNullable(namespace), hashCodeNullable(isEmptyNamespace), hashCodeNullable(className), hashCodeNullable(isEmptyClassName), hashCodeNullable(lastTestResultOutcome), hashCodeNullable(lastTestResultStatusCodes), hashCodeNullable(externalKey), hashCodeNullable(lastTestResultConfigurationIds), hashCodeNullable(tags), hashCodeNullable(excludeTags));
+    return Objects.hash(hashCodeNullable(projectIds), hashCodeNullable(externalIds), hashCodeNullable(globalIds), hashCodeNullable(name), hashCodeNullable(isFlaky), hashCodeNullable(mustBeApproved), hashCodeNullable(stabilityPercentage), hashCodeNullable(createdDate), hashCodeNullable(createdByIds), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedByIds), hashCodeNullable(isDeleted), hashCodeNullable(namespace), hashCodeNullable(isEmptyNamespace), hashCodeNullable(className), hashCodeNullable(isEmptyClassName), hashCodeNullable(lastTestResultOutcome), hashCodeNullable(lastTestResultStatusCodes), hashCodeNullable(externalKey), hashCodeNullable(lastTestResultConfigurationIds), hashCodeNullable(tags), hashCodeNullable(excludeTags), hashCodeNullable(layers), hashCodeNullable(layerSources), hashCodeNullable(autoTestCaseIds));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1046,6 +1197,9 @@ public class AutoTestFilterModel {
     sb.append("    lastTestResultConfigurationIds: ").append(toIndentedString(lastTestResultConfigurationIds)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    excludeTags: ").append(toIndentedString(excludeTags)).append("\n");
+    sb.append("    layers: ").append(toIndentedString(layers)).append("\n");
+    sb.append("    layerSources: ").append(toIndentedString(layerSources)).append("\n");
+    sb.append("    autoTestCaseIds: ").append(toIndentedString(autoTestCaseIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }

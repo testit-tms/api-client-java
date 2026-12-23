@@ -7,11 +7,11 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**oldValue** | **Object** |  |  |
+|**newValue** | **Object** |  |  |
 |**type** | **String** |  |  [optional] |
 |**oldAttributeName** | **String** |  |  [optional] |
 |**newAttributeName** | **String** |  |  [optional] |
-|**oldValue** | **Object** |  |  [optional] |
-|**newValue** | **Object** |  |  [optional] |
 
 
 

@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.DateTimeRangeSelectorModel;
+import ru.testit.client.model.IFilter;
 import ru.testit.client.model.Int64RangeSelectorModel;
 import ru.testit.client.model.WorkItemExternalMetadataFilterModel;
 import ru.testit.client.model.WorkItemLinkFilterModel;
@@ -61,6 +62,7 @@ import ru.testit.client.invoker.JSON;
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_ATTRIBUTES,
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_IS_DELETED,
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_SECTION_IDS,
+  TestSuiteWorkItemsSearchModel.JSON_PROPERTY_NAMESPACE_IDS,
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_CREATED_BY_IDS,
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_MODIFIED_BY_IDS,
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_STATES,
@@ -77,7 +79,10 @@ import ru.testit.client.invoker.JSON;
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_AUTO_TEST_IDS,
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_WORK_ITEM_VERSION_IDS,
   TestSuiteWorkItemsSearchModel.JSON_PROPERTY_LINKS,
-  TestSuiteWorkItemsSearchModel.JSON_PROPERTY_EXTERNAL_METADATA
+  TestSuiteWorkItemsSearchModel.JSON_PROPERTY_EXTERNAL_METADATA,
+  TestSuiteWorkItemsSearchModel.JSON_PROPERTY_EXTERNAL_ID,
+  TestSuiteWorkItemsSearchModel.JSON_PROPERTY_PARAMETER_NAMES,
+  TestSuiteWorkItemsSearchModel.JSON_PROPERTY_INQUIRY_FILTER
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class TestSuiteWorkItemsSearchModel {
@@ -116,6 +121,9 @@ public class TestSuiteWorkItemsSearchModel {
 
   public static final String JSON_PROPERTY_SECTION_IDS = "sectionIds";
   private JsonNullable<Set<UUID>> sectionIds = JsonNullable.<Set<UUID>>undefined();
+
+  public static final String JSON_PROPERTY_NAMESPACE_IDS = "namespaceIds";
+  private JsonNullable<Set<UUID>> namespaceIds = JsonNullable.<Set<UUID>>undefined();
 
   public static final String JSON_PROPERTY_CREATED_BY_IDS = "createdByIds";
   private JsonNullable<Set<UUID>> createdByIds = JsonNullable.<Set<UUID>>undefined();
@@ -167,6 +175,15 @@ public class TestSuiteWorkItemsSearchModel {
 
   public static final String JSON_PROPERTY_EXTERNAL_METADATA = "externalMetadata";
   private JsonNullable<WorkItemExternalMetadataFilterModel> externalMetadata = JsonNullable.<WorkItemExternalMetadataFilterModel>undefined();
+
+  public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
+  private JsonNullable<String> externalId = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_PARAMETER_NAMES = "parameterNames";
+  private JsonNullable<List<String>> parameterNames = JsonNullable.<List<String>>undefined();
+
+  public static final String JSON_PROPERTY_INQUIRY_FILTER = "inquiryFilter";
+  private JsonNullable<IFilter> inquiryFilter = JsonNullable.<IFilter>undefined();
 
   public TestSuiteWorkItemsSearchModel() { 
   }
@@ -672,6 +689,51 @@ public class TestSuiteWorkItemsSearchModel {
 
   public void setSectionIds(@jakarta.annotation.Nullable Set<UUID> sectionIds) {
     this.sectionIds = JsonNullable.<Set<UUID>>of(sectionIds);
+  }
+
+
+  public TestSuiteWorkItemsSearchModel namespaceIds(@jakarta.annotation.Nullable Set<UUID> namespaceIds) {
+    this.namespaceIds = JsonNullable.<Set<UUID>>of(namespaceIds);
+    return this;
+  }
+
+  public TestSuiteWorkItemsSearchModel addNamespaceIdsItem(UUID namespaceIdsItem) {
+    if (this.namespaceIds == null || !this.namespaceIds.isPresent()) {
+      this.namespaceIds = JsonNullable.<Set<UUID>>of(new LinkedHashSet<>());
+    }
+    try {
+      this.namespaceIds.get().add(namespaceIdsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Collection of namespace identifiers
+   * @return namespaceIds
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public Set<UUID> getNamespaceIds() {
+        return namespaceIds.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_NAMESPACE_IDS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Set<UUID>> getNamespaceIds_JsonNullable() {
+    return namespaceIds;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_NAMESPACE_IDS)
+  public void setNamespaceIds_JsonNullable(JsonNullable<Set<UUID>> namespaceIds) {
+    this.namespaceIds = namespaceIds;
+  }
+
+  public void setNamespaceIds(@jakarta.annotation.Nullable Set<UUID> namespaceIds) {
+    this.namespaceIds = JsonNullable.<Set<UUID>>of(namespaceIds);
   }
 
 
@@ -1356,6 +1418,117 @@ public class TestSuiteWorkItemsSearchModel {
   }
 
 
+  public TestSuiteWorkItemsSearchModel externalId(@jakarta.annotation.Nullable String externalId) {
+    this.externalId = JsonNullable.<String>of(externalId);
+    return this;
+  }
+
+  /**
+   * External identifier of the work item
+   * @return externalId
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getExternalId() {
+        return externalId.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getExternalId_JsonNullable() {
+    return externalId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+  public void setExternalId_JsonNullable(JsonNullable<String> externalId) {
+    this.externalId = externalId;
+  }
+
+  public void setExternalId(@jakarta.annotation.Nullable String externalId) {
+    this.externalId = JsonNullable.<String>of(externalId);
+  }
+
+
+  public TestSuiteWorkItemsSearchModel parameterNames(@jakarta.annotation.Nullable List<String> parameterNames) {
+    this.parameterNames = JsonNullable.<List<String>>of(parameterNames);
+    return this;
+  }
+
+  public TestSuiteWorkItemsSearchModel addParameterNamesItem(String parameterNamesItem) {
+    if (this.parameterNames == null || !this.parameterNames.isPresent()) {
+      this.parameterNames = JsonNullable.<List<String>>of(new ArrayList<>());
+    }
+    try {
+      this.parameterNames.get().add(parameterNamesItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * Collection of work item parameter names to search for
+   * @return parameterNames
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public List<String> getParameterNames() {
+        return parameterNames.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_PARAMETER_NAMES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<List<String>> getParameterNames_JsonNullable() {
+    return parameterNames;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_PARAMETER_NAMES)
+  public void setParameterNames_JsonNullable(JsonNullable<List<String>> parameterNames) {
+    this.parameterNames = parameterNames;
+  }
+
+  public void setParameterNames(@jakarta.annotation.Nullable List<String> parameterNames) {
+    this.parameterNames = JsonNullable.<List<String>>of(parameterNames);
+  }
+
+
+  public TestSuiteWorkItemsSearchModel inquiryFilter(@jakarta.annotation.Nullable IFilter inquiryFilter) {
+    this.inquiryFilter = JsonNullable.<IFilter>of(inquiryFilter);
+    return this;
+  }
+
+  /**
+   * Inquiry filter over work item
+   * @return inquiryFilter
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public IFilter getInquiryFilter() {
+        return inquiryFilter.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_INQUIRY_FILTER)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<IFilter> getInquiryFilter_JsonNullable() {
+    return inquiryFilter;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_INQUIRY_FILTER)
+  public void setInquiryFilter_JsonNullable(JsonNullable<IFilter> inquiryFilter) {
+    this.inquiryFilter = inquiryFilter;
+  }
+
+  public void setInquiryFilter(@jakarta.annotation.Nullable IFilter inquiryFilter) {
+    this.inquiryFilter = JsonNullable.<IFilter>of(inquiryFilter);
+  }
+
+
   /**
    * Return true if this TestSuiteWorkItemsSearchModel object is equal to o.
    */
@@ -1380,6 +1553,7 @@ public class TestSuiteWorkItemsSearchModel {
         equalsNullable(this.attributes, testSuiteWorkItemsSearchModel.attributes) &&
         equalsNullable(this.isDeleted, testSuiteWorkItemsSearchModel.isDeleted) &&
         equalsNullable(this.sectionIds, testSuiteWorkItemsSearchModel.sectionIds) &&
+        equalsNullable(this.namespaceIds, testSuiteWorkItemsSearchModel.namespaceIds) &&
         equalsNullable(this.createdByIds, testSuiteWorkItemsSearchModel.createdByIds) &&
         equalsNullable(this.modifiedByIds, testSuiteWorkItemsSearchModel.modifiedByIds) &&
         equalsNullable(this.states, testSuiteWorkItemsSearchModel.states) &&
@@ -1396,7 +1570,10 @@ public class TestSuiteWorkItemsSearchModel {
         equalsNullable(this.autoTestIds, testSuiteWorkItemsSearchModel.autoTestIds) &&
         equalsNullable(this.workItemVersionIds, testSuiteWorkItemsSearchModel.workItemVersionIds) &&
         equalsNullable(this.links, testSuiteWorkItemsSearchModel.links) &&
-        equalsNullable(this.externalMetadata, testSuiteWorkItemsSearchModel.externalMetadata);
+        equalsNullable(this.externalMetadata, testSuiteWorkItemsSearchModel.externalMetadata) &&
+        equalsNullable(this.externalId, testSuiteWorkItemsSearchModel.externalId) &&
+        equalsNullable(this.parameterNames, testSuiteWorkItemsSearchModel.parameterNames) &&
+        equalsNullable(this.inquiryFilter, testSuiteWorkItemsSearchModel.inquiryFilter);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1405,7 +1582,7 @@ public class TestSuiteWorkItemsSearchModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(tagNames), hashCodeNullable(entityTypes), hashCodeNullable(nameOrId), hashCodeNullable(includeIds), hashCodeNullable(excludeIds), hashCodeNullable(projectIds), hashCodeNullable(name), hashCodeNullable(ids), hashCodeNullable(globalIds), hashCodeNullable(attributes), hashCodeNullable(isDeleted), hashCodeNullable(sectionIds), hashCodeNullable(createdByIds), hashCodeNullable(modifiedByIds), hashCodeNullable(states), hashCodeNullable(priorities), hashCodeNullable(sourceTypes), hashCodeNullable(types), hashCodeNullable(createdDate), hashCodeNullable(modifiedDate), hashCodeNullable(duration), hashCodeNullable(medianDuration), hashCodeNullable(isAutomated), hashCodeNullable(tags), hashCodeNullable(excludeTags), hashCodeNullable(autoTestIds), hashCodeNullable(workItemVersionIds), hashCodeNullable(links), hashCodeNullable(externalMetadata));
+    return Objects.hash(hashCodeNullable(tagNames), hashCodeNullable(entityTypes), hashCodeNullable(nameOrId), hashCodeNullable(includeIds), hashCodeNullable(excludeIds), hashCodeNullable(projectIds), hashCodeNullable(name), hashCodeNullable(ids), hashCodeNullable(globalIds), hashCodeNullable(attributes), hashCodeNullable(isDeleted), hashCodeNullable(sectionIds), hashCodeNullable(namespaceIds), hashCodeNullable(createdByIds), hashCodeNullable(modifiedByIds), hashCodeNullable(states), hashCodeNullable(priorities), hashCodeNullable(sourceTypes), hashCodeNullable(types), hashCodeNullable(createdDate), hashCodeNullable(modifiedDate), hashCodeNullable(duration), hashCodeNullable(medianDuration), hashCodeNullable(isAutomated), hashCodeNullable(tags), hashCodeNullable(excludeTags), hashCodeNullable(autoTestIds), hashCodeNullable(workItemVersionIds), hashCodeNullable(links), hashCodeNullable(externalMetadata), hashCodeNullable(externalId), hashCodeNullable(parameterNames), hashCodeNullable(inquiryFilter));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1431,6 +1608,7 @@ public class TestSuiteWorkItemsSearchModel {
     sb.append("    attributes: ").append(toIndentedString(attributes)).append("\n");
     sb.append("    isDeleted: ").append(toIndentedString(isDeleted)).append("\n");
     sb.append("    sectionIds: ").append(toIndentedString(sectionIds)).append("\n");
+    sb.append("    namespaceIds: ").append(toIndentedString(namespaceIds)).append("\n");
     sb.append("    createdByIds: ").append(toIndentedString(createdByIds)).append("\n");
     sb.append("    modifiedByIds: ").append(toIndentedString(modifiedByIds)).append("\n");
     sb.append("    states: ").append(toIndentedString(states)).append("\n");
@@ -1448,6 +1626,9 @@ public class TestSuiteWorkItemsSearchModel {
     sb.append("    workItemVersionIds: ").append(toIndentedString(workItemVersionIds)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("    externalMetadata: ").append(toIndentedString(externalMetadata)).append("\n");
+    sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
+    sb.append("    parameterNames: ").append(toIndentedString(parameterNames)).append("\n");
+    sb.append("    inquiryFilter: ").append(toIndentedString(inquiryFilter)).append("\n");
     sb.append("}");
     return sb.toString();
   }

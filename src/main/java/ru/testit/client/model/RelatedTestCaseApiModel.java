@@ -28,27 +28,27 @@ import ru.testit.client.invoker.JSON;
 
 
 /**
- * AutoTestCaseApiModel
+ * RelatedTestCaseApiModel
  */
 @JsonPropertyOrder({
-  AutoTestCaseApiModel.JSON_PROPERTY_ID
+  RelatedTestCaseApiModel.JSON_PROPERTY_ID
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
-public class AutoTestCaseApiModel {
+public class RelatedTestCaseApiModel {
   public static final String JSON_PROPERTY_ID = "id";
   @jakarta.annotation.Nonnull
   private UUID id;
 
-  public AutoTestCaseApiModel() { 
+  public RelatedTestCaseApiModel() { 
   }
 
-  public AutoTestCaseApiModel id(@jakarta.annotation.Nonnull UUID id) {
+  public RelatedTestCaseApiModel id(@jakarta.annotation.Nonnull UUID id) {
     this.id = id;
     return this;
   }
 
   /**
-   * Unique identifier of the automated test case
+   * Unique identifier of the related test case
    * @return id
    */
   @jakarta.annotation.Nonnull
@@ -68,7 +68,7 @@ public class AutoTestCaseApiModel {
 
 
   /**
-   * Return true if this AutoTestCaseApiModel object is equal to o.
+   * Return true if this RelatedTestCaseApiModel object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -78,8 +78,8 @@ public class AutoTestCaseApiModel {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    AutoTestCaseApiModel autoTestCaseApiModel = (AutoTestCaseApiModel) o;
-    return Objects.equals(this.id, autoTestCaseApiModel.id);
+    RelatedTestCaseApiModel relatedTestCaseApiModel = (RelatedTestCaseApiModel) o;
+    return Objects.equals(this.id, relatedTestCaseApiModel.id);
   }
 
   @Override
@@ -90,7 +90,7 @@ public class AutoTestCaseApiModel {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class AutoTestCaseApiModel {\n");
+    sb.append("class RelatedTestCaseApiModel {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("}");
     return sb.toString();

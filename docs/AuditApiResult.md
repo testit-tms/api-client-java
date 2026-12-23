@@ -7,9 +7,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**userId** | **UUID** |  |  |
-|**dateTime** | **OffsetDateTime** |  |  |
-|**userName** | **String** |  |  [optional] |
+|**userId** | **UUID** | Identifier of the user. |  |
+|**dateTime** | **OffsetDateTime** | Date and time of the audit entry. |  |
+|**userName** | **String** | Name of the user. Absent when the user is not found. |  [optional] |
 
 
 
