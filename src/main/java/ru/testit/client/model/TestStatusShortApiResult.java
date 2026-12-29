@@ -35,7 +35,8 @@ import ru.testit.client.invoker.JSON;
   TestStatusShortApiResult.JSON_PROPERTY_ID,
   TestStatusShortApiResult.JSON_PROPERTY_CODE,
   TestStatusShortApiResult.JSON_PROPERTY_NAME,
-  TestStatusShortApiResult.JSON_PROPERTY_TYPE
+  TestStatusShortApiResult.JSON_PROPERTY_TYPE,
+  TestStatusShortApiResult.JSON_PROPERTY_IS_SYSTEM
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class TestStatusShortApiResult {
@@ -54,6 +55,10 @@ public class TestStatusShortApiResult {
   public static final String JSON_PROPERTY_TYPE = "type";
   @jakarta.annotation.Nonnull
   private TestStatusApiType type;
+
+  public static final String JSON_PROPERTY_IS_SYSTEM = "isSystem";
+  @jakarta.annotation.Nonnull
+  private Boolean isSystem;
 
   public TestStatusShortApiResult() { 
   }
@@ -158,6 +163,31 @@ public class TestStatusShortApiResult {
   }
 
 
+  public TestStatusShortApiResult isSystem(@jakarta.annotation.Nonnull Boolean isSystem) {
+    this.isSystem = isSystem;
+    return this;
+  }
+
+  /**
+   * Identifies test status as system.
+   * @return isSystem
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_IS_SYSTEM)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getIsSystem() {
+    return isSystem;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_IS_SYSTEM)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setIsSystem(@jakarta.annotation.Nonnull Boolean isSystem) {
+    this.isSystem = isSystem;
+  }
+
+
   /**
    * Return true if this TestStatusShortApiResult object is equal to o.
    */
@@ -173,12 +203,13 @@ public class TestStatusShortApiResult {
     return Objects.equals(this.id, testStatusShortApiResult.id) &&
         Objects.equals(this.code, testStatusShortApiResult.code) &&
         Objects.equals(this.name, testStatusShortApiResult.name) &&
-        Objects.equals(this.type, testStatusShortApiResult.type);
+        Objects.equals(this.type, testStatusShortApiResult.type) &&
+        Objects.equals(this.isSystem, testStatusShortApiResult.isSystem);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, code, name, type);
+    return Objects.hash(id, code, name, type, isSystem);
   }
 
   @Override
@@ -189,6 +220,7 @@ public class TestStatusShortApiResult {
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    isSystem: ").append(toIndentedString(isSystem)).append("\n");
     sb.append("}");
     return sb.toString();
   }

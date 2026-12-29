@@ -98,7 +98,7 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | No Content |  -  |
-| **400** |   Attributes must be global |  -  |
+| **400** |  Attributes must be global |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Update permission for project settings is required |  -  |
 | **404** | Not Found |  -  |
@@ -292,7 +292,7 @@ public class Example {
 
 ## searchTestPlanAttributesInProject
 
-> List&lt;CustomAttributeGetModel&gt; searchTestPlanAttributesInProject(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel)
+> List&lt;CustomAttributeModel&gt; searchTestPlanAttributesInProject(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel)
 
 Search for attributes used in the project test plans
 
@@ -333,7 +333,7 @@ public class Example {
         String searchValue = "searchValue_example"; // String | Value for searching
         ProjectAttributesFilterModel projectAttributesFilterModel = new ProjectAttributesFilterModel(); // ProjectAttributesFilterModel | 
         try {
-            List<CustomAttributeGetModel> result = apiInstance.searchTestPlanAttributesInProject(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel);
+            List<CustomAttributeModel> result = apiInstance.searchTestPlanAttributesInProject(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ProjectTestPlanAttributesApi#searchTestPlanAttributesInProject");
@@ -361,7 +361,7 @@ public class Example {
 
 ### Return type
 
-[**List&lt;CustomAttributeGetModel&gt;**](CustomAttributeGetModel.md)
+[**List&lt;CustomAttributeModel&gt;**](CustomAttributeModel.md)
 
 ### Authorization
 

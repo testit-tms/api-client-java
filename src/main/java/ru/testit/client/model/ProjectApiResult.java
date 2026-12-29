@@ -71,7 +71,7 @@ public class ProjectApiResult {
 
   public static final String JSON_PROPERTY_WORK_ITEMS_COUNT = "workItemsCount";
   @jakarta.annotation.Nonnull
-  private Integer workItemsCount;
+  private Long workItemsCount;
 
   public static final String JSON_PROPERTY_IS_DELETED = "isDeleted";
   @jakarta.annotation.Nonnull
@@ -101,16 +101,16 @@ public class ProjectApiResult {
   private JsonNullable<String> description = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_TEST_CASES_COUNT = "testCasesCount";
-  private JsonNullable<Integer> testCasesCount = JsonNullable.<Integer>undefined();
+  private JsonNullable<Long> testCasesCount = JsonNullable.<Long>undefined();
 
   public static final String JSON_PROPERTY_SHARED_STEPS_COUNT = "sharedStepsCount";
-  private JsonNullable<Integer> sharedStepsCount = JsonNullable.<Integer>undefined();
+  private JsonNullable<Long> sharedStepsCount = JsonNullable.<Long>undefined();
 
   public static final String JSON_PROPERTY_CHECK_LISTS_COUNT = "checkListsCount";
-  private JsonNullable<Integer> checkListsCount = JsonNullable.<Integer>undefined();
+  private JsonNullable<Long> checkListsCount = JsonNullable.<Long>undefined();
 
   public static final String JSON_PROPERTY_AUTO_TESTS_COUNT = "autoTestsCount";
-  private JsonNullable<Integer> autoTestsCount = JsonNullable.<Integer>undefined();
+  private JsonNullable<Long> autoTestsCount = JsonNullable.<Long>undefined();
 
   public static final String JSON_PROPERTY_MODIFIED_DATE = "modifiedDate";
   private JsonNullable<OffsetDateTime> modifiedDate = JsonNullable.<OffsetDateTime>undefined();
@@ -196,7 +196,7 @@ public class ProjectApiResult {
   }
 
 
-  public ProjectApiResult workItemsCount(@jakarta.annotation.Nonnull Integer workItemsCount) {
+  public ProjectApiResult workItemsCount(@jakarta.annotation.Nonnull Long workItemsCount) {
     this.workItemsCount = workItemsCount;
     return this;
   }
@@ -209,14 +209,14 @@ public class ProjectApiResult {
   @JsonProperty(JSON_PROPERTY_WORK_ITEMS_COUNT)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public Integer getWorkItemsCount() {
+  public Long getWorkItemsCount() {
     return workItemsCount;
   }
 
 
   @JsonProperty(JSON_PROPERTY_WORK_ITEMS_COUNT)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setWorkItemsCount(@jakarta.annotation.Nonnull Integer workItemsCount) {
+  public void setWorkItemsCount(@jakarta.annotation.Nonnull Long workItemsCount) {
     this.workItemsCount = workItemsCount;
   }
 
@@ -404,8 +404,8 @@ public class ProjectApiResult {
   }
 
 
-  public ProjectApiResult testCasesCount(@jakarta.annotation.Nullable Integer testCasesCount) {
-    this.testCasesCount = JsonNullable.<Integer>of(testCasesCount);
+  public ProjectApiResult testCasesCount(@jakarta.annotation.Nullable Long testCasesCount) {
+    this.testCasesCount = JsonNullable.<Long>of(testCasesCount);
     return this;
   }
 
@@ -416,29 +416,29 @@ public class ProjectApiResult {
   @jakarta.annotation.Nullable
   @JsonIgnore
 
-  public Integer getTestCasesCount() {
+  public Long getTestCasesCount() {
         return testCasesCount.orElse(null);
   }
 
   @JsonProperty(JSON_PROPERTY_TEST_CASES_COUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public JsonNullable<Integer> getTestCasesCount_JsonNullable() {
+  public JsonNullable<Long> getTestCasesCount_JsonNullable() {
     return testCasesCount;
   }
   
   @JsonProperty(JSON_PROPERTY_TEST_CASES_COUNT)
-  public void setTestCasesCount_JsonNullable(JsonNullable<Integer> testCasesCount) {
+  public void setTestCasesCount_JsonNullable(JsonNullable<Long> testCasesCount) {
     this.testCasesCount = testCasesCount;
   }
 
-  public void setTestCasesCount(@jakarta.annotation.Nullable Integer testCasesCount) {
-    this.testCasesCount = JsonNullable.<Integer>of(testCasesCount);
+  public void setTestCasesCount(@jakarta.annotation.Nullable Long testCasesCount) {
+    this.testCasesCount = JsonNullable.<Long>of(testCasesCount);
   }
 
 
-  public ProjectApiResult sharedStepsCount(@jakarta.annotation.Nullable Integer sharedStepsCount) {
-    this.sharedStepsCount = JsonNullable.<Integer>of(sharedStepsCount);
+  public ProjectApiResult sharedStepsCount(@jakarta.annotation.Nullable Long sharedStepsCount) {
+    this.sharedStepsCount = JsonNullable.<Long>of(sharedStepsCount);
     return this;
   }
 
@@ -449,29 +449,29 @@ public class ProjectApiResult {
   @jakarta.annotation.Nullable
   @JsonIgnore
 
-  public Integer getSharedStepsCount() {
+  public Long getSharedStepsCount() {
         return sharedStepsCount.orElse(null);
   }
 
   @JsonProperty(JSON_PROPERTY_SHARED_STEPS_COUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public JsonNullable<Integer> getSharedStepsCount_JsonNullable() {
+  public JsonNullable<Long> getSharedStepsCount_JsonNullable() {
     return sharedStepsCount;
   }
   
   @JsonProperty(JSON_PROPERTY_SHARED_STEPS_COUNT)
-  public void setSharedStepsCount_JsonNullable(JsonNullable<Integer> sharedStepsCount) {
+  public void setSharedStepsCount_JsonNullable(JsonNullable<Long> sharedStepsCount) {
     this.sharedStepsCount = sharedStepsCount;
   }
 
-  public void setSharedStepsCount(@jakarta.annotation.Nullable Integer sharedStepsCount) {
-    this.sharedStepsCount = JsonNullable.<Integer>of(sharedStepsCount);
+  public void setSharedStepsCount(@jakarta.annotation.Nullable Long sharedStepsCount) {
+    this.sharedStepsCount = JsonNullable.<Long>of(sharedStepsCount);
   }
 
 
-  public ProjectApiResult checkListsCount(@jakarta.annotation.Nullable Integer checkListsCount) {
-    this.checkListsCount = JsonNullable.<Integer>of(checkListsCount);
+  public ProjectApiResult checkListsCount(@jakarta.annotation.Nullable Long checkListsCount) {
+    this.checkListsCount = JsonNullable.<Long>of(checkListsCount);
     return this;
   }
 
@@ -482,29 +482,29 @@ public class ProjectApiResult {
   @jakarta.annotation.Nullable
   @JsonIgnore
 
-  public Integer getCheckListsCount() {
+  public Long getCheckListsCount() {
         return checkListsCount.orElse(null);
   }
 
   @JsonProperty(JSON_PROPERTY_CHECK_LISTS_COUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public JsonNullable<Integer> getCheckListsCount_JsonNullable() {
+  public JsonNullable<Long> getCheckListsCount_JsonNullable() {
     return checkListsCount;
   }
   
   @JsonProperty(JSON_PROPERTY_CHECK_LISTS_COUNT)
-  public void setCheckListsCount_JsonNullable(JsonNullable<Integer> checkListsCount) {
+  public void setCheckListsCount_JsonNullable(JsonNullable<Long> checkListsCount) {
     this.checkListsCount = checkListsCount;
   }
 
-  public void setCheckListsCount(@jakarta.annotation.Nullable Integer checkListsCount) {
-    this.checkListsCount = JsonNullable.<Integer>of(checkListsCount);
+  public void setCheckListsCount(@jakarta.annotation.Nullable Long checkListsCount) {
+    this.checkListsCount = JsonNullable.<Long>of(checkListsCount);
   }
 
 
-  public ProjectApiResult autoTestsCount(@jakarta.annotation.Nullable Integer autoTestsCount) {
-    this.autoTestsCount = JsonNullable.<Integer>of(autoTestsCount);
+  public ProjectApiResult autoTestsCount(@jakarta.annotation.Nullable Long autoTestsCount) {
+    this.autoTestsCount = JsonNullable.<Long>of(autoTestsCount);
     return this;
   }
 
@@ -515,24 +515,24 @@ public class ProjectApiResult {
   @jakarta.annotation.Nullable
   @JsonIgnore
 
-  public Integer getAutoTestsCount() {
+  public Long getAutoTestsCount() {
         return autoTestsCount.orElse(null);
   }
 
   @JsonProperty(JSON_PROPERTY_AUTO_TESTS_COUNT)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public JsonNullable<Integer> getAutoTestsCount_JsonNullable() {
+  public JsonNullable<Long> getAutoTestsCount_JsonNullable() {
     return autoTestsCount;
   }
   
   @JsonProperty(JSON_PROPERTY_AUTO_TESTS_COUNT)
-  public void setAutoTestsCount_JsonNullable(JsonNullable<Integer> autoTestsCount) {
+  public void setAutoTestsCount_JsonNullable(JsonNullable<Long> autoTestsCount) {
     this.autoTestsCount = autoTestsCount;
   }
 
-  public void setAutoTestsCount(@jakarta.annotation.Nullable Integer autoTestsCount) {
-    this.autoTestsCount = JsonNullable.<Integer>of(autoTestsCount);
+  public void setAutoTestsCount(@jakarta.annotation.Nullable Long autoTestsCount) {
+    this.autoTestsCount = JsonNullable.<Long>of(autoTestsCount);
   }
 
 

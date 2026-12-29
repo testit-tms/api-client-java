@@ -22,7 +22,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import ru.testit.client.invoker.JSON;
 
@@ -31,39 +30,39 @@ import ru.testit.client.invoker.JSON;
  * AutoTestCaseModel
  */
 @JsonPropertyOrder({
-  AutoTestCaseModel.JSON_PROPERTY_ID
+  AutoTestCaseModel.JSON_PROPERTY_GLOBAL_ID
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class AutoTestCaseModel {
-  public static final String JSON_PROPERTY_ID = "id";
+  public static final String JSON_PROPERTY_GLOBAL_ID = "globalId";
   @jakarta.annotation.Nonnull
-  private UUID id;
+  private Long globalId;
 
   public AutoTestCaseModel() { 
   }
 
-  public AutoTestCaseModel id(@jakarta.annotation.Nonnull UUID id) {
-    this.id = id;
+  public AutoTestCaseModel globalId(@jakarta.annotation.Nonnull Long globalId) {
+    this.globalId = globalId;
     return this;
   }
 
   /**
-   * Get id
-   * @return id
+   * Global ID of the auto test case
+   * @return globalId
    */
   @jakarta.annotation.Nonnull
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(JSON_PROPERTY_GLOBAL_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public UUID getId() {
-    return id;
+  public Long getGlobalId() {
+    return globalId;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_ID)
+  @JsonProperty(JSON_PROPERTY_GLOBAL_ID)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setId(@jakarta.annotation.Nonnull UUID id) {
-    this.id = id;
+  public void setGlobalId(@jakarta.annotation.Nonnull Long globalId) {
+    this.globalId = globalId;
   }
 
 
@@ -79,19 +78,19 @@ public class AutoTestCaseModel {
       return false;
     }
     AutoTestCaseModel autoTestCaseModel = (AutoTestCaseModel) o;
-    return Objects.equals(this.id, autoTestCaseModel.id);
+    return Objects.equals(this.globalId, autoTestCaseModel.globalId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash(globalId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AutoTestCaseModel {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    globalId: ").append(toIndentedString(globalId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

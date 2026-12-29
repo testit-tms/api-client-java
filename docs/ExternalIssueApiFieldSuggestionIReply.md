@@ -3,6 +3,7 @@
 # ExternalIssueApiFieldSuggestionIReply
 
 ## oneOf schemas
+* [ExternalIssueApiFieldSuggestionCountReply](ExternalIssueApiFieldSuggestionCountReply.md)
 * [ExternalIssueApiFieldSuggestionGroupedReply](ExternalIssueApiFieldSuggestionGroupedReply.md)
 * [ExternalIssueApiFieldSuggestionReply](ExternalIssueApiFieldSuggestionReply.md)
 
@@ -10,12 +11,20 @@
 ```java
 // Import classes:
 import ru.testit.client.model.ExternalIssueApiFieldSuggestionIReply;
+import ru.testit.client.model.ExternalIssueApiFieldSuggestionCountReply;
 import ru.testit.client.model.ExternalIssueApiFieldSuggestionGroupedReply;
 import ru.testit.client.model.ExternalIssueApiFieldSuggestionReply;
 
 public class Example {
     public static void main(String[] args) {
         ExternalIssueApiFieldSuggestionIReply exampleExternalIssueApiFieldSuggestionIReply = new ExternalIssueApiFieldSuggestionIReply();
+
+        // create a new ExternalIssueApiFieldSuggestionCountReply
+        ExternalIssueApiFieldSuggestionCountReply exampleExternalIssueApiFieldSuggestionCountReply = new ExternalIssueApiFieldSuggestionCountReply();
+        // set ExternalIssueApiFieldSuggestionIReply to ExternalIssueApiFieldSuggestionCountReply
+        exampleExternalIssueApiFieldSuggestionIReply.setActualInstance(exampleExternalIssueApiFieldSuggestionCountReply);
+        // to get back the ExternalIssueApiFieldSuggestionCountReply set earlier
+        ExternalIssueApiFieldSuggestionCountReply testExternalIssueApiFieldSuggestionCountReply = (ExternalIssueApiFieldSuggestionCountReply) exampleExternalIssueApiFieldSuggestionIReply.getActualInstance();
 
         // create a new ExternalIssueApiFieldSuggestionGroupedReply
         ExternalIssueApiFieldSuggestionGroupedReply exampleExternalIssueApiFieldSuggestionGroupedReply = new ExternalIssueApiFieldSuggestionGroupedReply();

@@ -42,6 +42,7 @@ import ru.testit.client.invoker.JSON;
   CustomAttributeApiResult.JSON_PROPERTY_NAME,
   CustomAttributeApiResult.JSON_PROPERTY_IS_ENABLED,
   CustomAttributeApiResult.JSON_PROPERTY_IS_REQUIRED,
+  CustomAttributeApiResult.JSON_PROPERTY_IS_READ_ONLY,
   CustomAttributeApiResult.JSON_PROPERTY_IS_GLOBAL,
   CustomAttributeApiResult.JSON_PROPERTY_IS_SYSTEM,
   CustomAttributeApiResult.JSON_PROPERTY_TARGETS
@@ -75,6 +76,10 @@ public class CustomAttributeApiResult {
   public static final String JSON_PROPERTY_IS_REQUIRED = "isRequired";
   @jakarta.annotation.Nonnull
   private Boolean isRequired;
+
+  public static final String JSON_PROPERTY_IS_READ_ONLY = "isReadOnly";
+  @jakarta.annotation.Nonnull
+  private Boolean isReadOnly;
 
   public static final String JSON_PROPERTY_IS_GLOBAL = "isGlobal";
   @jakarta.annotation.Nonnull
@@ -130,7 +135,7 @@ public class CustomAttributeApiResult {
   }
 
   /**
-   * Collection of the attribute options      Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only
+   * Collection of the attribute options   Available for attributes of type &#x60;options&#x60; and &#x60;multiple options&#x60; only
    * @return options
    */
   @jakarta.annotation.Nonnull
@@ -274,6 +279,31 @@ public class CustomAttributeApiResult {
   }
 
 
+  public CustomAttributeApiResult isReadOnly(@jakarta.annotation.Nonnull Boolean isReadOnly) {
+    this.isReadOnly = isReadOnly;
+    return this;
+  }
+
+  /**
+   * Indicates if the attribute value is read-only
+   * @return isReadOnly
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_IS_READ_ONLY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getIsReadOnly() {
+    return isReadOnly;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_IS_READ_ONLY)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setIsReadOnly(@jakarta.annotation.Nonnull Boolean isReadOnly) {
+    this.isReadOnly = isReadOnly;
+  }
+
+
   public CustomAttributeApiResult isGlobal(@jakarta.annotation.Nonnull Boolean isGlobal) {
     this.isGlobal = isGlobal;
     return this;
@@ -338,7 +368,7 @@ public class CustomAttributeApiResult {
   }
 
   /**
-   * Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+   * Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
    * @return targets
    */
   @jakarta.annotation.Nonnull
@@ -376,6 +406,7 @@ public class CustomAttributeApiResult {
         Objects.equals(this.name, customAttributeApiResult.name) &&
         Objects.equals(this.isEnabled, customAttributeApiResult.isEnabled) &&
         Objects.equals(this.isRequired, customAttributeApiResult.isRequired) &&
+        Objects.equals(this.isReadOnly, customAttributeApiResult.isReadOnly) &&
         Objects.equals(this.isGlobal, customAttributeApiResult.isGlobal) &&
         Objects.equals(this.isSystem, customAttributeApiResult.isSystem) &&
         Objects.equals(this.targets, customAttributeApiResult.targets);
@@ -383,7 +414,7 @@ public class CustomAttributeApiResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, options, type, isDeleted, name, isEnabled, isRequired, isGlobal, isSystem, targets);
+    return Objects.hash(id, options, type, isDeleted, name, isEnabled, isRequired, isReadOnly, isGlobal, isSystem, targets);
   }
 
   @Override
@@ -397,6 +428,7 @@ public class CustomAttributeApiResult {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    isEnabled: ").append(toIndentedString(isEnabled)).append("\n");
     sb.append("    isRequired: ").append(toIndentedString(isRequired)).append("\n");
+    sb.append("    isReadOnly: ").append(toIndentedString(isReadOnly)).append("\n");
     sb.append("    isGlobal: ").append(toIndentedString(isGlobal)).append("\n");
     sb.append("    isSystem: ").append(toIndentedString(isSystem)).append("\n");
     sb.append("    targets: ").append(toIndentedString(targets)).append("\n");

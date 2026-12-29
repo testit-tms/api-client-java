@@ -27,6 +27,7 @@ import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import ru.testit.client.model.CompositeFilter;
 import ru.testit.client.model.Group;
+import ru.testit.client.model.Mode;
 import ru.testit.client.model.Order;
 import ru.testit.client.model.Page;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -41,6 +42,7 @@ import ru.testit.client.invoker.JSON;
  */
 @JsonPropertyOrder({
   Inquiry.JSON_PROPERTY_ORDER,
+  Inquiry.JSON_PROPERTY_MODE,
   Inquiry.JSON_PROPERTY_GROUP,
   Inquiry.JSON_PROPERTY_FILTER,
   Inquiry.JSON_PROPERTY_PAGE
@@ -50,6 +52,10 @@ public class Inquiry {
   public static final String JSON_PROPERTY_ORDER = "order";
   @jakarta.annotation.Nonnull
   private List<Order> order = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_MODE = "mode";
+  @jakarta.annotation.Nonnull
+  private Mode mode;
 
   public static final String JSON_PROPERTY_GROUP = "group";
   private JsonNullable<Group> group = JsonNullable.<Group>undefined();
@@ -93,6 +99,31 @@ public class Inquiry {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setOrder(@jakarta.annotation.Nonnull List<Order> order) {
     this.order = order;
+  }
+
+
+  public Inquiry mode(@jakarta.annotation.Nonnull Mode mode) {
+    this.mode = mode;
+    return this;
+  }
+
+  /**
+   * Get mode
+   * @return mode
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(JSON_PROPERTY_MODE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Mode getMode() {
+    return mode;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_MODE)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setMode(@jakarta.annotation.Nonnull Mode mode) {
+    this.mode = mode;
   }
 
 
@@ -208,6 +239,7 @@ public class Inquiry {
     }
     Inquiry inquiry = (Inquiry) o;
     return Objects.equals(this.order, inquiry.order) &&
+        Objects.equals(this.mode, inquiry.mode) &&
         equalsNullable(this.group, inquiry.group) &&
         equalsNullable(this.filter, inquiry.filter) &&
         equalsNullable(this.page, inquiry.page);
@@ -219,7 +251,7 @@ public class Inquiry {
 
   @Override
   public int hashCode() {
-    return Objects.hash(order, hashCodeNullable(group), hashCodeNullable(filter), hashCodeNullable(page));
+    return Objects.hash(order, mode, hashCodeNullable(group), hashCodeNullable(filter), hashCodeNullable(page));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -234,6 +266,7 @@ public class Inquiry {
     StringBuilder sb = new StringBuilder();
     sb.append("class Inquiry {\n");
     sb.append("    order: ").append(toIndentedString(order)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    group: ").append(toIndentedString(group)).append("\n");
     sb.append("    filter: ").append(toIndentedString(filter)).append("\n");
     sb.append("    page: ").append(toIndentedString(page)).append("\n");

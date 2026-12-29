@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import ru.testit.client.model.WorkflowProjectApiResult;
+import ru.testit.client.model.WorkflowProjectApiResultCountReply;
 import ru.testit.client.model.WorkflowProjectApiResultGroup;
 import ru.testit.client.model.WorkflowProjectApiResultGroupedReply;
 import ru.testit.client.model.WorkflowProjectApiResultReply;
@@ -127,6 +128,22 @@ public class WorkflowProjectApiResultIReply extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'WorkflowProjectApiResultGroupedReply'", e);
             }
 
+            // deserialize WorkflowProjectApiResultCountReply
+            try {
+                boolean attemptParsing = true;
+                if (attemptParsing) {
+                    deserialized = tree.traverse(jp.getCodec()).readValueAs(WorkflowProjectApiResultCountReply.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'WorkflowProjectApiResultCountReply'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'WorkflowProjectApiResultCountReply'", e);
+            }
+
             if (match == 1) {
                 WorkflowProjectApiResultIReply ret = new WorkflowProjectApiResultIReply();
                 ret.setActualInstance(deserialized);
@@ -161,7 +178,14 @@ public class WorkflowProjectApiResultIReply extends AbstractOpenApiSchema {
         setActualInstance(o);
     }
 
+    public WorkflowProjectApiResultIReply(WorkflowProjectApiResultCountReply o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
     static {
+        schemas.put("WorkflowProjectApiResultCountReply", new GenericType<WorkflowProjectApiResultCountReply>() {
+        });
         schemas.put("WorkflowProjectApiResultGroupedReply", new GenericType<WorkflowProjectApiResultGroupedReply>() {
         });
         schemas.put("WorkflowProjectApiResultReply", new GenericType<WorkflowProjectApiResultReply>() {
@@ -177,7 +201,7 @@ public class WorkflowProjectApiResultIReply extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * WorkflowProjectApiResultGroupedReply, WorkflowProjectApiResultReply
+     * WorkflowProjectApiResultCountReply, WorkflowProjectApiResultGroupedReply, WorkflowProjectApiResultReply
      *
      * It could be an instance of the 'oneOf' schemas.
      * The oneOf child schemas may themselves be a composed schema (allOf, anyOf, oneOf).
@@ -194,14 +218,19 @@ public class WorkflowProjectApiResultIReply extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be WorkflowProjectApiResultGroupedReply, WorkflowProjectApiResultReply");
+        if (JSON.isInstanceOf(WorkflowProjectApiResultCountReply.class, instance, new HashSet<>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be WorkflowProjectApiResultCountReply, WorkflowProjectApiResultGroupedReply, WorkflowProjectApiResultReply");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * WorkflowProjectApiResultGroupedReply, WorkflowProjectApiResultReply
+     * WorkflowProjectApiResultCountReply, WorkflowProjectApiResultGroupedReply, WorkflowProjectApiResultReply
      *
-     * @return The actual instance (WorkflowProjectApiResultGroupedReply, WorkflowProjectApiResultReply)
+     * @return The actual instance (WorkflowProjectApiResultCountReply, WorkflowProjectApiResultGroupedReply, WorkflowProjectApiResultReply)
      */
     @Override
     public Object getActualInstance() {
@@ -228,6 +257,17 @@ public class WorkflowProjectApiResultIReply extends AbstractOpenApiSchema {
      */
     public WorkflowProjectApiResultGroupedReply getWorkflowProjectApiResultGroupedReply() throws ClassCastException {
         return (WorkflowProjectApiResultGroupedReply)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `WorkflowProjectApiResultCountReply`. If the actual instance is not `WorkflowProjectApiResultCountReply`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `WorkflowProjectApiResultCountReply`
+     * @throws ClassCastException if the instance is not `WorkflowProjectApiResultCountReply`
+     */
+    public WorkflowProjectApiResultCountReply getWorkflowProjectApiResultCountReply() throws ClassCastException {
+        return (WorkflowProjectApiResultCountReply)super.getActualInstance();
     }
 
 }

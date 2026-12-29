@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import ru.testit.client.model.AIServiceModelApiResult;
+import ru.testit.client.model.AIServiceModelApiResultCountReply;
 import ru.testit.client.model.AIServiceModelApiResultGroup;
 import ru.testit.client.model.AIServiceModelApiResultGroupedReply;
 import ru.testit.client.model.AIServiceModelApiResultReply;
@@ -127,6 +128,22 @@ public class AIServiceModelApiResultIReply extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'AIServiceModelApiResultGroupedReply'", e);
             }
 
+            // deserialize AIServiceModelApiResultCountReply
+            try {
+                boolean attemptParsing = true;
+                if (attemptParsing) {
+                    deserialized = tree.traverse(jp.getCodec()).readValueAs(AIServiceModelApiResultCountReply.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'AIServiceModelApiResultCountReply'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'AIServiceModelApiResultCountReply'", e);
+            }
+
             if (match == 1) {
                 AIServiceModelApiResultIReply ret = new AIServiceModelApiResultIReply();
                 ret.setActualInstance(deserialized);
@@ -161,7 +178,14 @@ public class AIServiceModelApiResultIReply extends AbstractOpenApiSchema {
         setActualInstance(o);
     }
 
+    public AIServiceModelApiResultIReply(AIServiceModelApiResultCountReply o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
     static {
+        schemas.put("AIServiceModelApiResultCountReply", new GenericType<AIServiceModelApiResultCountReply>() {
+        });
         schemas.put("AIServiceModelApiResultGroupedReply", new GenericType<AIServiceModelApiResultGroupedReply>() {
         });
         schemas.put("AIServiceModelApiResultReply", new GenericType<AIServiceModelApiResultReply>() {
@@ -177,7 +201,7 @@ public class AIServiceModelApiResultIReply extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * AIServiceModelApiResultGroupedReply, AIServiceModelApiResultReply
+     * AIServiceModelApiResultCountReply, AIServiceModelApiResultGroupedReply, AIServiceModelApiResultReply
      *
      * It could be an instance of the 'oneOf' schemas.
      * The oneOf child schemas may themselves be a composed schema (allOf, anyOf, oneOf).
@@ -194,14 +218,19 @@ public class AIServiceModelApiResultIReply extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be AIServiceModelApiResultGroupedReply, AIServiceModelApiResultReply");
+        if (JSON.isInstanceOf(AIServiceModelApiResultCountReply.class, instance, new HashSet<>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be AIServiceModelApiResultCountReply, AIServiceModelApiResultGroupedReply, AIServiceModelApiResultReply");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * AIServiceModelApiResultGroupedReply, AIServiceModelApiResultReply
+     * AIServiceModelApiResultCountReply, AIServiceModelApiResultGroupedReply, AIServiceModelApiResultReply
      *
-     * @return The actual instance (AIServiceModelApiResultGroupedReply, AIServiceModelApiResultReply)
+     * @return The actual instance (AIServiceModelApiResultCountReply, AIServiceModelApiResultGroupedReply, AIServiceModelApiResultReply)
      */
     @Override
     public Object getActualInstance() {
@@ -228,6 +257,17 @@ public class AIServiceModelApiResultIReply extends AbstractOpenApiSchema {
      */
     public AIServiceModelApiResultGroupedReply getAIServiceModelApiResultGroupedReply() throws ClassCastException {
         return (AIServiceModelApiResultGroupedReply)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `AIServiceModelApiResultCountReply`. If the actual instance is not `AIServiceModelApiResultCountReply`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `AIServiceModelApiResultCountReply`
+     * @throws ClassCastException if the instance is not `AIServiceModelApiResultCountReply`
+     */
+    public AIServiceModelApiResultCountReply getAIServiceModelApiResultCountReply() throws ClassCastException {
+        return (AIServiceModelApiResultCountReply)super.getActualInstance();
     }
 
 }

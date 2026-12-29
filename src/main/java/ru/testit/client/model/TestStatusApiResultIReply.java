@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import ru.testit.client.model.TestStatusApiResult;
+import ru.testit.client.model.TestStatusApiResultCountReply;
 import ru.testit.client.model.TestStatusApiResultGroup;
 import ru.testit.client.model.TestStatusApiResultGroupedReply;
 import ru.testit.client.model.TestStatusApiResultReply;
@@ -127,6 +128,22 @@ public class TestStatusApiResultIReply extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'TestStatusApiResultGroupedReply'", e);
             }
 
+            // deserialize TestStatusApiResultCountReply
+            try {
+                boolean attemptParsing = true;
+                if (attemptParsing) {
+                    deserialized = tree.traverse(jp.getCodec()).readValueAs(TestStatusApiResultCountReply.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'TestStatusApiResultCountReply'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'TestStatusApiResultCountReply'", e);
+            }
+
             if (match == 1) {
                 TestStatusApiResultIReply ret = new TestStatusApiResultIReply();
                 ret.setActualInstance(deserialized);
@@ -161,7 +178,14 @@ public class TestStatusApiResultIReply extends AbstractOpenApiSchema {
         setActualInstance(o);
     }
 
+    public TestStatusApiResultIReply(TestStatusApiResultCountReply o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
     static {
+        schemas.put("TestStatusApiResultCountReply", new GenericType<TestStatusApiResultCountReply>() {
+        });
         schemas.put("TestStatusApiResultGroupedReply", new GenericType<TestStatusApiResultGroupedReply>() {
         });
         schemas.put("TestStatusApiResultReply", new GenericType<TestStatusApiResultReply>() {
@@ -177,7 +201,7 @@ public class TestStatusApiResultIReply extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * TestStatusApiResultGroupedReply, TestStatusApiResultReply
+     * TestStatusApiResultCountReply, TestStatusApiResultGroupedReply, TestStatusApiResultReply
      *
      * It could be an instance of the 'oneOf' schemas.
      * The oneOf child schemas may themselves be a composed schema (allOf, anyOf, oneOf).
@@ -194,14 +218,19 @@ public class TestStatusApiResultIReply extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be TestStatusApiResultGroupedReply, TestStatusApiResultReply");
+        if (JSON.isInstanceOf(TestStatusApiResultCountReply.class, instance, new HashSet<>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be TestStatusApiResultCountReply, TestStatusApiResultGroupedReply, TestStatusApiResultReply");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * TestStatusApiResultGroupedReply, TestStatusApiResultReply
+     * TestStatusApiResultCountReply, TestStatusApiResultGroupedReply, TestStatusApiResultReply
      *
-     * @return The actual instance (TestStatusApiResultGroupedReply, TestStatusApiResultReply)
+     * @return The actual instance (TestStatusApiResultCountReply, TestStatusApiResultGroupedReply, TestStatusApiResultReply)
      */
     @Override
     public Object getActualInstance() {
@@ -228,6 +257,17 @@ public class TestStatusApiResultIReply extends AbstractOpenApiSchema {
      */
     public TestStatusApiResultGroupedReply getTestStatusApiResultGroupedReply() throws ClassCastException {
         return (TestStatusApiResultGroupedReply)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `TestStatusApiResultCountReply`. If the actual instance is not `TestStatusApiResultCountReply`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `TestStatusApiResultCountReply`
+     * @throws ClassCastException if the instance is not `TestStatusApiResultCountReply`
+     */
+    public TestStatusApiResultCountReply getTestStatusApiResultCountReply() throws ClassCastException {
+        return (TestStatusApiResultCountReply)super.getActualInstance();
     }
 
 }

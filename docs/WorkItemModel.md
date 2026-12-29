@@ -39,6 +39,7 @@
 |**iterations** | [**List&lt;IterationModel&gt;**](IterationModel.md) |  |  [optional] |
 |**modifiedDate** | **OffsetDateTime** |  |  [optional] |
 |**modifiedById** | **UUID** |  |  [optional] |
+|**externalId** | **String** |  |  [optional] |
 |**description** | **String** |  |  [optional] |
 
 

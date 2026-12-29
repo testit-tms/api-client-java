@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**id** | **UUID** |  |  |
+|**globalId** | **Long** | Global ID of the auto test case |  |
 
 
 

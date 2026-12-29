@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # Настройка переменных
-FILE_NAME="swagger-v2-5.8.json"
-NEW_VERSION="2.5.0-TMS-5.8"
+FILE_NAME="swagger_6_0_v2.json"
+NEW_VERSION="2.5.2-TMS-6.0"
 GENERATOR="openapi-generator-cli-7.11.0.jar"
 
 if [ ! -f ".swagger/$FILE_NAME" ]; then

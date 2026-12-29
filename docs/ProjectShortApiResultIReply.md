@@ -3,6 +3,7 @@
 # ProjectShortApiResultIReply
 
 ## oneOf schemas
+* [ProjectShortApiResultCountReply](ProjectShortApiResultCountReply.md)
 * [ProjectShortApiResultGroupedReply](ProjectShortApiResultGroupedReply.md)
 * [ProjectShortApiResultReply](ProjectShortApiResultReply.md)
 
@@ -10,12 +11,20 @@
 ```java
 // Import classes:
 import ru.testit.client.model.ProjectShortApiResultIReply;
+import ru.testit.client.model.ProjectShortApiResultCountReply;
 import ru.testit.client.model.ProjectShortApiResultGroupedReply;
 import ru.testit.client.model.ProjectShortApiResultReply;
 
 public class Example {
     public static void main(String[] args) {
         ProjectShortApiResultIReply exampleProjectShortApiResultIReply = new ProjectShortApiResultIReply();
+
+        // create a new ProjectShortApiResultCountReply
+        ProjectShortApiResultCountReply exampleProjectShortApiResultCountReply = new ProjectShortApiResultCountReply();
+        // set ProjectShortApiResultIReply to ProjectShortApiResultCountReply
+        exampleProjectShortApiResultIReply.setActualInstance(exampleProjectShortApiResultCountReply);
+        // to get back the ProjectShortApiResultCountReply set earlier
+        ProjectShortApiResultCountReply testProjectShortApiResultCountReply = (ProjectShortApiResultCountReply) exampleProjectShortApiResultIReply.getActualInstance();
 
         // create a new ProjectShortApiResultGroupedReply
         ProjectShortApiResultGroupedReply exampleProjectShortApiResultGroupedReply = new ProjectShortApiResultGroupedReply();

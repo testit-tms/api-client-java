@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
+import ru.testit.client.model.JsonElement;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.util.NoSuchElementException;
@@ -40,8 +41,8 @@ import ru.testit.client.invoker.JSON;
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
 public class GroupKey {
   public static final String JSON_PROPERTY_VALUE = "value";
-  @jakarta.annotation.Nullable
-  private String value;
+  @jakarta.annotation.Nonnull
+  private JsonElement value;
 
   public static final String JSON_PROPERTY_DISPLAY_VALUE = "displayValue";
   private JsonNullable<String> displayValue = JsonNullable.<String>undefined();
@@ -49,7 +50,7 @@ public class GroupKey {
   public GroupKey() { 
   }
 
-  public GroupKey value(@jakarta.annotation.Nullable String value) {
+  public GroupKey value(@jakarta.annotation.Nonnull JsonElement value) {
     this.value = value;
     return this;
   }
@@ -58,18 +59,18 @@ public class GroupKey {
    * Get value
    * @return value
    */
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   @JsonProperty(JSON_PROPERTY_VALUE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public String getValue() {
+  public JsonElement getValue() {
     return value;
   }
 
 
   @JsonProperty(JSON_PROPERTY_VALUE)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setValue(@jakarta.annotation.Nullable String value) {
+  public void setValue(@jakarta.annotation.Nonnull JsonElement value) {
     this.value = value;
   }
 

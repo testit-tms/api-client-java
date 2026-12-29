@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**value** | **String** |  |  |
+|**value** | [**JsonElement**](JsonElement.md) |  |  |
 |**displayValue** | **String** |  |  [optional] |
 
 

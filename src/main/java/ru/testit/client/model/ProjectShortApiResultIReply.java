@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import ru.testit.client.model.ProjectShortApiResult;
+import ru.testit.client.model.ProjectShortApiResultCountReply;
 import ru.testit.client.model.ProjectShortApiResultGroup;
 import ru.testit.client.model.ProjectShortApiResultGroupedReply;
 import ru.testit.client.model.ProjectShortApiResultReply;
@@ -127,6 +128,22 @@ public class ProjectShortApiResultIReply extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'ProjectShortApiResultGroupedReply'", e);
             }
 
+            // deserialize ProjectShortApiResultCountReply
+            try {
+                boolean attemptParsing = true;
+                if (attemptParsing) {
+                    deserialized = tree.traverse(jp.getCodec()).readValueAs(ProjectShortApiResultCountReply.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'ProjectShortApiResultCountReply'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'ProjectShortApiResultCountReply'", e);
+            }
+
             if (match == 1) {
                 ProjectShortApiResultIReply ret = new ProjectShortApiResultIReply();
                 ret.setActualInstance(deserialized);
@@ -161,7 +178,14 @@ public class ProjectShortApiResultIReply extends AbstractOpenApiSchema {
         setActualInstance(o);
     }
 
+    public ProjectShortApiResultIReply(ProjectShortApiResultCountReply o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
     static {
+        schemas.put("ProjectShortApiResultCountReply", new GenericType<ProjectShortApiResultCountReply>() {
+        });
         schemas.put("ProjectShortApiResultGroupedReply", new GenericType<ProjectShortApiResultGroupedReply>() {
         });
         schemas.put("ProjectShortApiResultReply", new GenericType<ProjectShortApiResultReply>() {
@@ -177,7 +201,7 @@ public class ProjectShortApiResultIReply extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * ProjectShortApiResultGroupedReply, ProjectShortApiResultReply
+     * ProjectShortApiResultCountReply, ProjectShortApiResultGroupedReply, ProjectShortApiResultReply
      *
      * It could be an instance of the 'oneOf' schemas.
      * The oneOf child schemas may themselves be a composed schema (allOf, anyOf, oneOf).
@@ -194,14 +218,19 @@ public class ProjectShortApiResultIReply extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be ProjectShortApiResultGroupedReply, ProjectShortApiResultReply");
+        if (JSON.isInstanceOf(ProjectShortApiResultCountReply.class, instance, new HashSet<>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be ProjectShortApiResultCountReply, ProjectShortApiResultGroupedReply, ProjectShortApiResultReply");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * ProjectShortApiResultGroupedReply, ProjectShortApiResultReply
+     * ProjectShortApiResultCountReply, ProjectShortApiResultGroupedReply, ProjectShortApiResultReply
      *
-     * @return The actual instance (ProjectShortApiResultGroupedReply, ProjectShortApiResultReply)
+     * @return The actual instance (ProjectShortApiResultCountReply, ProjectShortApiResultGroupedReply, ProjectShortApiResultReply)
      */
     @Override
     public Object getActualInstance() {
@@ -228,6 +257,17 @@ public class ProjectShortApiResultIReply extends AbstractOpenApiSchema {
      */
     public ProjectShortApiResultGroupedReply getProjectShortApiResultGroupedReply() throws ClassCastException {
         return (ProjectShortApiResultGroupedReply)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ProjectShortApiResultCountReply`. If the actual instance is not `ProjectShortApiResultCountReply`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ProjectShortApiResultCountReply`
+     * @throws ClassCastException if the instance is not `ProjectShortApiResultCountReply`
+     */
+    public ProjectShortApiResultCountReply getProjectShortApiResultCountReply() throws ClassCastException {
+        return (ProjectShortApiResultCountReply)super.getActualInstance();
     }
 
 }

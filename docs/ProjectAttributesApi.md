@@ -100,11 +100,11 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Created |  -  |
-| **400** |   - Attribute is &#x60;null&#x60;    - Priority is invalid    - Attribute with &#x60;Options&#x60; type must have an options    - ID is not &#x60;null&#x60;    - Option ID is not &#x60;null&#x60; |  -  |
+| **400** |  - Attribute is &#x60;null&#x60;  - Priority is invalid  - Attribute with &#x60;Options&#x60; type must have an options  - ID is not &#x60;null&#x60;  - Option ID is not &#x60;null&#x60; |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Update permission for project settings is required |  -  |
 | **404** | Project with provided ID was not found |  -  |
-| **409** |   &#x60;CustomAttribute.Name&#x60; or &#x60;CustomAttribute.Id&#x60; are not unique in attributes schemes    &#x60;CustomAttributeOptionModel.Id&#x60; or &#x60;CustomAttributeOptionModel.Value&#x60; are not unique in &#x60;attributesScheme.Options&#x60; |  -  |
+| **409** |  &#x60;CustomAttribute.Name&#x60; or &#x60;CustomAttribute.Id&#x60; are not unique in attributes schemes  &#x60;CustomAttributeOptionModel.Id&#x60; or &#x60;CustomAttributeOptionModel.Value&#x60; are not unique in &#x60;attributesScheme.Options&#x60; |  -  |
 | **422** | Cannot add new attribute from template which is in use |  -  |
 
 
@@ -199,7 +199,7 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Successful operation |  -  |
-| **400** |   - Project ID is invalid    - Project attribute ID is invalid    - Attribute is empty |  -  |
+| **400** |  - Project ID is invalid  - Project attribute ID is invalid  - Attribute is empty |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Update permission for project settings is required |  -  |
 | **404** | Project with provided ID was not found |  -  |
@@ -302,7 +302,7 @@ public class Example {
 | **400** | Bad Request |  -  |
 | **401** | Unauthorized |  -  |
 | **403** | Read permission for test library is required |  -  |
-| **404** |   - Project with provided ID was not found    - Project attribute with provided ID was not found |  -  |
+| **404** |  - Project with provided ID was not found  - Project attribute with provided ID was not found |  -  |
 | **409** | Conflict |  -  |
 | **422** | Unprocessable Entity |  -  |
 
@@ -412,7 +412,7 @@ public class Example {
 
 ## searchAttributesInProject
 
-> List&lt;CustomAttributeGetModel&gt; searchAttributesInProject(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel)
+> List&lt;CustomAttributeModel&gt; searchAttributesInProject(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel)
 
 Search for attributes used in the project
 
@@ -453,7 +453,7 @@ public class Example {
         String searchValue = "searchValue_example"; // String | Value for searching
         ProjectAttributesFilterModel projectAttributesFilterModel = new ProjectAttributesFilterModel(); // ProjectAttributesFilterModel | 
         try {
-            List<CustomAttributeGetModel> result = apiInstance.searchAttributesInProject(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel);
+            List<CustomAttributeModel> result = apiInstance.searchAttributesInProject(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ProjectAttributesApi#searchAttributesInProject");
@@ -481,7 +481,7 @@ public class Example {
 
 ### Return type
 
-[**List&lt;CustomAttributeGetModel&gt;**](CustomAttributeGetModel.md)
+[**List&lt;CustomAttributeModel&gt;**](CustomAttributeModel.md)
 
 ### Authorization
 

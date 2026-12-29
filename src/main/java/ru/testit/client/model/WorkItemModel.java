@@ -84,6 +84,7 @@ import ru.testit.client.invoker.JSON;
   WorkItemModel.JSON_PROPERTY_ITERATIONS,
   WorkItemModel.JSON_PROPERTY_MODIFIED_DATE,
   WorkItemModel.JSON_PROPERTY_MODIFIED_BY_ID,
+  WorkItemModel.JSON_PROPERTY_EXTERNAL_ID,
   WorkItemModel.JSON_PROPERTY_DESCRIPTION
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.11.0")
@@ -208,6 +209,9 @@ public class WorkItemModel {
 
   public static final String JSON_PROPERTY_MODIFIED_BY_ID = "modifiedById";
   private JsonNullable<UUID> modifiedById = JsonNullable.<UUID>undefined();
+
+  public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
+  private JsonNullable<String> externalId = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   private JsonNullable<String> description = JsonNullable.<String>undefined();
@@ -1197,6 +1201,39 @@ public class WorkItemModel {
   }
 
 
+  public WorkItemModel externalId(@jakarta.annotation.Nullable String externalId) {
+    this.externalId = JsonNullable.<String>of(externalId);
+    return this;
+  }
+
+  /**
+   * Get externalId
+   * @return externalId
+   */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+
+  public String getExternalId() {
+        return externalId.orElse(null);
+  }
+
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getExternalId_JsonNullable() {
+    return externalId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+  public void setExternalId_JsonNullable(JsonNullable<String> externalId) {
+    this.externalId = externalId;
+  }
+
+  public void setExternalId(@jakarta.annotation.Nullable String externalId) {
+    this.externalId = JsonNullable.<String>of(externalId);
+  }
+
+
   public WorkItemModel description(@jakarta.annotation.Nullable String description) {
     this.description = JsonNullable.<String>of(description);
     return this;
@@ -1274,6 +1311,7 @@ public class WorkItemModel {
         equalsNullable(this.iterations, workItemModel.iterations) &&
         equalsNullable(this.modifiedDate, workItemModel.modifiedDate) &&
         equalsNullable(this.modifiedById, workItemModel.modifiedById) &&
+        equalsNullable(this.externalId, workItemModel.externalId) &&
         equalsNullable(this.description, workItemModel.description);
   }
 
@@ -1283,7 +1321,7 @@ public class WorkItemModel {
 
   @Override
   public int hashCode() {
-    return Objects.hash(versionId, medianDuration, isDeleted, projectId, entityTypeName, isAutomated, versionNumber, externalIssues, parameters, createdDate, createdById, globalId, id, sectionId, state, priority, sourceType, steps, preconditionSteps, postconditionSteps, duration, attributes, tags, links, name, hashCodeNullable(autoTests), hashCodeNullable(attachments), hashCodeNullable(sectionPreconditionSteps), hashCodeNullable(sectionPostconditionSteps), hashCodeNullable(iterations), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(description));
+    return Objects.hash(versionId, medianDuration, isDeleted, projectId, entityTypeName, isAutomated, versionNumber, externalIssues, parameters, createdDate, createdById, globalId, id, sectionId, state, priority, sourceType, steps, preconditionSteps, postconditionSteps, duration, attributes, tags, links, name, hashCodeNullable(autoTests), hashCodeNullable(attachments), hashCodeNullable(sectionPreconditionSteps), hashCodeNullable(sectionPostconditionSteps), hashCodeNullable(iterations), hashCodeNullable(modifiedDate), hashCodeNullable(modifiedById), hashCodeNullable(externalId), hashCodeNullable(description));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1329,6 +1367,7 @@ public class WorkItemModel {
     sb.append("    iterations: ").append(toIndentedString(iterations)).append("\n");
     sb.append("    modifiedDate: ").append(toIndentedString(modifiedDate)).append("\n");
     sb.append("    modifiedById: ").append(toIndentedString(modifiedById)).append("\n");
+    sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -29,6 +29,8 @@
 |**lastTestResultConfigurationIds** | **Set&lt;UUID&gt;** | Specifies an autotest configuration IDs of the last test result to search for |  [optional] |
 |**tags** | **Set&lt;String&gt;** | Specifies an autotest tags to search for |  [optional] |
 |**excludeTags** | **Set&lt;String&gt;** | Specifies an autotest tags to exclude |  [optional] |
+|**layers** | **Set&lt;String&gt;** | Specifies auto test layers to search for |  [optional] |
+|**layerSources** | **Set&lt;LayerSource&gt;** | Specifies list of auto test layer sources to search for |  [optional] |
 
 
 

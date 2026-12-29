@@ -43,6 +43,10 @@
 
 * `DELETE_SECTION` (value: `"DeleteSection"`)
 
+* `IMPORT_AUTO_TESTS_REPORT` (value: `"ImportAutoTestsReport"`)
+
+* `ANALYZE_AUTO_TEST_LAYERS` (value: `"AnalyzeAutoTestLayers"`)
+
 * `UNKNOWN_DEFAULT_OPEN_API` (value: `"unknown_default_open_api"`)
 
 

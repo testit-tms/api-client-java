@@ -17,8 +17,8 @@
 |**workItemUpdatingFields** | [**WorkItemUpdatingFieldsApiResult**](WorkItemUpdatingFieldsApiResult.md) | Autotest to work item updating fields |  |
 |**archiveOutdatedTestRunsEnabled** | **Boolean** | Indicates whether archiving of outdated test runs is enabled for the project. |  |
 |**testRunsArchiveLimitEnabled** | **Boolean** | Indicates whether a limit is enforced on the number of archived test runs. |  |
-|**testRunsRetentionPeriodDays** | **Integer** |  The retention period in days for test runs. After this period,  outdated test runs may be archived based on project settings |  |
-|**maxActiveTestRunsCount** | **Integer** | Maximum number of active test runs to keep. When this limit is exceeded,  older test runs are automatically archived |  |
+|**testRunsRetentionPeriodDays** | **Integer** |  The retention period in days for test runs. After this period, outdated test runs may be archived based on project settings |  |
+|**maxActiveTestRunsCount** | **Integer** | Maximum number of active test runs to keep. When this limit is exceeded, older test runs are automatically archived |  |
 
 
 

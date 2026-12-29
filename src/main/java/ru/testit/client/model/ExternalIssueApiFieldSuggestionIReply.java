@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import ru.testit.client.model.ExternalIssueApiFieldSuggestion;
+import ru.testit.client.model.ExternalIssueApiFieldSuggestionCountReply;
 import ru.testit.client.model.ExternalIssueApiFieldSuggestionGroup;
 import ru.testit.client.model.ExternalIssueApiFieldSuggestionGroupedReply;
 import ru.testit.client.model.ExternalIssueApiFieldSuggestionReply;
@@ -127,6 +128,22 @@ public class ExternalIssueApiFieldSuggestionIReply extends AbstractOpenApiSchema
                 log.log(Level.FINER, "Input data does not match schema 'ExternalIssueApiFieldSuggestionGroupedReply'", e);
             }
 
+            // deserialize ExternalIssueApiFieldSuggestionCountReply
+            try {
+                boolean attemptParsing = true;
+                if (attemptParsing) {
+                    deserialized = tree.traverse(jp.getCodec()).readValueAs(ExternalIssueApiFieldSuggestionCountReply.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'ExternalIssueApiFieldSuggestionCountReply'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'ExternalIssueApiFieldSuggestionCountReply'", e);
+            }
+
             if (match == 1) {
                 ExternalIssueApiFieldSuggestionIReply ret = new ExternalIssueApiFieldSuggestionIReply();
                 ret.setActualInstance(deserialized);
@@ -161,7 +178,14 @@ public class ExternalIssueApiFieldSuggestionIReply extends AbstractOpenApiSchema
         setActualInstance(o);
     }
 
+    public ExternalIssueApiFieldSuggestionIReply(ExternalIssueApiFieldSuggestionCountReply o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
     static {
+        schemas.put("ExternalIssueApiFieldSuggestionCountReply", new GenericType<ExternalIssueApiFieldSuggestionCountReply>() {
+        });
         schemas.put("ExternalIssueApiFieldSuggestionGroupedReply", new GenericType<ExternalIssueApiFieldSuggestionGroupedReply>() {
         });
         schemas.put("ExternalIssueApiFieldSuggestionReply", new GenericType<ExternalIssueApiFieldSuggestionReply>() {
@@ -177,7 +201,7 @@ public class ExternalIssueApiFieldSuggestionIReply extends AbstractOpenApiSchema
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * ExternalIssueApiFieldSuggestionGroupedReply, ExternalIssueApiFieldSuggestionReply
+     * ExternalIssueApiFieldSuggestionCountReply, ExternalIssueApiFieldSuggestionGroupedReply, ExternalIssueApiFieldSuggestionReply
      *
      * It could be an instance of the 'oneOf' schemas.
      * The oneOf child schemas may themselves be a composed schema (allOf, anyOf, oneOf).
@@ -194,14 +218,19 @@ public class ExternalIssueApiFieldSuggestionIReply extends AbstractOpenApiSchema
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be ExternalIssueApiFieldSuggestionGroupedReply, ExternalIssueApiFieldSuggestionReply");
+        if (JSON.isInstanceOf(ExternalIssueApiFieldSuggestionCountReply.class, instance, new HashSet<>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be ExternalIssueApiFieldSuggestionCountReply, ExternalIssueApiFieldSuggestionGroupedReply, ExternalIssueApiFieldSuggestionReply");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * ExternalIssueApiFieldSuggestionGroupedReply, ExternalIssueApiFieldSuggestionReply
+     * ExternalIssueApiFieldSuggestionCountReply, ExternalIssueApiFieldSuggestionGroupedReply, ExternalIssueApiFieldSuggestionReply
      *
-     * @return The actual instance (ExternalIssueApiFieldSuggestionGroupedReply, ExternalIssueApiFieldSuggestionReply)
+     * @return The actual instance (ExternalIssueApiFieldSuggestionCountReply, ExternalIssueApiFieldSuggestionGroupedReply, ExternalIssueApiFieldSuggestionReply)
      */
     @Override
     public Object getActualInstance() {
@@ -228,6 +257,17 @@ public class ExternalIssueApiFieldSuggestionIReply extends AbstractOpenApiSchema
      */
     public ExternalIssueApiFieldSuggestionGroupedReply getExternalIssueApiFieldSuggestionGroupedReply() throws ClassCastException {
         return (ExternalIssueApiFieldSuggestionGroupedReply)super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ExternalIssueApiFieldSuggestionCountReply`. If the actual instance is not `ExternalIssueApiFieldSuggestionCountReply`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ExternalIssueApiFieldSuggestionCountReply`
+     * @throws ClassCastException if the instance is not `ExternalIssueApiFieldSuggestionCountReply`
+     */
+    public ExternalIssueApiFieldSuggestionCountReply getExternalIssueApiFieldSuggestionCountReply() throws ClassCastException {
+        return (ExternalIssueApiFieldSuggestionCountReply)super.getActualInstance();
     }
 
 }

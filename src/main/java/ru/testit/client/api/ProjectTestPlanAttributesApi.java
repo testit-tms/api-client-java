@@ -8,7 +8,6 @@ import ru.testit.client.invoker.Pair;
 
 import jakarta.ws.rs.core.GenericType;
 
-import ru.testit.client.model.CustomAttributeGetModel;
 import ru.testit.client.model.CustomAttributeModel;
 import ru.testit.client.model.CustomAttributeTestPlanProjectRelationPutModel;
 import ru.testit.client.model.ProblemDetails;
@@ -55,7 +54,7 @@ public class ProjectTestPlanAttributesApi {
 
   /**
    * Add attributes to project&#39;s test plans
-   *   Use case    User sets project internal or global identifier and attributes identifiers    User runs method execution    System updates project and add attributes to project for test plans    System returns no content response
+   *  Use case  User sets project internal or global identifier and attributes identifiers  User runs method execution  System updates project and add attributes to project for test plans  System returns no content response
    * @param projectId Project internal (UUID) or global (integer) identifier (required)
    * @param UUID  (optional)
    * @throws ApiException if fails to make API call
@@ -64,7 +63,7 @@ public class ProjectTestPlanAttributesApi {
        <caption>Response Details</caption>
        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
-       <tr><td> 400 </td><td>   Attributes must be global </td><td>  -  </td></tr>
+       <tr><td> 400 </td><td>  Attributes must be global </td><td>  -  </td></tr>
        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
        <tr><td> 403 </td><td> Update permission for project settings is required </td><td>  -  </td></tr>
        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
@@ -78,7 +77,7 @@ public class ProjectTestPlanAttributesApi {
 
   /**
    * Add attributes to project&#39;s test plans
-   *   Use case    User sets project internal or global identifier and attributes identifiers    User runs method execution    System updates project and add attributes to project for test plans    System returns no content response
+   *  Use case  User sets project internal or global identifier and attributes identifiers  User runs method execution  System updates project and add attributes to project for test plans  System returns no content response
    * @param projectId Project internal (UUID) or global (integer) identifier (required)
    * @param UUID  (optional)
    * @return ApiResponse&lt;Void&gt;
@@ -88,7 +87,7 @@ public class ProjectTestPlanAttributesApi {
        <caption>Response Details</caption>
        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
        <tr><td> 204 </td><td> No Content </td><td>  -  </td></tr>
-       <tr><td> 400 </td><td>   Attributes must be global </td><td>  -  </td></tr>
+       <tr><td> 400 </td><td>  Attributes must be global </td><td>  -  </td></tr>
        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
        <tr><td> 403 </td><td> Update permission for project settings is required </td><td>  -  </td></tr>
        <tr><td> 404 </td><td> Not Found </td><td>  -  </td></tr>
@@ -115,7 +114,7 @@ public class ProjectTestPlanAttributesApi {
   }
   /**
    * Delete attribute from project&#39;s test plans
-   *   Use case    User sets project internal or global identifier and attribute identifier    User runs method execution    System updates project and delete attribute from project for test plans    System returns no content response
+   *  Use case  User sets project internal or global identifier and attribute identifier  User runs method execution  System updates project and delete attribute from project for test plans  System returns no content response
    * @param projectId Project internal (UUID) or global (integer) identifier (required)
    * @param attributeId  (required)
    * @throws ApiException if fails to make API call
@@ -138,7 +137,7 @@ public class ProjectTestPlanAttributesApi {
 
   /**
    * Delete attribute from project&#39;s test plans
-   *   Use case    User sets project internal or global identifier and attribute identifier    User runs method execution    System updates project and delete attribute from project for test plans    System returns no content response
+   *  Use case  User sets project internal or global identifier and attribute identifier  User runs method execution  System updates project and delete attribute from project for test plans  System returns no content response
    * @param projectId Project internal (UUID) or global (integer) identifier (required)
    * @param attributeId  (required)
    * @return ApiResponse&lt;Void&gt;
@@ -179,7 +178,7 @@ public class ProjectTestPlanAttributesApi {
   }
   /**
    * Get project&#39;s test plan attributes
-   *   Use case    User runs method execution    System returns project for test plans attributes by project identifier
+   *  Use case  User runs method execution  System returns project for test plans attributes by project identifier
    * @param projectId Project internal (UUID) or global (integer) identifier (required)
    * @return List&lt;CustomAttributeModel&gt;
    * @throws ApiException if fails to make API call
@@ -202,7 +201,7 @@ public class ProjectTestPlanAttributesApi {
 
   /**
    * Get project&#39;s test plan attributes
-   *   Use case    User runs method execution    System returns project for test plans attributes by project identifier
+   *  Use case  User runs method execution  System returns project for test plans attributes by project identifier
    * @param projectId Project internal (UUID) or global (integer) identifier (required)
    * @return ApiResponse&lt;List&lt;CustomAttributeModel&gt;&gt;
    * @throws ApiException if fails to make API call
@@ -247,7 +246,7 @@ public class ProjectTestPlanAttributesApi {
    * @param searchField Property name for searching (optional)
    * @param searchValue Value for searching (optional)
    * @param projectAttributesFilterModel  (optional)
-   * @return List&lt;CustomAttributeGetModel&gt;
+   * @return List&lt;CustomAttributeModel&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
      <table border="1">
@@ -262,7 +261,7 @@ public class ProjectTestPlanAttributesApi {
        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
      </table>
    */
-  public List<CustomAttributeGetModel> searchTestPlanAttributesInProject(String projectId, Integer skip, Integer take, String orderBy, String searchField, String searchValue, ProjectAttributesFilterModel projectAttributesFilterModel) throws ApiException {
+  public List<CustomAttributeModel> searchTestPlanAttributesInProject(String projectId, Integer skip, Integer take, String orderBy, String searchField, String searchValue, ProjectAttributesFilterModel projectAttributesFilterModel) throws ApiException {
     return searchTestPlanAttributesInProjectWithHttpInfo(projectId, skip, take, orderBy, searchField, searchValue, projectAttributesFilterModel).getData();
   }
 
@@ -276,7 +275,7 @@ public class ProjectTestPlanAttributesApi {
    * @param searchField Property name for searching (optional)
    * @param searchValue Value for searching (optional)
    * @param projectAttributesFilterModel  (optional)
-   * @return ApiResponse&lt;List&lt;CustomAttributeGetModel&gt;&gt;
+   * @return ApiResponse&lt;List&lt;CustomAttributeModel&gt;&gt;
    * @throws ApiException if fails to make API call
    * @http.response.details
      <table border="1">
@@ -291,7 +290,7 @@ public class ProjectTestPlanAttributesApi {
        <tr><td> 422 </td><td> Unprocessable Entity </td><td>  -  </td></tr>
      </table>
    */
-  public ApiResponse<List<CustomAttributeGetModel>> searchTestPlanAttributesInProjectWithHttpInfo(String projectId, Integer skip, Integer take, String orderBy, String searchField, String searchValue, ProjectAttributesFilterModel projectAttributesFilterModel) throws ApiException {
+  public ApiResponse<List<CustomAttributeModel>> searchTestPlanAttributesInProjectWithHttpInfo(String projectId, Integer skip, Integer take, String orderBy, String searchField, String searchValue, ProjectAttributesFilterModel projectAttributesFilterModel) throws ApiException {
     // Check required parameters
     if (projectId == null) {
       throw new ApiException(400, "Missing the required parameter 'projectId' when calling searchTestPlanAttributesInProject");
@@ -313,14 +312,14 @@ public class ProjectTestPlanAttributesApi {
     String localVarAccept = apiClient.selectHeaderAccept("application/json");
     String localVarContentType = apiClient.selectHeaderContentType("application/json");
     String[] localVarAuthNames = new String[] {"PrivateToken", "Cookies"};
-    GenericType<List<CustomAttributeGetModel>> localVarReturnType = new GenericType<List<CustomAttributeGetModel>>() {};
+    GenericType<List<CustomAttributeModel>> localVarReturnType = new GenericType<List<CustomAttributeModel>>() {};
     return apiClient.invokeAPI("ProjectTestPlanAttributesApi.searchTestPlanAttributesInProject", localVarPath, "POST", localVarQueryParams, projectAttributesFilterModel,
                                new LinkedHashMap<>(), new LinkedHashMap<>(), new LinkedHashMap<>(), localVarAccept, localVarContentType,
                                localVarAuthNames, localVarReturnType, false);
   }
   /**
    * Update attribute of project&#39;s test plans
-   *   Use case    User sets project internal or global identifier and attribute model    User runs method execution    System updates project and project attribute for test plan    System returns no content response
+   *  Use case  User sets project internal or global identifier and attribute model  User runs method execution  System updates project and project attribute for test plan  System returns no content response
    * @param projectId Project internal (UUID) or global (integer) identifier (required)
    * @param customAttributeTestPlanProjectRelationPutModel  (optional)
    * @throws ApiException if fails to make API call
@@ -343,7 +342,7 @@ public class ProjectTestPlanAttributesApi {
 
   /**
    * Update attribute of project&#39;s test plans
-   *   Use case    User sets project internal or global identifier and attribute model    User runs method execution    System updates project and project attribute for test plan    System returns no content response
+   *  Use case  User sets project internal or global identifier and attribute model  User runs method execution  System updates project and project attribute for test plan  System returns no content response
    * @param projectId Project internal (UUID) or global (integer) identifier (required)
    * @param customAttributeTestPlanProjectRelationPutModel  (optional)
    * @return ApiResponse&lt;Void&gt;

@@ -38,6 +38,7 @@
 |**createdById** | **UUID** | Unique identifier of the work item creator |  |
 |**isDeleted** | **Boolean** | Indicates whether the work item is marked as deleted |  |
 |**description** | **String** | Description of the work item |  [optional] |
+|**externalId** | **String** | External identifier of the work item from external systems |  [optional] |
 |**modifiedDate** | **OffsetDateTime** | Modification date of the work item |  [optional] |
 |**modifiedById** | **UUID** | Unique identifier of the work item modifier |  [optional] |
 
